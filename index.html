@@ -1,4 +1,193 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#14101a"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>Meu Fitness Personal IA</title><script src="https://cdn.tailwindcss.com"></script><script type="importmap">{"imports":{"react":"https://esm.sh/react@18.3.1","react-dom/client":"https://esm.sh/react-dom@18.3.1/client?external=react","lucide-react":"https://esm.sh/lucide-react@0.468.0?external=react"}}</script></head><body style="margin:0;background:#14101a;color:white"><div id="diagnostico" style="padding:20px;font:16px system-ui;color:#fff">Carregando aplicativo (versão 5)…</div><div id="root"></div><script>window.fitnessError=function(e){var d=document.getElementById('diagnostico');d.style.display='block';d.textContent='Erro ao carregar: '+(e && e.message || String(e));};window.addEventListener('error',function(e){window.fitnessError(e.error||e.message||'Falha de recurso');});window.addEventListener('unhandledrejection',function(e){window.fitnessError(e.reason);});setTimeout(function(){if(!document.getElementById('root').hasChildNodes() && document.getElementById('diagnostico').textContent.indexOf('Erro')!==0)window.fitnessError('Bibliotecas não carregaram ou interface não iniciou.');},15000);</script><script type="module">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#14101a"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>Meu Fitness Personal IA — V12</title><script src="https://cdn.tailwindcss.com"></script><script type="importmap">{"imports":{"react":"https://esm.sh/react@18.3.1","react-dom/client":"https://esm.sh/react-dom@18.3.1/client?external=react","lucide-react":"https://esm.sh/lucide-react@0.468.0?external=react"}}</script><style>html[data-theme="light"] {color-scheme:light;background:#faf5fc} html[data-theme="dark"] {color-scheme:dark} html[data-theme="light"] [class~="via-[#261838]"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261838]/95"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261838]/80"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261838]/40"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261838]/30"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261838]/25"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261838]/20"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261838]/15"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261838]/10"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="text-[#E5A9B4]"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E5A9B4]/95"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E5A9B4]/80"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E5A9B4]/40"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E5A9B4]/30"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E5A9B4]/25"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E5A9B4]/20"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E5A9B4]/15"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E5A9B4]/10"]{color:#713b83!important}
+html[data-theme="light"] [class~="from-[#1E162B]"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#1E162B]/95"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#1E162B]/80"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#1E162B]/40"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#1E162B]/30"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#1E162B]/25"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#1E162B]/20"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#1E162B]/15"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#1E162B]/10"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#16121E]"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#16121E]/95"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#16121E]/80"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#16121E]/40"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#16121E]/30"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#16121E]/25"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#16121E]/20"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#16121E]/15"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#16121E]/10"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="from-[#261838]"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#261838]/95"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#261838]/80"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#261838]/40"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#261838]/30"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#261838]/25"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#261838]/20"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#261838]/15"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#261838]/10"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="text-[#F3D1D8]"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#F3D1D8]/95"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#F3D1D8]/80"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#F3D1D8]/40"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#F3D1D8]/30"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#F3D1D8]/25"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#F3D1D8]/20"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#F3D1D8]/15"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#F3D1D8]/10"]{color:#713b83!important}
+html[data-theme="light"] [class~="from-[#4C1D95]"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#4C1D95]/95"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#4C1D95]/80"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#4C1D95]/40"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#4C1D95]/30"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#4C1D95]/25"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#4C1D95]/20"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#4C1D95]/15"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#4C1D95]/10"]{--tw-gradient-from:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#16121E]"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#16121E]/95"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#16121E]/80"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#16121E]/40"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#16121E]/30"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#16121E]/25"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#16121E]/20"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#16121E]/15"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#16121E]/10"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="via-[#261B36]"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261B36]/95"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261B36]/80"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261B36]/40"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261B36]/30"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261B36]/25"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261B36]/20"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261B36]/15"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="via-[#261B36]/10"]{--tw-gradient-via:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#17121F]"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#17121F]/95"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#17121F]/80"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#17121F]/40"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#17121F]/30"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#17121F]/25"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#17121F]/20"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#17121F]/15"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#17121F]/10"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#0E0B12]"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#0E0B12]/95"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#0E0B12]/80"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#0E0B12]/40"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#0E0B12]/30"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#0E0B12]/25"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#0E0B12]/20"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#0E0B12]/15"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#0E0B12]/10"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#130F1A]"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#130F1A]/95"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#130F1A]/80"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#130F1A]/40"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#130F1A]/30"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#130F1A]/25"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#130F1A]/20"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#130F1A]/15"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#130F1A]/10"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#2B1B36]"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#2B1B36]/95"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#2B1B36]/80"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#2B1B36]/40"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#2B1B36]/30"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#2B1B36]/25"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#2B1B36]/20"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#2B1B36]/15"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#2B1B36]/10"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#1A1625]"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#1A1625]/95"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#1A1625]/80"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#1A1625]/40"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#1A1625]/30"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#1A1625]/25"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#1A1625]/20"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#1A1625]/15"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#1A1625]/10"]{background-color:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#1A1324]"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#1A1324]/95"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#1A1324]/80"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#1A1324]/40"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#1A1324]/30"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#1A1324]/25"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#1A1324]/20"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#1A1324]/15"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="to-[#1A1324]/10"]{--tw-gradient-to:#faf5fc!important}
+html[data-theme="light"] [class~="bg-[#261838]"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#261838]/95"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#261838]/80"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#261838]/40"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#261838]/30"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#261838]/25"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#261838]/20"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#261838]/15"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="bg-[#261838]/10"]{background-color:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#261838]"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#261838]/95"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#261838]/80"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#261838]/40"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#261838]/30"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#261838]/25"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#261838]/20"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#261838]/15"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#261838]/10"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="from-[#1C1526]"]{--tw-gradient-from:#faf5fc!important}
+html[data-theme="light"] [class~="from-[#1C1526]/95"]{--tw-gradient-from:#faf5fc!important}
+html[data-theme="light"] [class~="from-[#1C1526]/80"]{--tw-gradient-from:#faf5fc!important}
+html[data-theme="light"] [class~="from-[#1C1526]/40"]{--tw-gradient-from:#faf5fc!important}
+html[data-theme="light"] [class~="from-[#1C1526]/30"]{--tw-gradient-from:#faf5fc!important}
+html[data-theme="light"] [class~="from-[#1C1526]/25"]{--tw-gradient-from:#faf5fc!important}
+html[data-theme="light"] [class~="from-[#1C1526]/20"]{--tw-gradient-from:#faf5fc!important}
+html[data-theme="light"] [class~="from-[#1C1526]/15"]{--tw-gradient-from:#faf5fc!important}
+html[data-theme="light"] [class~="from-[#1C1526]/10"]{--tw-gradient-from:#faf5fc!important}
+html[data-theme="light"] [class~="text-[#C084FC]"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#C084FC]/95"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#C084FC]/80"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#C084FC]/40"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#C084FC]/30"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#C084FC]/25"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#C084FC]/20"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#C084FC]/15"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#C084FC]/10"]{color:#713b83!important}
+html[data-theme="light"] [class~="to-[#1E162B]"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#1E162B]/95"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#1E162B]/80"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#1E162B]/40"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#1E162B]/30"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#1E162B]/25"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#1E162B]/20"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#1E162B]/15"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="to-[#1E162B]/10"]{--tw-gradient-to:#f1e7f6!important}
+html[data-theme="light"] [class~="text-[#E9D5FF]"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E9D5FF]/95"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E9D5FF]/80"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E9D5FF]/40"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E9D5FF]/30"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E9D5FF]/25"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E9D5FF]/20"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E9D5FF]/15"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-[#E9D5FF]/10"]{color:#713b83!important}
+html[data-theme="light"] [class~="text-white"],html[data-theme="light"] [class*="text-zinc-"] {color:#35243f!important} html[data-theme="light"] [class*="bg-black/"] {background-color:#f0e7f4!important} html[data-theme="light"] [class*="border-white/"] {border-color:#d8c5e0!important} html[data-theme="light"] [class*="bg-white/"] {background-color:#eaddf1!important} html[data-theme="light"] button[class*="bg-gradient-to"],html[data-theme="light"] button[class~="bg-[#6D28D9]"],html[data-theme="light"] button[class~="bg-[#BE6A7A]"] {color:white!important} html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea {color:#35243f!important;background:#fff!important;border:1px solid #d8c5e0} html[data-theme="light"] [class~="fixed"][class*="bg-black/80"]{background:#382744aa!important} html[data-theme="light"] body{background:#faf5fc!important;color:#35243f} html[data-theme="light"] [class*="from-[#1"] {background-image:none!important;background-color:#f1e7f6!important}</style></head><body style="margin:0;background:#14101a;color:white"><div id="diagnostico" style="padding:20px;font:16px system-ui;color:#fff">Carregando aplicativo (versão 11)…</div><div id="root"></div><script>window.fitnessError=function(e){var d=document.getElementById('diagnostico');d.style.display='block';d.textContent='Erro ao carregar: '+(e && e.message || String(e));};window.addEventListener('error',function(e){window.fitnessError(e.error||e.message||'Falha de recurso');});window.addEventListener('unhandledrejection',function(e){window.fitnessError(e.reason);});setTimeout(function(){if(!document.getElementById('root').hasChildNodes() && document.getElementById('diagnostico').textContent.indexOf('Erro')!==0)window.fitnessError('Bibliotecas não carregaram ou interface não iniciou.');},15000);</script><script type="module">
 try { const {default:React,useState,useEffect,useMemo}=await import('react');
 const { Home, Dumbbell, Utensils, Camera, TrendingUp, Heart, CheckCircle2, FileText, MessageCircle, Settings, Sparkles, Droplets, Moon, Flame, Calendar: CalendarIcon, Play, Pause, RotateCcw, ChevronRight, Trash2, AlertCircle, Download, Upload, Lock, Unlock, Award, Clock, X, RefreshCw, ShoppingCart, Eye, Menu, Send, Scale } = await import('lucide-react');
 // ============================================================================
@@ -23,13 +212,13 @@ const INITIAL_PROFILE = {
     objetivoComplementar: "",
     pesoDesejado: "",
     objetivosConfirmados: false,
-    localTreino: "Academia",
-    frequenciaSemanal: 4,
-    nivel: "Intermediário",
+    localTreino: "",
+    frequenciaSemanal: "",
+    nivel: "",
     avaliacaoConcluida: false,
     dataProximaAvaliacao: (() => {
         const d = new Date();
-        d.setDate(d.getDate() + 30);
+        d.setDate(d.getDate() + 7);
         return d.toISOString().split('T')[0];
     })(),
     // Campos preenchidos na Avaliação Inicial Obrigatória
@@ -49,12 +238,16 @@ const INITIAL_PROFILE = {
     restricoesAlimentares: "",
     preferenciasAlimentares: "",
     alimentosNaoGosta: "",
-    refeicoesPorDia: 4,
+    refeicoesPorDia: "",
     rotinaHorarios: "",
-    disponibilidadeMinutos: 60,
+    disponibilidadeMinutos: "",
     sonoMedioHoras: "",
     hidratacaoAtualLitros: "",
     historicoTreino: "",
+    atividadeDiaria: "",
+    horariosRefeicoes: "",
+    equipamentosDisponiveis: "",
+    revisoes: [],
     experienciaAparelhos: "",
     historicoMenstrualResumo: "",
     consentimentoPrivacidade: false,
@@ -644,7 +837,7 @@ function calculateTargets(p) {
  const idade=Number(p.idade), freq=Number(p.frequenciaSemanal);
  if(!Number.isFinite(peso)||peso<35||peso>250||!Number.isFinite(altura)||altura<120||altura>230||!Number.isInteger(idade)||idade<18||idade>100||!['Feminino','Masculino'].includes(p.sexoBiologico)||!Number.isFinite(freq)||freq<0||freq>7) return null;
  const tmb=Math.round(10*peso+6.25*altura-5*idade+(p.sexoBiologico==='Masculino'?5:-161));
- const gastoEstimado=Math.round(tmb*(freq<=2?1.35:freq<=4?1.48:1.6));
+ const gastoEstimado=Math.round(tmb*(({Sedentária:1.2,Leve:1.35,Moderada:1.5,Alta:1.65}[p.atividadeDiaria]||1.2)+Math.min(.15,freq*.025)));
  const ajuste=p.objetivoPrincipal==='Hipertrofia'?150:p.objetivoPrincipal==='Emagrecimento'?-Math.min(300,gastoEstimado*.1):0;
  const alvo=Math.round(Math.max(tmb,1500,gastoEstimado+ajuste));
  const proteinasG=Math.round(peso*1.6), gordurasG=Math.round(alvo*.28/9);
@@ -652,17 +845,77 @@ function calculateTargets(p) {
  if(carboidratosG<100 || tmb<800 || (p.objetivoPrincipal==='Hipertrofia' && alvo<=gastoEstimado)) return null;
  return {tmb,gastoEstimado,kcalAlvo:4*proteinasG+4*carboidratosG+9*gordurasG,proteinasG,carboidratosG,gordurasG,aguaLitros:Number((peso*.035).toFixed(1))};
 }
-function priorityDay(p) {
- const i=['Costas','Ombros'].includes(p.prioridadeMuscular)?5:['Braços','Peito'].includes(p.prioridadeMuscular)?15:['Posteriores','Glúteos'].includes(p.prioridadeMuscular)?10:0;
- return EXERCISE_LIBRARY[i].dia;
+const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const emptyAnswer=v=>['','nenhuma','nenhum','nao','sem restricoes'].includes(norm(v));
+function priorityDay(p){return planDays(p)[0]||'';}
+function planDays(p){return Array.from({length:Math.min(6,Math.max(0,Number(p.frequenciaSemanal)||0))},(_,i)=>`Treino ${String.fromCharCode(65+i)}`);}
+const homeLibrary=[['agachamento-cadeira','Agachamento até cadeira','Quadríceps e glúteos'],['ponte-solo','Ponte de glúteos','Glúteos e posteriores'],['panturrilha-solo','Panturrilha em pé','Panturrilhas'],['flexao-parede','Flexão na parede','Peito e tríceps'],['remada-mochila','Remada com mochila leve','Costas e bíceps'],['prancha-solo','Prancha','Core'],['elevacao-garrafas','Elevação lateral com garrafas','Ombros']].map(([id,nome,grupoPrincipal])=>({id,nome,grupoPrincipal,musculosSecundarios:[],series:'2',repeticoes:'8 a 12',descansoSeg:90,orientacao:'Execute lentamente, com amplitude confortável e sem dor. Peça orientação se não conhecer o movimento.',errosComuns:['Usar impulso','Continuar com dor'],alternativas:[],svgType:'core'}));
+function planExercises(p,prefs,day){
+ if(!p.avaliacaoConcluida || !emptyAnswer(p.lesoesLimitacoes)||!emptyAnswer(p.historicoSaude)) return [];
+ const lib=p.localTreino==='Em casa'?homeLibrary:EXERCISE_LIBRARY;
+ const allowed=lib.filter(e=>!['Não gosto','Causam dor ou desconforto'].includes(prefs[e.id]?.status) && (p.localTreino!=='Em casa'||(!['remada-mochila','elevacao-garrafas'].includes(e.id)||norm(p.equipamentosDisponiveis).includes(e.id==='remada-mochila'?'mochila':'garrafa'))));
+ const lower=e=>/quadr|glute|posterior|panturrilha/.test(norm(e.grupoPrincipal));
+ const priority=e=>norm(e.grupoPrincipal).includes(norm(p.prioridadeMuscular)) || (p.prioridadeMuscular==='Pernas e Glúteos'&&lower(e));
+ const idx=planDays(p).indexOf(day), n=Number(p.frequenciaSemanal);
+ const upperFirst=['Costas','Ombros','Braços','Peito'].includes(p.prioridadeMuscular);
+ const pool=n<=3?allowed:allowed.filter(e=>lower(e)===((idx%2===0)!==upperFirst));
+ const sorted=[...pool].sort((a,b)=>Number(priority(b))-Number(priority(a))||Number(norm(p.experienciaAparelhos+' '+p.historicoTreino).includes(norm(b.nome)))-Number(norm(p.experienciaAparelhos+' '+p.historicoTreino).includes(norm(a.nome))));
+ const limit=Math.min(6,Math.max(2,Math.floor(Number(p.disponibilidadeMinutos)/10)));
+ const rotated=sorted.length?[...sorted.slice(idx%sorted.length),...sorted.slice(0,idx%sorted.length)].sort((a,b)=>Number(priority(b))-Number(priority(a))):[];
+ const chosen=n<=3?[...rotated.filter(lower).slice(0,Math.ceil(limit/2)),...rotated.filter(e=>!lower(e)).slice(0,Math.floor(limit/2))]:rotated.slice(0,limit);
+ return chosen.map(e=>({...e,dia:day,series:p.nivel==='Iniciante'?'2':'3',repeticoes:p.objetivoPrincipal==='Condicionamento físico'?'12 a 15':e.repeticoes}));
+}
+// Approximate generic composition per 100 g, prepared edible portions; not a clinical database.
+const FOOD_OPTIONS={carb:[['Arroz cozido',2.5,28,0.3],['Batata cozida',1.8,20,0.1],['Cuscuz de milho cozido',2.2,25,0.7],['Pão francês',8,56,3]],protein:[['Frango cozido',31,0,3.6],['Ovo cozido',13,1,11],['Carne bovina magra cozida',27,0,10],['Feijão cozido',5,14,0.5]],fruit:[['Banana',1.1,23,0.3],['Maçã',0.3,14,0.2],['Mamão',0.5,11,0.2]],veg:[['Cenoura cozida',0.8,8,0.2],['Abobrinha cozida',1.1,3,0.3],['Brócolis cozido',2.4,7,0.4]],fat:[['Azeite',0,0,100]]};
+function selectMeals(p){
+ const n=Number(p.refeicoesPorDia); if(![3,4,5].includes(n)||!p.metasNutricionais||[p.alergias,p.restricoesAlimentares,p.historicoSaude].some(v=>!emptyAnswer(v))) return [];
+ const words=v=>emptyAnswer(v)?[]:norm(v).split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
+ const dislike=words(p.alimentosNaoGosta), likes=words(p.preferenciasAlimentares);
+ const pick=(group,i)=>{const a=FOOD_OPTIONS[group].filter(f=>!dislike.some(x=>norm(f[0]).includes(x)||x.includes(norm(f[0])))).sort((a,b)=>Number(likes.some(x=>norm(b[0]).includes(x)))-Number(likes.some(x=>norm(a[0]).includes(x))));const preferred=a.filter(f=>likes.some(x=>norm(f[0]).includes(x)));const pool=preferred.length?preferred:a;return pool.length?pool[i%pool.length]:null;};
+ const layout=n===3?[['cafe','Café da manhã'],['almoco','Almoço'],['jantar','Jantar']]:n===4?[['cafe','Café da manhã'],['almoco','Almoço'],['lanche_tarde','Lanche'],['jantar','Jantar']]:[['cafe','Café da manhã'],['lanche_manha','Lanche da manhã'],['almoco','Almoço'],['lanche_tarde','Lanche da tarde'],['jantar','Jantar']];
+ const times=String(p.horariosRefeicoes||'').match(/(?:[01]\d|2[0-3]):[0-5]\d/g)||[];
+ const result=layout.map(([id,nome],i)=>{const snack=id.includes('lanche'), main=['almoco','jantar'].includes(id);const groups=main?[['carb',130],['protein',120],['veg',100],['fat',8]]:snack?[['fruit',120],['protein',65],['carb',35]]:[['carb',65],['protein',100],['fruit',100]];
+ const foods=groups.map(([g,q])=>({f:pick(g,i),q}));if(foods.some(x=>!x.f))return null;const raw=foods.reduce((a,{f,q})=>a+q/100*(4*f[1]+4*f[2]+9*f[3]),0);const target=p.metasNutricionais.kcalAlvo/n; const factor=target/raw;
+ const alimentos=foods.map(({f,q})=>({item:f[0],gramas:Math.round(q*factor),medidaCaseira:'Peso preparado aproximado',composition:f}));const sums=alimentos.reduce((a,x)=>a.map((v,j)=>v+x.gramas*x.composition[j+1]/100),[0,0,0]);const [proteinas,carboidratos,gorduras]=sums.map(Math.round);return {id,nome,ativo:true,horarioSugerido:times[i]||'A definir',alimentos,kcal:4*proteinas+4*carboidratos+9*gorduras,proteinas,carboidratos,gorduras,preparo:'Exemplo educativo; valores aproximados. Não é prescrição nem garante atingir todos os macronutrientes.',substituicoes:[]};});return result.some(x=>!x)?[]:result;
+}
+function weeklyAdvice(r,previous,goal){
+ const out=[];if(r.dor==='Sim')out.push('Interrompa exercícios que provocam dor e procure avaliação profissional antes de adaptar cargas ou movimentos.');
+ if(r.recuperacao==='Ruim'||Number(r.sono)<6)out.push('Priorize sono e recuperação; considere reduzir o esforço e não aumentar cardio ou carga nesta semana.');
+ if(r.desempenho==='Melhorou'&&r.dor==='Não'&&r.recuperacao==='Boa')out.push('Se completar as repetições com boa técnica e sem dor, considere progressão pequena de carga, sem aumentar tudo de uma vez.');
+ if(r.desempenho==='Piorou')out.push('Revise descanso, técnica e volume antes de acrescentar exercícios.');
+ if(r.fome==='Alta')out.push('Revise saciedade, distribuição das refeições e ingestão com nutricionista; evite cortar calorias.');
+ if(r.adesao==='Baixa')out.push('Identifique barreiras de rotina antes de mudar metas de alimentação ou treino.');
+ if(previous&&r.peso&&previous.peso){const d=Number(r.peso)-Number(previous.peso);out.push('Variação desde a revisão anterior: '+d.toFixed(2)+' kg. Peso e cintura isolados não distinguem gordura, músculo e líquidos.');}
+ if(!previous)out.push('Primeira revisão: estabeleça uma referência; não ajuste calorias ou cardio por um único registro.');
+ else out.push('Compare várias semanas, medidas, desempenho e adesão antes de discutir mudanças de calorias ou cardio para '+goal+'.');
+ return out;
 }
 function migrateProfile(p){
  const x={...INITIAL_PROFILE,...p};
  if(!x.objetivosConfirmados) return {...x,objetivoPrincipal:'',prioridadeMuscular:'',objetivoComplementar:'',avaliacaoConcluida:false,metasNutricionais:null};
- if(x.avaliacaoConcluida){ const m=calculateTargets(x); x.metasNutricionais=m; x.avaliacaoConcluida=!!m; }
+ if(x.versaoPlano!==8 || !x.atividadeDiaria) return {...x,avaliacaoConcluida:false,metasNutricionais:null};
+ if(x.avaliacaoConcluida){ const m=x.metasNutricionais||calculateTargets(x); x.metasNutricionais=m; x.avaliacaoConcluida=!!m; }
  return x;
 }
 
+function trendReport(history){
+ const rows=(history||[]).filter(x=>x.data&&Number(x.peso)>0).sort((a,b)=>a.data.localeCompare(b.data));
+ const unique=[...new Map(rows.map(x=>[x.data,x])).values()];
+ if(unique.length<3)return ['São necessárias pelo menos três revisões em datas diferentes para avaliar uma tendência.'];
+ const last=unique.slice(-3),a=last[0],b=last[2],days=(Date.parse(b.data)-Date.parse(a.data))/86400000;
+ if(days<14)return ['Ainda não há duas semanas completas entre as três últimas revisões.'];
+ const delta=Number(b.peso)-Number(a.peso),pct=100*delta/Number(a.peso);
+ const waist=a.cintura&&b.cintura?Number(b.cintura)-Number(a.cintura):null;
+ const out=[`Em ${days} dias: peso ${delta.toFixed(2)} kg (${pct.toFixed(1)}%). ${waist===null?'Sem cintura comparável.':'Cintura: '+waist.toFixed(1)+' cm.'}`];
+ if(Math.abs(pct)<0.5&&waist!==null&&Math.abs(waist)<1&&last.every(x=>x.adesao==='Alta'&&x.desempenho==='Igual'&&x.dor==='Não'&&x.recuperacao==='Boa'))out.push('Possível estabilidade dos indicadores registrados. Se o objetivo exigir mudança, revise o plano com um profissional; isso não comprova estagnação.');
+ else out.push('Não há evidência suficiente para concluir estagnação. Considere objetivo, desempenho, recuperação e oscilações naturais.');
+ return out;
+}
+const bytes64=b=>{let s='';for(const v of new Uint8Array(b))s+=String.fromCharCode(v);return btoa(s);};
+const from64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function backupKey(pass,salt){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+async function encryptBackup(data,pass){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await backupKey(pass,salt);return {format:'fitness-aes-v1',salt:bytes64(salt),iv:bytes64(iv),data:bytes64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(data)))};}
+async function decryptBackup(obj,pass){const key=await backupKey(pass,from64(obj.salt));return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:from64(obj.iv)},key,from64(obj.data)));}
 function App() {
     // Carregamento inicial persistente do localStorage
     const loadSavedState = () => {
@@ -678,6 +931,35 @@ function App() {
     };
     const saved = useMemo(() => loadSavedState(), []);
     const [activeTab, setActiveTab] = useState('inicio');
+    const [extras,setExtras]=useState(()=>({theme:'auto',cycle:false,photos:false,professional:false,professionalWorkout:'',professionalDiet:'',cardio:[],readiness:[],sets:[],runGoal:null,...saved?.extras}));
+    const patchExtras=patch=>setExtras(x=>({...x,...patch}));
+    const [systemDark,setSystemDark]=useState(()=>window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const dark=extras.theme==='dark'||(extras.theme==='auto'&&systemDark);
+    useEffect(()=>{const m=window.matchMedia('(prefers-color-scheme: dark)');const f=e=>setSystemDark(e.matches);if(m.addEventListener)m.addEventListener('change',f);else m.addListener(f);return()=>{if(m.removeEventListener)m.removeEventListener('change',f);else m.removeListener(f);};},[]);
+    useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';document.querySelector('meta[name="theme-color"]').content=dark?'#14101a':'#faf5fc';},[dark]);
+    const [setForm,setSetForm]=useState({exercise:'',group:'',load:'',reps:'',rir:'',pain:''});
+    const [goalForm,setGoalForm]=useState({distance:'',minutes:''});
+    const [ready,setReady]=useState('');
+    const [quickMinutes,setQuickMinutes]=useState('');
+    const [cardioForm,setCardioForm]=useState({tipo:'',minutos:'',distancia:'',esforco:''});
+    const h=React.createElement;
+    const panel=(title,...children)=>h('section',{className:'p-5 rounded-3xl bg-[#16121E] border border-white/10 space-y-3'},h('h2',{className:'text-lg font-semibold'},title),...children);
+    const btn=(label,fn)=>h('button',{className:'p-3 rounded-xl bg-[#6D28D9] text-white text-sm',onClick:fn},label);
+    const field=(label,value,change,type='text')=>h('label',{className:'block text-sm'},label,h('input',{className:'w-full p-3 rounded-xl bg-black/40',type,step:type==='number'?'any':undefined,value,onChange:e=>change(e.target.value)}));
+    const choice=(label,value,change,opts)=>h('label',{className:'block text-sm'},label,h('select',{className:'w-full p-3 rounded-xl bg-black/40',value,onChange:e=>change(e.target.value)},h('option',{value:''},'Selecione'),...opts.map(x=>h('option',{key:x,value:x},x))));
+    const themeButton=()=>btn(dark?'☀ Claro':'☾ Escuro',()=>patchExtras({theme:dark?'light':'dark'}));
+    const recent=(rows,days=7)=>{const end=new Date(todayStr+'T00:00:00Z').getTime();return (rows||[]).filter(x=>{const t=new Date(x.data+'T00:00:00Z').getTime();return t<=end&&t>end-days*86400000;});};
+    const pace=(m,d)=>{const sec=Math.round(m*60/d);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' min/km';};
+    const groups=['Quadríceps','Glúteos','Posteriores','Panturrilhas','Costas','Peito','Ombros','Bíceps','Tríceps','Core','Outro'];
+    const volumeSummary=()=>{const sums={};recent(extras.sets).forEach(x=>{sums[x.group]=(sums[x.group]||0)+1;});return sums;};
+    const renderSetTracker=()=>{const rows=extras.sets||[],name=setForm.exercise.trim(),hist=rows.filter(x=>norm(x.exercise)===norm(name)),last=hist.slice(-2),summary=volumeSummary();const update=(k,v)=>setSetForm(x=>({...x,[k]:v}));return panel('Registro por série e volume muscular',h('p',{className:'text-xs'},'Registre séries de trabalho efetivamente realizadas. Selecione o músculo principal; os secundários não são contabilizados.'),field('Exercício (nome)',setForm.exercise,v=>update('exercise',v)),choice('Músculo principal',setForm.group,v=>update('group',v),groups),field('Carga em kg (0 para peso corporal)',setForm.load,v=>update('load',v),'number'),field('Repetições concluídas',setForm.reps,v=>update('reps',v),'number'),choice('Repetições em reserva (RIR)',setForm.rir,v=>update('rir',v),['0','1','2','3','4 ou mais','Não sei']),choice('Sentiu dor?',setForm.pain,v=>update('pain',v),['Sim','Não']),last.length>0&&h('p',{className:'text-sm'},'Última série registrada: '+last.at(-1).load+' kg × '+last.at(-1).reps+' reps.'),last.length===2&&last.every(x=>x.pain==='Não'&&['2','3','4 ou mais'].includes(x.rir))&&h('p',{className:'text-xs'},'As duas últimas séries tiveram reserva e não houve dor registrada. Se a técnica e a recuperação estiverem boas, avalie progressão com orientação; não é necessário aumentar a carga agora.'),btn('Salvar série',()=>{const load=Number(setForm.load),reps=Number(setForm.reps);if(!name||!groups.includes(setForm.group)||setForm.load===''||!Number.isFinite(load)||load<0||load>1000||!Number.isInteger(reps)||reps<1||reps>200||!setForm.rir||!setForm.pain){alert('Preencha todos os campos com valores válidos.');return;}setExtras(x=>({...x,sets:[...(x.sets||[]),{...setForm,exercise:name,load,reps,data:todayStr,id:Date.now()}]}));setSetForm(x=>({...x,reps:'',rir:'',pain:''}));showToast('Série registrada.');}),h('h3',{className:'font-semibold'},'Volume registrado nos últimos 7 dias'),...Object.entries(summary).map(([g,n])=>h('div',{key:g,className:'text-sm'},g+' — '+n+' séries',h('div',{className:'h-2 rounded bg-white/10'},h('div',{className:'h-2 rounded bg-[#A78BFA]',style:{width:Math.min(100,n/Math.max(...Object.values(summary))*100)+'%'}})))),Object.keys(summary).length===0&&h('p',{className:'text-xs'},'Sem séries registradas neste período.'),h('h3',null,'Últimas 20 séries'),...rows.slice(-20).reverse().map(x=>h('div',{key:x.id,className:'text-sm p-2 rounded bg-white/5'},`${x.data} • ${x.exercise} • ${x.load} kg × ${x.reps} • RIR ${x.rir} • Dor: ${x.pain}`,btn('Excluir',()=>{if(confirm('Excluir série?'))setExtras(v=>({...v,sets:v.sets.filter(z=>z.id!==x.id)}));}))))};
+    const renderRunGoal=()=>{const goal=extras.runGoal, runs=(extras.cardio||[]).filter(x=>x.tipo==='Corrida'&&x.distancia>0&&x.minutos>0), comparable=goal?runs.filter(x=>Math.abs(x.distancia-goal.distance)<0.001):[],best=comparable.length?Math.min(...comparable.map(x=>x.minutos)):null;return panel('Meta de corrida / TAF',field('Distância alvo (km)',goalForm.distance,v=>setGoalForm(x=>({...x,distance:v})),'number'),field('Tempo alvo (minutos decimais)',goalForm.minutes,v=>setGoalForm(x=>({...x,minutes:v})),'number'),btn('Salvar meta',()=>{const distance=Number(goalForm.distance),minutes=Number(goalForm.minutes);if(!(distance>0&&distance<=100&&minutes>0&&minutes<=600)){alert('Informe distância e tempo válidos.');return;}patchExtras({runGoal:{distance,minutes}});}),goal&&h('div',{className:'space-y-2 text-sm'},h('p',null,`Meta: ${goal.distance} km em ${goal.minutes} min • ${pace(goal.minutes,goal.distance)}`),h('p',null,best===null?'Ainda não há corrida registrada na distância exata da meta.':`Melhor tempo nessa distância: ${best} min • ${best<=goal.minutes?'Meta atingida em registro anterior.':'Faltam '+(best-goal.minutes).toFixed(2)+' min para o tempo alvo.'}`),btn('Remover meta',()=>patchExtras({runGoal:null}))),h('p',{className:'text-xs'},'Compare sessões de distância igual. Não faça testes máximos frequentes nem aumente intensidade com dor ou recuperação insuficiente.'))};
+    const renderIntegrated=()=>{const sets=recent(extras.sets),runs=recent(extras.cardio),sessions=recent(completedWorkouts),sum=runs.reduce((a,x)=>a+Number(x.minutos||0),0),pain=sets.some(x=>x.pain==='Sim');return panel('Resumo integrado • últimos 7 dias',h('p',null,`${sessions.length} treinos concluídos • ${sets.length} séries detalhadas • ${sum} min de cardio`),pain&&h('p',{className:'text-sm'},'Há dor registrada em séries. Não aumente cargas ou intensidade antes de esclarecer o desconforto.'),h('p',{className:'text-xs'},'Os números representam apenas registros feitos no aplicativo, não uma avaliação clínica.'))};
+    const renderExtrasSettings=()=>panel('Aparência e módulos',choice('Tema',extras.theme,v=>patchExtras({theme:v}),['auto','light','dark'].map(x=>x)),h('p',{className:'text-xs'},'auto = sistema • light = claro • dark = escuro'),...([['cycle','Calendário menstrual'],['photos','Registro opcional de fotos'],['professional','Modo acompanhamento profissional']].map(([k,l])=>h('label',{key:k,className:'flex gap-2 items-center text-sm'},h('input',{type:'checkbox',checked:!!extras[k],onChange:e=>patchExtras({[k]:e.target.checked})}),l))),h('p',{className:'text-xs'},'Dados continuam locais e sem criptografia. Ocultar módulos não apaga registros.'));
+    const renderProfessional=()=>panel('Plano de acompanhamento profissional',h('p',{className:'text-sm'},'Registre exatamente a prescrição. Os modelos automáticos ficam ocultos neste modo; nenhuma sugestão altera o texto.'),...([['professionalWorkout','Treino prescrito'],['professionalDiet','Alimentação prescrita']].map(([k,l])=>h('label',{key:k,className:'block text-sm'},l,h('textarea',{rows:8,className:'w-full p-3 rounded-xl bg-black/40',value:extras[k],onChange:e=>patchExtras({[k]:e.target.value})})))),h('p',{className:'text-xs'},'Salvamento local automático.'));
+    const renderReadiness=()=>panel('Como você está hoje?',choice('Condição',ready,setReady,['Normal','Pouco tempo','Cansaço','Dor','Perdi um treino','Sem academia']),ready==='Pouco tempo'&&field('Minutos disponíveis',quickMinutes,setQuickMinutes,'number'),ready&&h('p',{className:'text-sm'},({Normal:'Mantenha seu planejamento.', 'Pouco tempo':'Priorize os primeiros exercícios da ficha, sem encurtar o descanso de forma insegura.',Cansaço:'Considere descansar ou reduzir o esforço. Não aumente carga hoje.',Dor:'Interrompa movimentos dolorosos; procure avaliação se persistir.', 'Perdi um treino':'Retome a sequência sem dobrar o volume.', 'Sem academia':'Não improvise cargas; utilize apenas movimentos conhecidos e sem dor.'})[ready]),ready&&btn('Registrar condição',()=>{if(ready==='Pouco tempo'&&!(Number(quickMinutes)>=10&&Number(quickMinutes)<=180)){alert('Informe entre 10 e 180 minutos.');return;}setExtras(x=>({...x,readiness:[...x.readiness,{data:todayStr,condicao:ready,minutos:ready==='Pouco tempo'?Number(quickMinutes):null}]}));showToast('Condição registrada; plano original preservado.');}),ready==='Pouco tempo'&&!extras.professional&&Number(quickMinutes)>=10&&h('div',{className:'text-sm space-y-2'},h('strong',null,'Prévia de treino reduzido'),...planExercises(profile,exercisePrefs,selectedWorkoutDay).slice(0,Math.floor(Number(quickMinutes)/10)).map(e=>h('p',{key:e.id},e.nome+' — '+e.series+' séries'))));
+    const renderCardio=()=>panel('Cardio e corrida',choice('Modalidade',cardioForm.tipo,v=>setCardioForm(x=>({...x,tipo:v})),['Corrida','Caminhada','Bicicleta','Elíptico','Outro']),field('Duração em minutos',cardioForm.minutos,v=>setCardioForm(x=>({...x,minutos:v})),'number'),field('Distância em km (opcional)',cardioForm.distancia,v=>setCardioForm(x=>({...x,distancia:v})),'number'),choice('Esforço percebido',cardioForm.esforco,v=>setCardioForm(x=>({...x,esforco:v})),['Leve','Moderado','Intenso']),btn('Salvar cardio',()=>{const m=Number(cardioForm.minutos),d=Number(cardioForm.distancia);if(!cardioForm.tipo||!cardioForm.esforco||!(m>0&&m<=600)||!(d>=0&&d<=200)){alert('Confira os campos.');return;}setExtras(x=>({...x,cardio:[...x.cardio,{...cardioForm,minutos:m,distancia:d,data:todayStr,id:Date.now()}]}));setCardioForm({tipo:'',minutos:'',distancia:'',esforco:''});}),h('h3',null,'Histórico'),...extras.cardio.slice().reverse().map(c=>h('div',{key:c.id,className:'p-3 rounded-xl bg-white/5 text-sm'},`${c.data} • ${c.tipo} • ${c.minutos} min • ${c.esforco}`,c.distancia>0&&h('p',null,`${c.distancia} km • ${(c.minutos/c.distancia).toFixed(2)} min/km`),btn('Excluir',()=>{if(confirm('Excluir registro?'))setExtras(x=>({...x,cardio:x.cardio.filter(z=>z.id!==c.id)}));}))));
+
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [toastMessage, setToastMessage] = useState(null);
     // Estado Principal Persistente
@@ -685,7 +967,7 @@ function App() {
     const [exercisePrefs, setExercisePrefs] = useState(saved?.exercisePrefs || {});
     const [workoutLogs, setWorkoutLogs] = useState(saved?.workoutLogs || {});
     const [completedWorkouts, setCompletedWorkouts] = useState(saved?.completedWorkouts || []);
-    const [meals, setMeals] = useState(saved?.meals || DEFAULT_MEALS);
+    const [meals, setMeals] = useState(()=>saved?.profile?.versaoPlano===8 && Array.isArray(saved.meals)?saved.meals:selectMeals(profile));
     const [foodLogs, setFoodLogs] = useState(saved?.foodLogs || []);
     const [shoppingChecked, setShoppingChecked] = useState(saved?.shoppingChecked || {});
     const [evolutionHistory, setEvolutionHistory] = useState(saved?.evolutionHistory || []);
@@ -700,25 +982,25 @@ function App() {
     });
     const [cycleData, setCycleData] = useState(saved?.cycleData || {
         privadoBloqueado: false,
-        duracaoMediaCiclo: 28,
-        duracaoMediaFluxo: 5,
+        duracaoMediaCiclo: null,
+        duracaoMediaFluxo: null,
         registros: []
     });
     const [dailyHabits, setDailyHabits] = useState(saved?.dailyHabits || {
         [new Date().toISOString().split('T')[0]]: {
             aguaMl: 0,
-            metaAguaMl: 2500,
-            sonoHoras: 0,
+            metaAguaMl: null,
+            sonoHoras: null,
             treinoFeito: false,
             diaDescansoPlanejado: false,
             alimentacaoAlinhada: false,
-            recuperacao: 4,
-            disposicao: 4,
-            estresse: 2,
-            fome: 3,
-            saciedade: 4,
-            doresMusculares: 2,
-            motivacao: 4
+            recuperacao: null,
+            disposicao: null,
+            estresse: null,
+            fome: null,
+            saciedade: null,
+            doresMusculares: null,
+            motivacao: null
         }
     });
     const [chatMessages, setChatMessages] = useState(saved?.chatMessages || [
@@ -743,7 +1025,7 @@ function App() {
     useEffect(() => {
         try {
             const payload = {
-                profile,
+                profile, extras,
                 exercisePrefs,
                 workoutLogs,
                 completedWorkouts,
@@ -760,10 +1042,10 @@ function App() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         }
         catch (e) {
-            console.error("Erro ao salvar no localStorage:", e);
+            console.error("Erro ao salvar no localStorage:", e); setToastMessage("Não foi possível salvar os dados. Espaço local insuficiente ou indisponível.");
         }
     }, [
-        profile, exercisePrefs, workoutLogs, completedWorkouts, meals,
+        profile, extras, exercisePrefs, workoutLogs, completedWorkouts, meals,
         foodLogs, shoppingChecked, evolutionHistory, bodyPhotos,
         visualAssessment, cycleData, dailyHabits, chatMessages
     ]);
@@ -787,21 +1069,21 @@ function App() {
         setToastMessage(msg);
         setTimeout(() => setToastMessage(null), 4000);
     };
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = (()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})();
     const todayHabit = dailyHabits[todayStr] || {
         aguaMl: 0,
-        metaAguaMl: 2500,
-        sonoHoras: 7,
+        metaAguaMl: null,
+        sonoHoras: null,
         treinoFeito: false,
         diaDescansoPlanejado: false,
         alimentacaoAlinhada: false,
-        recuperacao: 3,
-        disposicao: 3,
-        estresse: 3,
-        fome: 3,
-        saciedade: 3,
-        doresMusculares: 2,
-        motivacao: 4
+        recuperacao: null,
+        disposicao: null,
+        estresse: null,
+        fome: null,
+        saciedade: null,
+        doresMusculares: null,
+        motivacao: null
     };
     const updateTodayHabit = (patch) => {
         setDailyHabits(prev => ({
@@ -810,17 +1092,20 @@ function App() {
         }));
     };
     const finalizarAvaliacaoInicial = () => {
+        if (!profile.atividadeDiaria || !profile.localTreino || !profile.nivel || ![1,2,3,4,5,6].includes(Number(profile.frequenciaSemanal)) || ![3,4,5].includes(Number(profile.refeicoesPorDia)) || Number(profile.disponibilidadeMinutos)<20 || Number(profile.disponibilidadeMinutos)>180) { alert("Informe atividade diária, local, nível, frequência, refeições e duração entre 20 e 180 minutos."); return; }
         if (!profile.objetivoPrincipal || !profile.prioridadeMuscular || !profile.consentimentoPrivacidade) { alert('Selecione objetivo e prioridade e confirme o consentimento.'); return; }
         const metasNutricionais=calculateTargets(profile);
         if(!metasNutricionais){ alert('Confira idade (18–100), altura em cm (ex.: 165), peso em kg, sexo e frequência. Se os dados estiverem corretos, procure avaliação profissional.'); return; }
         let altura=Number(String(profile.alturaCm).replace(',', '.')); if(altura<=2.3) altura*=100;
         const peso=Number(String(profile.pesoAtual).replace(',', '.'));
-        setProfile({...profile,alturaCm:altura,pesoAtual:peso,pesoInicial:profile.pesoInicial||peso,avaliacaoConcluida:true,objetivosConfirmados:true,metasNutricionais,dataProximaAvaliacao:new Date(Date.now()+7*86400000).toISOString().slice(0,10)});
+        setProfile({...profile,versaoPlano:8,alturaCm:altura,pesoAtual:peso,pesoInicial:profile.pesoInicial||peso,avaliacaoConcluida:true,objetivosConfirmados:true,metasNutricionais,dataProximaAvaliacao:new Date(Date.now()+7*86400000).toISOString().slice(0,10)});
         setSelectedWorkoutDay(priorityDay(profile));
+        setMeals(selectMeals({...profile,metasNutricionais},DEFAULT_MEALS));
         setShowInitialAssessment(false); setAssessmentStep(1); showToast('Metas estimadas atualizadas.');
     };
     // Exportar Backup JSON
     const handleExportBackup = () => {
+        if(!confirm("O backup contém dados pessoais em texto aberto, inclusive fotos. Guarde em local seguro. Continuar?"))return;
         const data = localStorage.getItem(STORAGE_KEY) || '{}';
         const blob = new Blob([data], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -837,9 +1122,14 @@ function App() {
         if (!file)
             return;
         const reader = new FileReader();
-        reader.onload = (ev) => {
+        reader.onload = async (ev) => {
             try {
-                const parsed = JSON.parse(ev.target.result);
+                let parsed = JSON.parse(ev.target.result);
+                if(parsed?.format==='fitness-aes-v1'){const password=prompt('Senha do backup protegido');if(password===null)return;parsed=JSON.parse(await decryptBackup(parsed,password));}
+                if(!parsed||typeof parsed!=='object'||!parsed.profile||typeof parsed.profile!=='object')throw Error('Backup inválido');
+                for(const k of ['completedWorkouts','meals','foodLogs','evolutionHistory','bodyPhotos','chatMessages'])if(parsed[k]!=null&&!Array.isArray(parsed[k]))throw Error('Formato inválido');
+                if(!confirm('Restaurar este backup? Os registros atuais correspondentes serão substituídos.'))return;
+                if(parsed.extras && typeof parsed.extras==='object')setExtras(x=>({...x,...parsed.extras}));
                 if (parsed.profile)
                     setProfile(migrateProfile(parsed.profile));
                 if (parsed.exercisePrefs)
@@ -848,8 +1138,7 @@ function App() {
                     setWorkoutLogs(parsed.workoutLogs);
                 if (parsed.completedWorkouts)
                     setCompletedWorkouts(parsed.completedWorkouts);
-                if (parsed.meals)
-                    setMeals(parsed.meals);
+                if (parsed.profile) setMeals(parsed.profile.versaoPlano===8 && Array.isArray(parsed.meals)?parsed.meals:selectMeals(migrateProfile(parsed.profile)));
                 if (parsed.foodLogs)
                     setFoodLogs(parsed.foodLogs);
                 if (parsed.evolutionHistory)
@@ -862,6 +1151,8 @@ function App() {
                     setCycleData(parsed.cycleData);
                 if (parsed.dailyHabits)
                     setDailyHabits(parsed.dailyHabits);
+                if(parsed.chatMessages)setChatMessages(parsed.chatMessages);
+                setSelectedWorkoutDay(priorityDay(migrateProfile(parsed.profile)));
                 showToast("Dados restaurados a partir do backup!");
             }
             catch (err) {
@@ -876,23 +1167,50 @@ function App() {
         { id: 'alimentacao', label: 'Alimentação', icon: Utensils },
         { id: 'avaliacao', label: 'Minha avaliação corporal', icon: Camera },
         { id: 'evolucao', label: 'Evolução', icon: TrendingUp },
+        { id: 'cardio', label: 'Cardio e corrida', icon: Clock },
         { id: 'ciclo', label: 'Meu Ciclo', icon: Heart },
         { id: 'habitos', label: 'Hábitos', icon: CheckCircle2 },
         { id: 'relatorios', label: 'Relatórios', icon: FileText },
-        { id: 'assistente', label: 'Assistente IA', icon: MessageCircle },
+        { id: 'assistente', label: 'Assistente local', icon: MessageCircle },
         { id: 'configuracoes', label: 'Configurações', icon: Settings }
-    ];
+    ].filter(item=> (item.id!=='ciclo'||extras.cycle)&&item.id!=='avaliacao');
     // ==========================================================================
     // SUB-VIEWS DO APLICATIVO
     // ==========================================================================
     // 1. DASHBOARD PRINCIPAL (INÍCIO)
+    const [review,setReview]=useState({peso:'',cintura:'',sono:'',recuperacao:'',fome:'',desempenho:'',adesao:'',dor:'',cardio:'',observacoes:''});
+    const [reviewOpen,setReviewOpen]=useState(false);
+    const renderReview=()=>{const history=profile.revisoes||[];const last=history[history.length-1];const fields=[['peso','Peso (kg)','number'],['cintura','Cintura (cm, opcional)','number'],['sono','Sono médio (horas)','number'],['cardio','Cardio semanal (min, opcional)','number'],['observacoes','Observações sobre fotos, medidas ou sintomas (opcional)','text']];const selects=[['recuperacao','Recuperação',['Boa','Regular','Ruim']],['fome','Fome',['Baixa','Normal','Alta']],['desempenho','Desempenho',['Melhorou','Igual','Piorou','Não avaliado']],['adesao','Adesão ao plano',['Alta','Moderada','Baixa']],['dor','Dor durante treino',['Sim','Não']]];const advice=weeklyAdvice(review,last,profile.objetivoPrincipal);
+ return React.createElement("section",{className:"p-5 rounded-3xl bg-[#16121E] space-y-3"},React.createElement("h2",{className:"text-lg font-semibold"},"Revisão semanal"),React.createElement("p",{className:"text-xs text-zinc-400"},"Registre sua evolução. Sugestões locais, sem IA e sem alteração automática do plano."),React.createElement("button",{className:"p-3 rounded-xl bg-[#6D28D9]",onClick:()=>setReviewOpen(!reviewOpen)},reviewOpen?"Fechar revisão":"Preencher revisão"),reviewOpen&&React.createElement("div",{className:"space-y-3"},...fields.map(([k,l,t])=>React.createElement("label",{key:k,className:"block text-sm"},l,React.createElement("input",{type:t,step:t==='number'?'any':undefined,min:t==='number'?0:undefined,value:review[k],onChange:e=>setReview(r=>({...r,[k]:e.target.value})),className:"w-full p-2 rounded-xl bg-black/40"}))),...selects.map(([k,l,o])=>React.createElement("label",{key:k,className:"block text-sm"},l,React.createElement("select",{value:review[k],onChange:e=>setReview(r=>({...r,[k]:e.target.value})),className:"w-full p-2 rounded-xl bg-black/40"},React.createElement("option",{value:""},"Selecione"),...o.map(x=>React.createElement("option",{key:x},x))))),React.createElement("button",{className:"p-3 rounded-xl bg-[#BE6A7A]",onClick:()=>{if(!review.peso||Number(review.peso)<35||Number(review.peso)>250||review.sono===''||Number(review.sono)<0||Number(review.sono)>24||selects.some(([k])=>!review[k])){alert('Preencha peso, sono e todas as seleções.');return;}if(!confirm('Salvar revisão e manter o plano atual?'))return;setProfile(p=>({...p,pesoAtual:Number(review.peso),revisoes:[...(p.revisoes||[]),{...review,data:todayStr,advice}],dataProximaAvaliacao:new Date(Date.now()+7*86400000).toISOString().slice(0,10)}));setReviewOpen(false);showToast('Revisão salva. Plano mantido.');}},"Salvar revisão e ver sugestões")),last&&React.createElement("div",{className:"space-y-2 text-sm"},React.createElement("h3",null,"Última revisão: "+last.data),...last.advice.map((a,i)=>React.createElement("p",{key:i},"• "+a)),React.createElement("p",{className:"text-zinc-400 text-xs"},history.length+" revisão(ões) registrada(s)"),React.createElement("button",{className:"p-2 rounded-xl bg-white/10",onClick:()=>{setAssessmentStep(1);setShowInitialAssessment(true);}},"Revisar perfil e plano manualmente")));};
+    const [travel,setTravel]=useState('');
+    const [travelMinutes,setTravelMinutes]=useState('');
+    const [travelEquipment,setTravelEquipment]=useState('');
+    const [manualExercise,setManualExercise]=useState('');
+    const [manualSets,setManualSets]=useState('');
+    const [manualReps,setManualReps]=useState('');
+    const [manualGroup,setManualGroup]=useState('');
+    const [cardioDays,setCardioDays]=useState('');
+    const [cardioMinutes,setCardioMinutes]=useState('');
+    const [cardioIntensity,setCardioIntensity]=useState('');
+    const [backupPass,setBackupPass]=useState('');
+    const [backupBusy,setBackupBusy]=useState(false);
+    const audit=(message)=>setExtras(x=>({...x,changes:[...(x.changes||[]),{data:todayStr,message}]}));
+    const renderTrends=()=>panel('Tendências e decisões',...trendReport(profile.revisoes).map((t,i)=>h('p',{key:i,className:'text-sm'},t)),h('p',{className:'text-xs'},'Nenhum ajuste é automático. A revisão não modifica metas, prescrições ou cargas.'),...(extras.changes||[]).slice(-10).reverse().map((x,i)=>h('p',{key:i,className:'text-xs'},x.data+' • '+x.message)));
+    const renderTravel=()=>{const minutes=Number(travelMinutes),blocked=!emptyAnswer(profile.lesoesLimitacoes)||!emptyAnswer(profile.historicoSaude)||extras.professional;const preview=travel&&minutes>=10&&minutes<=180&&!blocked?planExercises({...profile,localTreino:travel==='Sem academia'?'Em casa':'Academia',equipamentosDisponiveis:travelEquipment,disponibilidadeMinutos:minutes,frequenciaSemanal:1},exercisePrefs,'Treino A'):[];return panel('Modo viagem e rotina',choice('Situação temporária',travel,setTravel,['Sem academia','Academia disponível']),field('Tempo disponível (min)',travelMinutes,setTravelMinutes,'number'),field('Equipamentos disponíveis',travelEquipment,setTravelEquipment),blocked&&h('p',null,'Prévia automática indisponível neste perfil. Mantenha a orientação profissional.'),...preview.map(e=>h('p',{key:e.id,className:'text-sm'},e.nome+' • '+e.series+' séries • '+e.repeticoes)),preview.length>0&&btn('Salvar esta alternativa separadamente',()=>{if(confirm('Salvar alternativa sem substituir a ficha principal?'))setExtras(x=>({...x,travelPlan:{data:todayStr,exercises:preview},changes:[...(x.changes||[]),{data:todayStr,message:'Alternativa de viagem registrada.'}]}));}),extras.travelPlan&&h('div',{className:'text-sm'},h('strong',null,'Alternativa salva: '+extras.travelPlan.data),...extras.travelPlan.exercises.map(e=>h('p',{key:e.id},e.nome+' • '+e.series+' × '+e.repeticoes)),btn('Remover alternativa',()=>patchExtras({travelPlan:null}))),h('p',{className:'text-xs'},'Use apenas movimentos conhecidos, sem dor. Não é necessário compensar treinos perdidos.'))};
+    const renderManualWorkout=()=>panel('Minha ficha manual / profissional',h('p',{className:'text-xs'},'Cadastre exercícios da sua prescrição ou ficha própria. Não altera a ficha automática.'),field('Exercício',manualExercise,setManualExercise),choice('Músculo principal',manualGroup,setManualGroup,groups),field('Séries',manualSets,setManualSets,'number'),field('Repetições ou tempo (texto)',manualReps,setManualReps),btn('Adicionar à ficha selecionada',()=>{const n=Number(manualSets);if(!manualExercise.trim()||!manualGroup||!Number.isInteger(n)||n<1||n>12||!manualReps.trim()||!selectedWorkoutDay){alert('Selecione a ficha e preencha exercício, grupo, séries e repetições.');return;}setExtras(x=>({...x,manualWorkout:[...(x.manualWorkout||[]),{id:String(Date.now()),day:selectedWorkoutDay,name:manualExercise.trim(),group:manualGroup,sets:n,reps:manualReps}],changes:[...(x.changes||[]),{data:todayStr,message:'Exercício manual adicionado a '+selectedWorkoutDay}]}));setManualExercise('');setManualSets('');setManualReps('');}),choice('Ficha',selectedWorkoutDay,setSelectedWorkoutDay,planDays(profile)),...(extras.manualWorkout||[]).filter(x=>x.day===selectedWorkoutDay).map(x=>h('div',{key:x.id,className:'p-3 rounded-xl bg-white/5 space-y-2'},h('p',null,x.name+' • '+x.sets+' × '+x.reps),btn('Registrar série deste exercício',()=>{setSetForm({exercise:x.name,group:x.group,load:'',reps:'',rir:'',pain:''});showToast('Preencha o registro por série abaixo.');}),btn('Excluir da ficha',()=>{if(confirm('Excluir este exercício da ficha manual?'))setExtras(v=>({...v,manualWorkout:(v.manualWorkout||[]).filter(z=>z.id!==x.id)}));}))));
+    const renderCardioPlan=()=>panel('Planejamento de cardio',h('p',{className:'text-xs'},'Defina o seu plano ou a orientação profissional; não é uma prescrição automática de TAF.'),field('Sessões por semana',cardioDays,setCardioDays,'number'),field('Minutos por sessão',cardioMinutes,setCardioMinutes,'number'),choice('Intensidade planejada',cardioIntensity,setCardioIntensity,['Leve','Moderada','Intensa']),btn('Salvar planejamento',()=>{const d=Number(cardioDays),m=Number(cardioMinutes);if(!Number.isInteger(d)||d<1||d>7||!(m>=1&&m<=180)||!cardioIntensity){alert('Preencha sessões, minutos e intensidade.');return;}if(confirm('Salvar o planejamento informado?')){patchExtras({cardioPlan:{days:d,minutes:m,intensity:cardioIntensity}});audit('Planejamento de cardio atualizado.');}}),extras.cardioPlan&&h('p',null,`${extras.cardioPlan.days} sessões × ${extras.cardioPlan.minutes} min • ${extras.cardioPlan.intensity} • ${extras.cardioPlan.days*extras.cardioPlan.minutes} min planejados por semana.`),h('p',null,'Minutos registrados nos últimos 7 dias: '+recent(extras.cardio).reduce((a,x)=>a+Number(x.minutos||0),0)),h('p',{className:'text-xs'},'Não aumente o volume por uma única semana de dados; considere recuperação, dor e seu nível atual.'));
+    const renderSecureBackup=()=>panel('Backup protegido por senha',h('p',{className:'text-sm'},'Protege o arquivo exportado, não os dados do navegador. Guarde a senha: não há recuperação. Use HTTPS.'),h('label',{className:'block text-sm'},'Senha (12 ou mais caracteres)',h('input',{type:'password',value:backupPass,onChange:e=>setBackupPass(e.target.value),className:'w-full p-3 rounded-xl bg-black/40',autoComplete:'new-password'})),btn(backupBusy?'Processando…':'Exportar backup criptografado',async()=>{if(backupBusy)return;if(backupPass.length<12){alert('Use uma senha com pelo menos 12 caracteres.');return;}setBackupBusy(true);try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)throw Error('Sem dados');const encrypted=await encryptBackup(raw,backupPass);const url=URL.createObjectURL(new Blob([JSON.stringify(encrypted)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='fitness-backup-protegido-'+todayStr+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setBackupPass('');showToast('Backup protegido preparado.');}catch(e){alert('Não foi possível criptografar o backup. Verifique HTTPS e armazenamento.');}finally{setBackupBusy(false);}}),h('p',{className:'text-xs'},'Para restaurar, use Restaurar backup abaixo e informe a senha quando solicitado.'));
     const renderDashboard = () => {
+        const weeklyDue=profile.avaliacaoConcluida && todayStr>=profile.dataProximaAvaliacao;
         const quote = MOTIVATIONAL_QUOTES[new Date().getDate() % MOTIVATIONAL_QUOTES.length];
         const activeMeals = meals.filter(m => m.ativo);
         const totalKcalPlanned = activeMeals.reduce((acc, m) => acc + m.kcal, 0);
         const totalProtPlanned = activeMeals.reduce((acc, m) => acc + m.proteinas, 0);
-        const waterPct = Math.min(100, Math.round((todayHabit.aguaMl / (todayHabit.metaAguaMl || 2500)) * 100));
+        const waterGoal=profile.metasNutricionais?.aguaLitros*1000||0; const waterPct=waterGoal?Math.min(100,Math.round(todayHabit.aguaMl/waterGoal*100)):0;
         return (React.createElement("div", { className: "space-y-6 animate-fadeIn" },
+            React.createElement("div",{className:"p-4 rounded-2xl bg-white/5 text-xs text-zinc-300"},"Dados locais sem criptografia. Não envie fotos íntimas ou dados sensíveis. Modelos educativos, não prescrição profissional. IA online indisponível."),
+            themeButton(), renderReadiness(), profile.avaliacaoConcluida && renderReview(),
+            weeklyDue && React.createElement("div",{className:"p-4 rounded-2xl bg-white/5"},React.createElement("p",null,"Revisão semanal: registre peso, medidas, cargas, sono, fome e recuperação. Não altere calorias com base em uma única semana ou foto."),React.createElement("button",{className:"p-2 text-purple-300",onClick:()=>setActiveTab("evolucao")},"Registrar evolução")),
             React.createElement("div", { className: "flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-gradient-to-r from-[#1E162B] via-[#261838] to-[#1A1324] p-6 rounded-3xl border border-[#C084FC]/20 shadow-xl" },
                 React.createElement("div", null,
                     React.createElement("div", { className: "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E5A9B4]/15 text-[#F3D1D8] text-xs font-medium mb-2" },
@@ -956,9 +1274,10 @@ function App() {
                         profile.prioridadeMuscular)),
                 React.createElement("div", { className: "p-5 rounded-3xl bg-[#16121E] border border-white/10" },
                     React.createElement("div", { className: "flex items-center justify-between text-zinc-400 text-xs mb-2" },
-                        React.createElement("span", null, "Pr\u00F3xima Revis\u00E3o 30 Dias"),
+                        React.createElement("span", null, "Próxima revisão semanal"),
                         React.createElement(CalendarIcon, { className: "w-4 h-4 text-[#E5A9B4]" })),
                     React.createElement("p", { className: "text-base font-semibold text-white" }, profile.dataProximaAvaliacao),
+                    React.createElement("button", {className:"mt-2 text-sm text-[#E5A9B4]",onClick:()=>{setAssessmentStep(1);setShowInitialAssessment(true);}}, "Reavaliar agora"),
                     React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Avalia\u00E7\u00E3o f\u00EDsica + ajuste de cargas"))),
             React.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-3 gap-6" },
                 React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-[#C084FC]/20 flex flex-col justify-between" },
@@ -970,7 +1289,7 @@ function App() {
                                 " treinos feitos")),
                         React.createElement("h3", { className: "text-lg font-semibold text-white" }, selectedWorkoutDay),
                         React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Aquecimento articular (5 min) + Bloco principal + Cardio estrat\u00E9gico (15 min)"),
-                        React.createElement("div", { className: "mt-4 space-y-2" }, EXERCISE_LIBRARY.filter(e => e.dia === selectedWorkoutDay).slice(0, 3).map(ex => (React.createElement("div", { key: ex.id, className: "flex items-center justify-between text-xs p-2.5 rounded-xl bg-white/5" },
+                        React.createElement("div", { className: "mt-4 space-y-2" }, planExercises(profile,exercisePrefs,selectedWorkoutDay).slice(0, 3).map(ex => (React.createElement("div", { key: ex.id, className: "flex items-center justify-between text-xs p-2.5 rounded-xl bg-white/5" },
                             React.createElement("span", { className: "text-zinc-200 font-medium" }, ex.nome),
                             React.createElement("span", { className: "text-[#E5A9B4]" },
                                 ex.series,
@@ -1009,7 +1328,7 @@ function App() {
                             React.createElement("span", { className: "text-xs font-semibold text-white" },
                                 todayHabit.aguaMl,
                                 " / ",
-                                todayHabit.metaAguaMl,
+                                waterGoal || "Não definida",
                                 " ml (",
                                 waterPct,
                                 "%)")),
@@ -1072,8 +1391,8 @@ function App() {
     };
     // 2. PERSONAL TRAINER — MEUS TREINOS & BIBLIOTECA DE PREFERÊNCIAS
     const renderWorkouts = () => {
-        const days = [...new Set([priorityDay(profile), ...EXERCISE_LIBRARY.map(e => e.dia)])];
-        const exercisesOfDay = EXERCISE_LIBRARY.filter(e => e.dia === selectedWorkoutDay);
+        const days = planDays(profile);
+        const exercisesOfDay = planExercises(profile,exercisePrefs,selectedWorkoutDay);
         const handleLogSet = (exId, field, value) => {
             setWorkoutLogs(prev => ({
                 ...prev,
@@ -1106,6 +1425,8 @@ function App() {
             showToast(`Desempenho registrado em ${ex.nome}!`);
         };
         const handleCompleteDayWorkout = () => {
+            if(!exercisesOfDay.length){showToast('Nenhuma ficha automática disponível.');return;}
+            if(completedWorkouts.some(x=>x.data===todayStr&&x.dia===selectedWorkoutDay)){showToast('Esta ficha já foi registrada hoje.');return;}
             const record = { id: Date.now(), data: todayStr, dia: selectedWorkoutDay };
             setCompletedWorkouts(prev => [...prev, record]);
             updateTodayHabit({ treinoFeito: true });
@@ -1114,8 +1435,8 @@ function App() {
         return (React.createElement("div", { className: "space-y-6" },
             React.createElement("div", { className: "flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#16121E] p-6 rounded-3xl border border-white/10" },
                 React.createElement("div", null,
-                    React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "Personal Trainer \u2014 Treinamento 4x/Semana"),
-                    React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Estrutura equilibrada com prioridade em Quadr\u00EDceps, Posteriores, Gl\u00FAteo M\u00E1ximo/M\u00E9dio e Panturrilhas.")),
+                    React.createElement("h2", { className: "text-2xl font-semibold text-white" }, `Treinos — ${planDays(profile).length} fichas modelo`),
+                    React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Prioridade: " + profile.prioridadeMuscular + ". Modelos limitados à biblioteca de academia; se houver condição de saúde ou dor informada, a ficha fica suspensa para revisão profissional.")),
                 React.createElement("div", { className: "flex gap-2 bg-black/40 p-1.5 rounded-2xl border border-white/10" },
                     React.createElement("button", { onClick: () => setWorkoutSubTab('ficha'), className: `px-4 py-2 rounded-xl text-xs font-medium transition ${workoutSubTab === 'ficha' ? 'bg-[#6D28D9] text-white' : 'text-zinc-400 hover:text-white'}` }, "Ficha & Cron\u00F4metro"),
                     React.createElement("button", { onClick: () => setWorkoutSubTab('preferencias'), className: `px-4 py-2 rounded-xl text-xs font-medium transition ${workoutSubTab === 'preferencias' ? 'bg-[#BE6A7A] text-white' : 'text-zinc-400 hover:text-white'}` }, "Meus Exerc\u00EDcios (Prefer\u00EAncias)"))),
@@ -1158,7 +1479,7 @@ function App() {
                 React.createElement("div", { className: "p-4 rounded-2xl bg-[#16121E] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3" },
                     React.createElement("div", null,
                         React.createElement("h4", { className: "text-xs font-semibold text-[#E9D5FF] uppercase tracking-wider" }, "1. Aquecimento & Prepara\u00E7\u00E3o Articular (5 a 8 min)"),
-                        React.createElement("p", { className: "text-xs text-zinc-300 mt-1" }, "Mobilidade de quadril (90/90), ativa\u00E7\u00E3o de gl\u00FAteo m\u00E9dio com mini-band ou abdu\u00E7\u00E3o leve e 1 s\u00E9rie de aquecimento com 50% da carga no primeiro exerc\u00EDcio.")),
+                        React.createElement("p", { className: "text-xs text-zinc-300 mt-1" }, "Aquecimento leve e progressivo, específico para os movimentos do dia, sem dor.")),
                     React.createElement("span", { className: "text-[11px] px-3 py-1 rounded-full bg-white/5 text-zinc-300 shrink-0" }, "Previne les\u00F5es e melhora recrutamento")),
                 React.createElement("div", { className: "space-y-4" }, exercisesOfDay.map((ex) => {
                     const pref = exercisePrefs[ex.id] || {};
@@ -1189,7 +1510,7 @@ function App() {
                                                     : 'bg-[#C084FC]/20 text-[#E9D5FF]'}` }, pref.status)),
                                         canProgress && (React.createElement("span", { className: "text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center gap-1" },
                                             React.createElement(TrendingUp, { className: "w-3 h-3" }),
-                                            " Sugest\u00E3o: aumentar +1 a 2 kg mantendo t\u00E9cnica!"))),
+                                            " Consulte o registro por série antes de progredir."))),
                                     React.createElement("p", { className: "text-xs text-[#E5A9B4] mt-0.5" },
                                         "Foco: ",
                                         ex.grupoPrincipal,
@@ -1298,7 +1619,49 @@ function App() {
     // 3. NUTRICIONISTA — ALIMENTAÇÃO PRÁTICA & DIÁRIO SEM CULPA
     const [customMealText, setCustomMealText] = useState('');
     const [customMealOffPlan, setCustomMealOffPlan] = useState(false);
+    const [foodForm,setFoodForm]=useState({name:'',portion:'',kcal:'',p:'',c:'',g:'',price:''});
+    const [planType,setPlanType]=useState('Dias úteis');
+    const [mealForm,setMealForm]=useState({meal:'',time:'',food:'',grams:''});
+    const [swapForm,setSwapForm]=useState({row:'',food:''});
+    const [budgetForm,setBudgetForm]=useState('');
+    const [batchDays,setBatchDays]=useState('');
+    const renderFoodPlanner=()=>{
+      const foods=extras.foodCatalog||[], plans=extras.foodPlans||{}, rows=plans[planType]||[];
+      const changeFood=(k,v)=>setFoodForm(x=>({...x,[k]:v}));
+      const changeMeal=(k,v)=>setMealForm(x=>({...x,[k]:v}));
+      const putRows=fn=>setExtras(x=>({...x,foodPlans:{...x.foodPlans,[planType]:fn(x.foodPlans?.[planType]||[])}}));
+      const number=v=>Number(String(v).replace(',','.'));
+      const valid=v=>String(v).trim()!==''&&Number.isFinite(number(v))&&number(v)>=0;
+      const calc=(f,g)=>{const r=g/f.portion;return {kcal:f.kcal*r,p:f.p*r,c:f.c*r,g:f.g*r,cost:f.price===null?null:f.price*g/1000};};
+      const totals=rows.reduce((a,r)=>{const z=calc(r.food,r.grams);return {kcal:a.kcal+z.kcal,p:a.p+z.p,c:a.c+z.c,g:a.g+z.g,cost:a.cost+(z.cost||0),missing:a.missing+(z.cost===null?1:0)};},{kcal:0,p:0,c:0,g:0,cost:0,missing:0});
+      const fmt=n=>Number(n).toFixed(1), money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+      const selectedRow=rows.find(r=>r.id===swapForm.row), candidate=foods.find(f=>f.id===swapForm.food);
+      const swapGrams=selectedRow&&candidate&&candidate.kcal>0?Math.round(calc(selectedRow.food,selectedRow.grams).kcal/candidate.kcal*candidate.portion):null;
+      const old=selectedRow?calc(selectedRow.food,selectedRow.grams):null, next=swapGrams>0?calc(candidate,swapGrams):null;
+      const days=number(batchDays), batch={}; rows.forEach(r=>{batch[r.food.name]=(batch[r.food.name]||0)+r.grams;});
+      const budget=extras.foodBudget?.[planType];
+      const stat=z=>`${fmt(z.kcal)} kcal • P ${fmt(z.p)} g • C ${fmt(z.c)} g • G ${fmt(z.g)} g`;
+      return panel('Planejamento alimentar personalizado',h('p',{className:'text-sm'},'Monte seu próprio plano ou transcreva a dieta do nutricionista. Este planejamento é independente do modelo automático; não altera prescrições. Confira rótulos, alergênicos e pesos crus/cozidos. Nenhum alimento é cadastrado por padrão.'),
+        h('h3',{className:'font-semibold'},'1. Minha biblioteca de alimentos'),
+        ...[['name','Alimento e estado (cru, cozido, marca)','text'],['portion','Porção do rótulo (g)','number'],['kcal','Energia da porção (kcal)','number'],['p','Proteínas (g)','number'],['c','Carboidratos (g)','number'],['g','Gorduras (g)','number'],['price','Preço por kg (R$, opcional)','number']].map(([k,l,t])=>field(l,foodForm[k],v=>changeFood(k,v),t)),
+        btn('Cadastrar alimento',()=>{if(!foodForm.name.trim()||!['portion','kcal','p','c','g'].every(k=>valid(foodForm[k]))||number(foodForm.portion)<=0||(foodForm.price!==''&&!valid(foodForm.price))){alert('Preencha os valores do rótulo e uma porção maior que zero.');return;}const f={id:String(Date.now()),name:foodForm.name.trim(),...Object.fromEntries(['portion','kcal','p','c','g'].map(k=>[k,number(foodForm[k])])),price:foodForm.price===''?null:number(foodForm.price)};if(f.p+f.c+f.g>f.portion*1.05){alert('Confira os macros e o peso da porção.');return;}setExtras(x=>({...x,foodCatalog:[...(x.foodCatalog||[]),f]}));setFoodForm({name:'',portion:'',kcal:'',p:'',c:'',g:'',price:''});}),
+        ...foods.map(f=>h('div',{key:f.id,className:'p-2 rounded-xl bg-white/5 text-sm'},f.name+' • '+f.portion+' g • '+stat(f),btn('Excluir da biblioteca',()=>{if(confirm('Excluir da biblioteca? Refeições já cadastradas serão mantidas.'))setExtras(x=>({...x,foodCatalog:(x.foodCatalog||[]).filter(a=>a.id!==f.id)}));}))),
+        h('h3',{className:'font-semibold'},'2. Plano por tipo de dia'),btn('Copiar modelo automático para edição',()=>{if(extras.professional||!meals.length||[profile.alergias,profile.restricoesAlimentares,profile.historicoSaude].some(v=>!emptyAnswer(v))){alert('Modelo automático indisponível neste perfil.');return;}const source=meals.filter(m=>m.ativo).flatMap(m=>m.alimentos.filter(a=>Array.isArray(a.composition)).map((a,i)=>{const [name,p,c,g]=a.composition;return {id:m.id+'-'+i+'-'+Date.now(),meal:m.nome,time:m.horarioSugerido,grams:a.gramas,food:{id:'model-'+name,name,portion:100,kcal:4*p+4*c+9*g,p,c,g,price:null}};}));if(!source.length){alert('Sem alimentos com composição disponível. Refaça a avaliação.');return;}if(confirm('Substituir somente o plano manual deste tipo de dia por uma cópia editável do modelo?')){putRows(()=>source);audit('Modelo alimentar copiado para '+planType);}}),choice('Tipo de dia',planType,v=>{if(v){setPlanType(v);setSwapForm({row:'',food:''});}},['Dias úteis','Final de semana']),
+        field('Nome da refeição',mealForm.meal,v=>changeMeal('meal',v)),field('Horário (opcional)',mealForm.time,v=>changeMeal('time',v),'time'),
+        h('select',{className:'w-full p-3 rounded-xl bg-black/40',value:mealForm.food,onChange:e=>changeMeal('food',e.target.value)},h('option',{value:''},'Selecione alimento'),...foods.map(f=>h('option',{key:f.id,value:f.id},f.name))),field('Quantidade (g)',mealForm.grams,v=>changeMeal('grams',v),'number'),
+        btn('Adicionar ao plano',()=>{const f=foods.find(x=>x.id===mealForm.food);if(!f||!mealForm.meal.trim()||!valid(mealForm.grams)||number(mealForm.grams)<=0){alert('Informe refeição, alimento e quantidade positiva.');return;}putRows(r=>[...r,{id:String(Date.now()),meal:mealForm.meal.trim(),time:mealForm.time,food:f,grams:number(mealForm.grams)}]);setMealForm(x=>({...x,food:'',grams:''}));}),
+        ...rows.map(r=>h('div',{key:r.id,className:'p-3 rounded-xl bg-white/5 space-y-2'},h('strong',null,r.meal+' '+r.time),h('p',null,r.food.name+' • '+r.grams+' g'),h('p',{className:'text-xs'},stat(calc(r.food,r.grams))),btn('Editar quantidade',()=>{const v=prompt('Nova quantidade em gramas',String(r.grams));if(v!==null&&valid(v)&&number(v)>0)putRows(a=>a.map(x=>x.id===r.id?{...x,grams:number(v)}:x));}),btn('Remover',()=>putRows(a=>a.filter(x=>x.id!==r.id))))),
+        h('p',{className:'font-semibold'},'Total planejado: '+stat(totals)),h('p',{className:'text-xs'},'Meta estimada do perfil: '+(profile.metasNutricionais?.kcalAlvo??'não definida')+' kcal. Os totais não representam consumo real.'),
+        h('h3',{className:'font-semibold'},'3. Comparar substituição'),h('select',{className:'w-full p-3 rounded-xl bg-black/40',value:swapForm.row,onChange:e=>setSwapForm(x=>({...x,row:e.target.value}))},h('option',{value:''},'Alimento do plano'),...rows.map(r=>h('option',{key:r.id,value:r.id},r.meal+' — '+r.food.name))),h('select',{className:'w-full p-3 rounded-xl bg-black/40',value:swapForm.food,onChange:e=>setSwapForm(x=>({...x,food:e.target.value}))},h('option',{value:''},'Substituto da biblioteca'),...foods.map(f=>h('option',{key:f.id,value:f.id},f.name))),
+        next&&h('div',{className:'space-y-2'},h('p',null,'Porção equivalente em energia: '+swapGrams+' g'),h('p',null,'Antes: '+stat(old)),h('p',null,'Depois: '+stat(next)),h('p',{className:'text-xs'},'Equivalência calórica não garante equivalência de macros, micronutrientes ou segurança para alergias.'),btn('Confirmar troca',()=>{if(confirm('Confirmar a substituição manual? Confira sua prescrição e restrições.')){putRows(a=>a.map(r=>r.id===selectedRow.id?{...r,food:candidate,grams:swapGrams}:r));setSwapForm({row:'',food:''});}})),
+        h('h3',{className:'font-semibold'},'4. Orçamento e marmitas'),field('Orçamento diário (R$)',budgetForm,setBudgetForm,'number'),btn('Salvar orçamento',()=>{if(valid(budgetForm))setExtras(x=>({...x,foodBudget:{...x.foodBudget,[planType]:number(budgetForm)}}));else alert('Informe um valor válido.');}),h('p',null,'Custo conhecido por dia: '+money(totals.cost)+(totals.missing?' • '+totals.missing+' item(ns) sem preço':'')),budget!=null&&h('p',null,'Orçamento: '+money(budget)+(totals.missing?' • comparação incompleta':totals.cost>budget?' • acima do orçamento':' • dentro do orçamento')),
+        field('Quantos dias preparar?',batchDays,setBatchDays,'number'),Number.isInteger(days)&&days>0&&days<=31&&h('div',null,...Object.entries(batch).map(([name,g])=>h('p',{key:name},name+': '+fmt(g*days)+' g')),h('p',{className:'text-xs'},'Peso conforme cadastrado, sem conversão de rendimento culinário. Custo conhecido: '+money(totals.cost*days)))
+      );
+    };
+
     const renderNutrition = () => {
+        const restricted = [profile.alergias,profile.restricoesAlimentares,profile.historicoSaude].some(v=>!['','nenhuma','nenhum','não','nao'].includes(String(v||'').trim().toLowerCase()));
+        if((restricted || !meals.length) && nutritionSubTab!=='diario') return React.createElement("div",{className:"p-6 rounded-3xl bg-[#16121E] space-y-4"},React.createElement("h2",null,"Cardápio aguardando revisão"),React.createElement("p",null,"Há restrições, preferências negativas ou condições informadas. A biblioteca não consegue garantir substituições seguras. Revise com um nutricionista."),React.createElement("button",{onClick:()=>setNutritionSubTab('diario'),className:"p-3 rounded-xl bg-[#6D28D9]"},"Abrir diário alimentar"));
         const activeMeals = meals.filter(m => m.ativo);
         const totalKcal = activeMeals.reduce((s, m) => s + m.kcal, 0);
         const totalP = activeMeals.reduce((s, m) => s + m.proteinas, 0);
@@ -1312,7 +1675,7 @@ function App() {
                 return;
             const guidance = customMealOffPlan
                 ? "Tudo bem sair do planejado! Não faça jejum compensatório nem corte o jantar. Apenas retome sua próxima refeição normalmente com boa proteína, água e vegetais. Uma refeição isolada não anula sua consistência."
-                : "Ótimo registro! Manter refeições simples, proteicas e nutritivas sustenta sua energia para os treinos de pernas e glúteos.";
+                : "Ótimo registro! Manter refeições simples, proteicas e nutritivas sustenta sua energia para sua rotina de treinos.";
             const entry = {
                 id: Date.now(),
                 data: todayStr,
@@ -1329,7 +1692,7 @@ function App() {
         return (React.createElement("div", { className: "space-y-6" },
             React.createElement("div", { className: "flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#16121E] p-6 rounded-3xl border border-white/10" },
                 React.createElement("div", null,
-                    React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "Nutricionista \u2014 Alimenta\u00E7\u00E3o Brasileira Pr\u00E1tica"),
+                    React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "Modelo educativo \u2014 Alimenta\u00E7\u00E3o Brasileira Pr\u00E1tica"),
                     React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Comida de verdade, acess\u00EDvel, r\u00E1pida e sem terrorismo nutricional. Personalize o n\u00FAmero de refei\u00E7\u00F5es conforme sua rotina.")),
                 React.createElement("div", { className: "flex flex-wrap gap-2 bg-black/40 p-1.5 rounded-2xl border border-white/10" }, [
                     { id: 'cardapio', label: 'Cardápio modelo & Trocas' },
@@ -1340,7 +1703,7 @@ function App() {
             React.createElement("div", { className: "p-5 rounded-3xl bg-gradient-to-r from-[#1E162B] to-[#261838] border border-[#E5A9B4]/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-4" },
                 React.createElement("div", null,
                     React.createElement("p", { className: "text-xs text-[#F3D1D8] font-medium" }, profile.avaliacaoConcluida && profile.metasNutricionais
-                        ? `Meta Individual Calculada: ${profile.metasNutricionais.kcalAlvo} kcal/dia`
+                        ? `Estimativa energética (não prescrição): ${profile.metasNutricionais.kcalAlvo} kcal/dia`
                         : "Modo Sugestão Equilibrada (Conclua a Avaliação Inicial para cálculo calórico individual)"),
                     React.createElement("p", { className: "text-sm text-white font-semibold mt-1" },
                         "Soma das ",
@@ -1423,7 +1786,7 @@ function App() {
                         React.createElement("strong", null, "Nutri IA:"),
                         " ",
                         log.orientacaoNutri)))))))),
-            nutritionSubTab === 'compras' && (React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, SHOPPING_LIST_ITEMS.map(cat => (React.createElement("div", { key: cat.categoria, className: "p-5 rounded-3xl bg-[#16121E] border border-white/10 space-y-3" },
+            nutritionSubTab === 'compras' && (React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, [{categoria:"Alimentos do cardápio (por dia)",itens:activeMeals.flatMap(m=>m.alimentos.map(a=>`${a.item} — ${a.gramas} g`))}].map(cat => (React.createElement("div", { key: cat.categoria, className: "p-5 rounded-3xl bg-[#16121E] border border-white/10 space-y-3" },
                 React.createElement("h4", { className: "text-sm font-semibold text-[#E5A9B4] flex items-center gap-2" },
                     React.createElement(ShoppingCart, { className: "w-4 h-4" }),
                     " ",
@@ -1434,7 +1797,7 @@ function App() {
                         React.createElement("input", { type: "checkbox", checked: checked, onChange: () => setShoppingChecked(prev => ({ ...prev, [item]: !checked })), className: "rounded accent-[#C084FC]" }),
                         React.createElement("span", { className: checked ? 'line-through text-zinc-500' : '' }, item)));
                 }))))))),
-            nutritionSubTab === 'receitas' && (React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, QUICK_RECIPES.map(rec => (React.createElement("div", { key: rec.titulo, className: "p-5 rounded-3xl bg-[#16121E] border border-white/10 space-y-2.5" },
+            nutritionSubTab === 'receitas' && (React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, QUICK_RECIPES.filter(rec=>emptyAnswer(profile.alimentosNaoGosta)).map(rec => (React.createElement("div", { key: rec.titulo, className: "p-5 rounded-3xl bg-[#16121E] border border-white/10 space-y-2.5" },
                 React.createElement("div", { className: "flex items-center justify-between" },
                     React.createElement("span", { className: "text-[11px] px-2.5 py-0.5 rounded-full bg-[#C084FC]/20 text-[#E9D5FF]" },
                         rec.tempo,
@@ -1507,28 +1870,7 @@ function App() {
                         ")",
                         React.createElement("input", { type: "file", accept: "image/*", className: "hidden", onChange: (e) => handlePhotoUpload(angulo, e.target.files?.[0]) }))));
             })),
-            React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 space-y-4" },
-                React.createElement("div", { className: "flex items-start justify-between gap-4" },
-                    React.createElement("div", null,
-                        React.createElement("h3", { className: "text-base font-semibold text-white" }, "Avalia\u00E7\u00E3o Visual & Propor\u00E7\u00F5es Corporais"),
-                        React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Nota \u00E9tica: Fotografias n\u00E3o determinam biotipo gen\u00E9tico como senten\u00E7a, n\u00E3o estimam percentual de gordura com precis\u00E3o e n\u00E3o substituem avalia\u00E7\u00E3o cl\u00EDnica. Usamos apenas para orientar propor\u00E7\u00F5es e foco de treino."))),
-                React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" },
-                    React.createElement("div", null,
-                        React.createElement("label", { className: "block text-xs text-zinc-300 mb-1.5" }, "Rela\u00E7\u00E3o visual cintura, quadril e ombros"),
-                        React.createElement("textarea", { rows: 2, value: visualAssessment.proporcoes, onChange: (e) => setVisualAssessment({ ...visualAssessment, proporcoes: e.target.value }), placeholder: "Ex: Desejo destacar a linha de cintura trabalhando deltoides laterais e gl\u00FAteo m\u00E9dio...", className: "w-full p-3 rounded-2xl bg-black/40 border border-white/10 text-xs text-white outline-none focus:border-[#E5A9B4]" })),
-                    React.createElement("div", null,
-                        React.createElement("label", { className: "block text-xs text-zinc-300 mb-1.5" }, "Distribui\u00E7\u00E3o aparente de volume e regi\u00F5es de foco"),
-                        React.createElement("textarea", { rows: 2, value: visualAssessment.regioesFoco, onChange: (e) => setVisualAssessment({ ...visualAssessment, regioesFoco: e.target.value }), className: "w-full p-3 rounded-2xl bg-black/40 border border-white/10 text-xs text-white outline-none focus:border-[#E5A9B4]" }))),
-                React.createElement("div", { className: "p-4 rounded-2xl bg-[#6D28D9]/15 border border-[#C084FC]/30 text-xs text-zinc-200 space-y-1" },
-                    React.createElement("p", { className: "font-semibold text-[#E9D5FF]" }, "Diretriz T\u00E9cnica da Sua Equipe:"),
-                    React.createElement("p", null,
-                        "Com base nos seus dados (",
-                        profile.alturaCm,
-                        " cm, ",
-                        profile.pesoAtual,
-                        " kg) e prioridade em ",
-                        React.createElement("strong", null, "pernas e gl\u00FAteos"),
-                        ", combinamos est\u00EDmulos compostos (agachamento, eleva\u00E7\u00E3o p\u00E9lvica, stiff) com trabalho de deltoides laterais e dorsais para criar harmonia visual e defini\u00E7\u00E3o sustent\u00E1vel.")))));
+            h("p",{className:"text-xs"},"Fotos são registros opcionais, sem análise automatizada. Não armazene imagens íntimas: não há criptografia.")));
     };
     // 5. EVOLUÇÃO CORPORAL & COMPARAÇÃO DE FOTOS
     const [newEvo, setNewEvo] = useState({
@@ -1604,58 +1946,40 @@ function App() {
     };
     // 6. MEU CICLO — ACOMPANHAMENTO DO CICLO MENSTRUAL
     const [cycleForm, setCycleForm] = useState({
-        dataInicio: todayStr,
-        duracaoFluxo: 5,
-        colicas: 'Leve',
-        inchaco: 'Moderado',
-        apetite: 'Normal',
-        humor: 'Estável',
-        disposicao: 'Boa',
+        dataInicio: '',
+        duracaoFluxo: '',
+        colicas: '',
+        inchaco: '',
+        apetite: '',
+        humor: '',
+        disposicao: '',
         sintomas: ''
     });
     const renderCycle = () => {
         const handleAddCycle = (e) => {
             e.preventDefault();
+            if(!cycleForm.dataInicio||cycleForm.dataInicio>todayStr||Number(cycleForm.duracaoFluxo)<1||Number(cycleForm.duracaoFluxo)>12){alert("Informe data válida e duração de 1 a 12 dias.");return;}
             setCycleData(prev => ({
                 ...prev,
                 registros: [{ id: Date.now(), ...cycleForm }, ...prev.registros]
             }));
-            showToast("Registro do ciclo salvo com privacidade.");
+            showToast("Registro do ciclo salvo localmente.");
         };
         const lastReg = cycleData.registros[0];
-        let faseEstimada = "Registre a data da última menstruação para estimativas aproximadas";
+        let faseEstimada = "Registre a data da última menstruação e seus sintomas";
         let recomendacaoTreino = "Mantenha seu treino regular observando sua energia diária.";
-        if (lastReg) {
-            const diffDays = Math.floor((new Date(todayStr) - new Date(lastReg.dataInicio)) / (1000 * 60 * 60 * 24)) + 1;
-            const dayInCycle = ((diffDays - 1) % (cycleData.duracaoMediaCiclo || 28)) + 1;
-            if (dayInCycle <= (lastReg.duracaoFluxo || 5)) {
-                faseEstimada = `Dia ${dayInCycle} do ciclo • Período Menstrual (estimativa)`;
-                recomendacaoTreino = "Se houver cólica ou fadiga, reduza 10–15% das cargas ou priorize caminhada leve e mobilidade sem culpa.";
-            }
-            else if (dayInCycle <= 13) {
-                faseEstimada = `Dia ${dayInCycle} do ciclo • Fase Folicular Estimada`;
-                recomendacaoTreino = "Muitas mulheres relatam maior disposição e tolerância ao treino nesta janela — aproveite se estiver se sentindo bem!";
-            }
-            else if (dayInCycle <= 16) {
-                faseEstimada = `Dia ${dayInCycle} do ciclo • Janela Ovulatória Aproximada`;
-                recomendacaoTreino = "Boa força, apenas redobre atenção à estabilidade articular e aquecimento de joelhos/quadril.";
-            }
-            else {
-                faseEstimada = `Dia ${dayInCycle} do ciclo • Fase Lútea Estimada`;
-                recomendacaoTreino = "Retenção hídrica (+0,5 a 1,5 kg na balança) e maior apetite podem ocorrer. Não se assuste com o peso e foque em fibras e proteínas.";
-            }
-        }
+        if (lastReg) { faseEstimada="Último início registrado: "+lastReg.dataInicio; recomendacaoTreino="Adapte o esforço aos sintomas atuais, não a uma fase presumida. Se dor intensa ou sintomas persistentes, procure avaliação."; }
         return (React.createElement("div", { className: "space-y-6" },
             React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4" },
                 React.createElement("div", null,
                     React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "Meu Ciclo"),
-                    React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Dados protegidos localmente. Previs\u00F5es s\u00E3o apenas aproxima\u00E7\u00F5es educativas \u2014 nunca use como m\u00E9todo contraceptivo ou diagn\u00F3stico.")),
+                    React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Dados locais sem criptografia. Previs\u00F5es s\u00E3o apenas aproxima\u00E7\u00F5es educativas \u2014 nunca use como m\u00E9todo contraceptivo ou diagn\u00F3stico.")),
                 React.createElement("div", { className: "flex gap-2" },
                     React.createElement("button", { onClick: () => setCycleData(prev => ({ ...prev, privadoBloqueado: !prev.privadoBloqueado })), className: "px-4 py-2 rounded-xl bg-white/10 text-xs text-white flex items-center gap-1.5" },
                         React.createElement(Lock, { className: "w-3.5 h-3.5 text-[#E5A9B4]" }),
                         cycleData.privadoBloqueado ? 'Desbloquear Visualização' : 'Ocultar Dados'),
                     React.createElement("button", { onClick: () => {
-                            setCycleData({ privadoBloqueado: false, duracaoMediaCiclo: 28, duracaoMediaFluxo: 5, registros: [] });
+                            setCycleData({ privadoBloqueado: false, duracaoMediaCiclo: null, duracaoMediaFluxo: null, registros: [] });
                             showToast("Histórico do ciclo excluído.");
                         }, className: "px-4 py-2 rounded-xl bg-rose-500/20 text-rose-200 text-xs flex items-center gap-1.5" },
                         React.createElement(Trash2, { className: "w-3.5 h-3.5" }),
@@ -1679,6 +2003,7 @@ function App() {
                         React.createElement("div", null,
                             React.createElement("label", { className: "block text-[11px] text-zinc-400 mb-1" }, "C\u00F3licas"),
                             React.createElement("select", { value: cycleForm.colicas, onChange: (e) => setCycleForm({ ...cycleForm, colicas: e.target.value }), className: "w-full p-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white" },
+                                React.createElement("option", {value:""}, "Não informado"),
                                 React.createElement("option", null, "Nenhuma"),
                                 React.createElement("option", null, "Leve"),
                                 React.createElement("option", null, "Moderada"),
@@ -1686,6 +2011,7 @@ function App() {
                         React.createElement("div", null,
                             React.createElement("label", { className: "block text-[11px] text-zinc-400 mb-1" }, "Incha\u00E7o / Reten\u00E7\u00E3o"),
                             React.createElement("select", { value: cycleForm.inchaco, onChange: (e) => setCycleForm({ ...cycleForm, inchaco: e.target.value }), className: "w-full p-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white" },
+                                React.createElement("option", {value:""}, "Não informado"),
                                 React.createElement("option", null, "Nenhum"),
                                 React.createElement("option", null, "Leve"),
                                 React.createElement("option", null, "Moderado"),
@@ -1693,12 +2019,14 @@ function App() {
                         React.createElement("div", null,
                             React.createElement("label", { className: "block text-[11px] text-zinc-400 mb-1" }, "Apetite"),
                             React.createElement("select", { value: cycleForm.apetite, onChange: (e) => setCycleForm({ ...cycleForm, apetite: e.target.value }), className: "w-full p-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white" },
+                                React.createElement("option", {value:""}, "Não informado"),
                                 React.createElement("option", null, "Normal"),
                                 React.createElement("option", null, "Reduzido"),
                                 React.createElement("option", null, "Aumentado / Vontade de doce"))),
                         React.createElement("div", null,
                             React.createElement("label", { className: "block text-[11px] text-zinc-400 mb-1" }, "Disposi\u00E7\u00E3o p/ Treinar"),
                             React.createElement("select", { value: cycleForm.disposicao, onChange: (e) => setCycleForm({ ...cycleForm, disposicao: e.target.value }), className: "w-full p-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white" },
+                                React.createElement("option", {value:""}, "Não informado"),
                                 React.createElement("option", null, "Alta"),
                                 React.createElement("option", null, "Boa"),
                                 React.createElement("option", null, "Moderada"),
@@ -1760,9 +2088,9 @@ function App() {
                         React.createElement("div", { className: "flex justify-between text-xs mb-1" },
                             React.createElement("span", { className: "text-zinc-300" }, s.label),
                             React.createElement("span", { className: "text-[#E5A9B4] font-semibold" },
-                                todayHabit[s.key] || 3,
+                                todayHabit[s.key] ?? "Não informado",
                                 " / 5")),
-                        React.createElement("input", { type: "range", min: "1", max: "5", value: todayHabit[s.key] || 3, onChange: (e) => updateTodayHabit({ [s.key]: Number(e.target.value) }), className: "w-full accent-[#C084FC]" })))))),
+                        React.createElement("select", {value:todayHabit[s.key]??"",onChange:e=>updateTodayHabit({[s.key]:e.target.value?Number(e.target.value):null}),className:"w-full p-2 bg-black/40 rounded-xl"},React.createElement("option",{value:""},"Não informado"),...[1,2,3,4,5].map(v=>React.createElement("option",{key:v,value:v},v)))))))),
                 React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 space-y-4" },
                     React.createElement("div", { className: "flex items-center justify-between" },
                         React.createElement("h3", { className: "text-base font-semibold text-white" }, "Calend\u00E1rio Integrado"),
@@ -1837,7 +2165,7 @@ function App() {
                     React.createElement("div", { className: "p-4 rounded-2xl bg-black/30 space-y-1.5" },
                         React.createElement("p", { className: "font-semibold text-emerald-300" }, "\u2728 Pontos Positivos Identificados"),
                         React.createElement("ul", { className: "list-disc pl-4 text-zinc-300 space-y-1" },
-                            React.createElement("li", null, "Estrutura de treino dividida em 4 dias com \u00EAnfase inteligente em posteriores, quadr\u00EDceps e gl\u00FAteos."),
+                            React.createElement("li", null, "Estrutura de treino baseada na frequência e prioridade selecionadas."),
                             React.createElement("li", null, "Card\u00E1pio baseado em comida brasileira acess\u00EDvel, facilitando ades\u00E3o real sem restri\u00E7\u00F5es extremas."),
                             React.createElement("li", null, "Monitoramento integrado de sono, \u00E1gua e ciclo menstrual para evitar interpreta\u00E7\u00F5es erradas do peso."))),
                     React.createElement("div", { className: "p-4 rounded-2xl bg-black/30 space-y-1.5" },
@@ -1846,7 +2174,7 @@ function App() {
                             !profile.avaliacaoConcluida && (React.createElement("li", null, "Concluir as 7 etapas da Avalia\u00E7\u00E3o Inicial para liberar seu c\u00E1lculo individual de calorias e macros.")),
                             React.createElement("li", null, "Registrar suas cargas na aba \u201CMeus treinos\u201D para ativar as sugest\u00F5es autom\u00E1ticas de progress\u00E3o."),
                             React.createElement("li", null,
-                                "Realizar a revis\u00E3o completa de 30 dias na data ",
+                                "Realizar a revisão semanal na data ",
                                 profile.dataProximaAvaliacao,
                                 ".")))))));
     };
@@ -1861,7 +2189,7 @@ function App() {
         setChatMessages(updatedHistory);
         setChatInput('');
         setChatLoading(true);
-        setChatMessages(prev => [...prev, { role: 'assistant', text: 'O assistente IA ainda não está conectado nesta versão. Nenhum dado foi enviado para serviços de IA.' }]);
+        setChatMessages(prev => [...prev, { role: 'assistant', text: /dor|colic|lombar/.test(norm(userMsg)) ? 'Interrompa exercícios dolorosos e procure avaliação se persistir.' : /cardio|corrida|taf/.test(norm(userMsg)) ? ('Nos últimos 7 dias você registrou '+recent(extras.cardio).reduce((a,x)=>a+Number(x.minutos||0),0)+' minutos de cardio. '+(extras.runGoal?'Sua meta é '+extras.runGoal.distance+' km em '+extras.runGoal.minutes+' min. ':'Você ainda não definiu uma meta de corrida. ')+'Compare recuperação e desempenho antes de mudar o volume.') : /carga|muscul|series|volume/.test(norm(userMsg)) ? ('Séries registradas nos últimos 7 dias por músculo principal: '+(Object.entries(volumeSummary()).map(([g,n])=>g+': '+n).join(', ')||'nenhuma')+'. Registros incompletos não comprovam volume insuficiente. Não altero a ficha automaticamente.') : /revis|evolu|semana/.test(norm(userMsg)) ? [...((profile.revisoes||[]).at(-1)?.advice||['Abra a revisão semanal na tela Início e preencha seus registros.']),...trendReport(profile.revisoes)].join('\n') : /dor|colic|lombar/.test(norm(userMsg)) ? 'Não continue exercícios que provocam dor. Procure avaliação profissional se persistir. Registre os sintomas na revisão semanal.' : /cardapio|aliment|dieta/.test(norm(userMsg)) ? 'Consulte o cardápio educativo e o diário alimentar. Não compense refeições com jejum ou exercício excessivo.' : 'Este assistente usa regras locais, não IA generativa. Posso orientar sobre revisão semanal, alimentação e registro de dor.' }]);
         setChatLoading(false);
     };
     const renderAssistant = () => {
@@ -1873,8 +2201,8 @@ function App() {
         ];
         return (React.createElement("div", { className: "space-y-4" },
             React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10" },
-                React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "Assistente IA \u2014 Seu Personal & Nutricionista"),
-                React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Assistente indispon\u00EDvel nesta vers\u00E3o. Os demais registros funcionam localmente.")),
+                React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "Assistente local — orientações educativas"),
+                React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Assistente de regras locais; não é IA generativa nem substitui profissionais.")),
             React.createElement("div", { className: "flex flex-wrap gap-2" }, quickPrompts.map(q => (React.createElement("button", { key: q, onClick: () => sendMessageToAI(q), className: "px-3.5 py-2 rounded-2xl bg-white/5 hover:bg-white/10 border border-[#C084FC]/30 text-xs text-[#E9D5FF] transition" }, q)))),
             React.createElement("div", { className: "p-5 rounded-3xl bg-[#16121E] border border-white/10 h-[420px] flex flex-col justify-between" },
                 React.createElement("div", { className: "overflow-y-auto space-y-3 pr-2" },
@@ -1891,10 +2219,11 @@ function App() {
     };
     // 10. CONFIGURAÇÕES, PRIVACIDADE & BACKUP
     const renderSettings = () => {
+        // Dados locais não criptografados; nenhuma IA externa conectada. 
         return (React.createElement("div", { className: "space-y-6" },
             React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10" },
                 React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "Configura\u00E7\u00F5es, Privacidade & Dados"),
-                React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Seus registros e fotografias ficam salvos localmente no seu navegador com total privacidade.")),
+                React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Registros e fotos ficam no navegador, sem criptografia pelo aplicativo. Bibliotecas externas são carregadas pela internet. Não use em dispositivo compartilhado nem armazene dados sensíveis.")),
             React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-6" },
                 React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 space-y-4" },
                     React.createElement("h3", { className: "text-base font-semibold text-white" }, "Avalia\u00E7\u00E3o Inicial & Perfil"),
@@ -1950,7 +2279,7 @@ function App() {
                             React.createElement("label", { className: "block text-zinc-400 mb-1" }, "Idade (anos)"),
                             React.createElement("input", { type: "number", min: "18", value: profile.idade, onChange: e => setProfile({ ...profile, idade: e.target.value }), className: "w-full p-2 rounded-xl bg-black/40 text-white" }),
                             React.createElement("label", { className: "block text-zinc-400 mb-1" }, "Altura (cm, exemplo: 165)"),
-                            React.createElement("input", { type: "number", min: "1", value: profile.alturaCm, onChange: e => setProfile({ ...profile, alturaCm: e.target.value }), className: "w-full p-2 rounded-xl bg-black/40 text-white" }),
+                            React.createElement("input", { type: "number", min: "1", step: "any", value: profile.alturaCm, onChange: e => setProfile({ ...profile, alturaCm: e.target.value }), className: "w-full p-2 rounded-xl bg-black/40 text-white" }),
                             React.createElement("label", { className: "block text-zinc-400 mb-1" }, "Sexo Biol\u00F3gico (p/ TMB)"),
                             React.createElement("select", { value: profile.sexoBiologico, onChange: (e) => setProfile({ ...profile, sexoBiologico: e.target.value }), className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" },
                                 React.createElement("option", { value: "" }, "Selecione para c\u00E1lculo"),
@@ -1978,7 +2307,7 @@ function App() {
                     React.createElement("div", null,
                         React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Les\u00F5es, dores articulares ou limita\u00E7\u00F5es f\u00EDsicas"),
                         React.createElement("textarea", { rows: 2, value: profile.lesoesLimitacoes, onChange: (e) => setProfile({ ...profile, lesoesLimitacoes: e.target.value }), placeholder: "Ex: Desconforto no joelho direito ao agachar fundo, ou nenhuma limita\u00E7\u00E3o.", className: "w-full p-3 rounded-xl bg-black/40 border border-white/10 text-white" })))),
-                assessmentStep === 3 && (React.createElement("div", { className: "space-y-4 text-xs" },
+                assessmentStep === 3 && (React.createElement("div", { className: "space-y-4 text-xs" }, React.createElement("label",{className:"block"},"Restrições alimentares (ex.: vegetarianismo, ou nenhuma)",React.createElement("input",{value:profile.restricoesAlimentares,onChange:e=>setProfile(p=>({...p,restricoesAlimentares:e.target.value})),className:"w-full p-3 rounded-xl bg-black/40"})),
                     React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3" },
                         React.createElement("div", null,
                             React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Alergias ou intoler\u00E2ncias"),
@@ -1986,6 +2315,7 @@ function App() {
                         React.createElement("div", null,
                             React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Quantas refei\u00E7\u00F5es prefere por dia?"),
                             React.createElement("select", { value: profile.refeicoesPorDia, onChange: (e) => setProfile({ ...profile, refeicoesPorDia: Number(e.target.value) }), className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" },
+                                React.createElement("option", { value: "" }, "Selecione"),
                                 React.createElement("option", { value: 3 }, "3 refei\u00E7\u00F5es principais"),
                                 React.createElement("option", { value: 4 }, "4 refei\u00E7\u00F5es (Caf\u00E9, Almo\u00E7o, Lanche, Jantar)"),
                                 React.createElement("option", { value: 5 }, "5 refei\u00E7\u00F5es")))),
@@ -1996,6 +2326,8 @@ function App() {
                         React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Alimentos que N\u00C3O gosta (nunca for\u00E7aremos no card\u00E1pio)"),
                         React.createElement("input", { type: "text", value: profile.alimentosNaoGosta, onChange: (e) => setProfile({ ...profile, alimentosNaoGosta: e.target.value }), placeholder: "Ex: Peixe, f\u00EDgado, batata doce...", className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" })))),
                 assessmentStep === 4 && (React.createElement("div", { className: "space-y-4 text-xs" },
+ React.createElement("label",{className:"block"},"Atividade fora do treino",React.createElement("select",{value:profile.atividadeDiaria,onChange:e=>setProfile(p=>({...p,atividadeDiaria:e.target.value})),className:"w-full p-3 rounded-xl bg-black/40"},React.createElement("option",{value:""},"Selecione"),...['Sedentária','Leve','Moderada','Alta'].map(x=>React.createElement("option",{key:x},x)))),
+ React.createElement("label",{className:"block"},"Horários das refeições (opcional, na ordem, HH:MM)",React.createElement("input",{value:profile.horariosRefeicoes,onChange:e=>setProfile(p=>({...p,horariosRefeicoes:e.target.value})),placeholder:"07:00, 12:00, 16:00, 20:00",className:"w-full p-3 rounded-xl bg-black/40"})),
                     React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3" },
                         React.createElement("div", null,
                             React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Hor\u00E1rio habitual de treino e rotina"),
@@ -2010,6 +2342,9 @@ function App() {
                             React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Consumo atual de \u00E1gua"),
                             React.createElement("input", { type: "text", value: profile.hidratacaoAtualLitros, onChange: (e) => setProfile({ ...profile, hidratacaoAtualLitros: e.target.value }), placeholder: "Ex: 1,5 a 2 litros", className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" }))))),
                 assessmentStep === 5 && (React.createElement("div", { className: "space-y-4 text-xs" },
+ ...[['equipamentosDisponiveis','Equipamentos disponíveis (ex.: mochila, garrafas; ou nenhum)'],['historicoTreino','Treino habitual e exercícios que já pratica']].map(([k,l])=>React.createElement('label',{key:k,className:'block'},l,React.createElement('textarea',{value:profile[k],onChange:e=>setProfile(p=>({...p,[k]:e.target.value})),className:'w-full p-3 rounded-xl bg-black/40'}))),
+ React.createElement("label",{className:"block"},"Treino habitual (opcional)",React.createElement("textarea",{value:profile.historicoTreino,onChange:e=>setProfile(p=>({...p,historicoTreino:e.target.value})),className:"w-full p-3 rounded-xl bg-black/40"})),
+                    ...[["frequenciaSemanal","Dias de treino por semana",[1,2,3,4,5,6]],["nivel","Nível",["Iniciante","Intermediário","Avançado"]],["localTreino","Local",["Academia","Em casa"]]].map(([key,label,opts])=>React.createElement("label",{key,className:"block"},label,React.createElement("select",{className:"w-full p-3 rounded-xl bg-black/40 text-white",value:profile[key],onChange:e=>setProfile(p=>({...p,[key]:key==='frequenciaSemanal'?Number(e.target.value):e.target.value}))},React.createElement("option",{value:""},"Selecione"),...opts.map(o=>React.createElement("option",{key:o,value:o},o))))),
                     React.createElement("div", null,
                         React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Experi\u00EAncia com aparelhos e exerc\u00EDcios livres"),
                         React.createElement("textarea", { rows: 2, value: profile.experienciaAparelhos, onChange: (e) => setProfile({ ...profile, experienciaAparelhos: e.target.value }), placeholder: "Ex: J\u00E1 treino h\u00E1 alguns meses, conhe\u00E7o leg press, cadeira extensora, polia...", className: "w-full p-3 rounded-xl bg-black/40 border border-white/10 text-white" })),
@@ -2101,7 +2436,7 @@ function App() {
                 }))),
             React.createElement("div", { className: "p-4 rounded-2xl bg-white/[0.03] border border-white/10 text-[11px] text-zinc-400 space-y-1" },
                 React.createElement("p", { className: "text-zinc-200 font-medium" }, "Dados salvos localmente"),
-                React.createElement("p", null, "Privacidade protegida \u2022 100% personaliz\u00E1vel"))),
+                React.createElement("p", null, "Armazenamento local sem criptografia"))),
         React.createElement("header", { className: "lg:hidden sticky top-0 z-40 bg-[#130F1A]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between" },
             React.createElement("div", { className: "flex items-center gap-2.5" },
                 React.createElement("div", { className: "w-8 h-8 rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#BE6A7A] flex items-center justify-center" },
@@ -2121,22 +2456,23 @@ function App() {
             })))),
         React.createElement("main", { className: "flex-1 lg:pl-72 pb-20 lg:pb-10" },
             React.createElement("div", { className: "max-w-6xl mx-auto p-4 sm:p-6 lg:p-8" },
-                activeTab === 'inicio' && renderDashboard(),
-                activeTab === 'treinos' && renderWorkouts(),
-                activeTab === 'alimentacao' && renderNutrition(),
-                activeTab === 'avaliacao' && renderBodyAssessment(),
+                activeTab === 'inicio' && h(React.Fragment,null,renderDashboard(),renderIntegrated(),renderTrends(),renderTravel()),
+                activeTab === 'treinos' && h(React.Fragment,null,extras.professional?renderProfessional():renderWorkouts(),renderManualWorkout(),renderSetTracker()),
+                activeTab === 'alimentacao' && h(React.Fragment,null,renderFoodPlanner(),extras.professional?renderProfessional():renderNutrition()),
+                activeTab === 'cardio' && h(React.Fragment,null,renderRunGoal(),renderCardioPlan(),renderCardio()),
+                activeTab === 'avaliacao' && extras.photos && renderBodyAssessment(),
                 activeTab === 'evolucao' && renderEvolution(),
-                activeTab === 'ciclo' && renderCycle(),
+                activeTab === 'ciclo' && extras.cycle && renderCycle(),
                 activeTab === 'habitos' && renderHabits(),
                 activeTab === 'relatorios' && renderReports(),
                 activeTab === 'assistente' && renderAssistant(),
-                activeTab === 'configuracoes' && renderSettings())),
+                activeTab === 'configuracoes' && h(React.Fragment,null,renderExtrasSettings(),renderSecureBackup(),renderSettings()))),
         React.createElement("nav", { className: "lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#130F1A]/95 backdrop-blur-md border-t border-white/10 flex justify-around py-2" }, [
             { id: 'inicio', label: 'Início', icon: Home },
             { id: 'treinos', label: 'Treinos', icon: Dumbbell },
             { id: 'alimentacao', label: 'Dieta', icon: Utensils },
-            { id: 'ciclo', label: 'Ciclo', icon: Heart },
-            { id: 'assistente', label: 'IA', icon: MessageCircle }
+            { id: 'cardio', label: 'Cardio', icon: Clock },
+            { id: 'assistente', label: 'Assistente', icon: MessageCircle }
         ].map(item => {
             const Icon = item.icon;
             const active = activeTab === item.id;
