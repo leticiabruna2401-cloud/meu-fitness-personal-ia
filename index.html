@@ -943,7 +943,7 @@ export default function App() {
                             " kg"),
                         React.createElement("span", { className: "text-xs text-zinc-400" },
                             "(inicial: ",
-                            profile.pesoInicial.toFixed(1),
+                            (profile.pesoInicial ? Number(profile.pesoInicial).toFixed(1) : "—"),
                             " kg)")),
                     React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Foco em composi\u00E7\u00E3o corporal, n\u00E3o s\u00F3 balan\u00E7a")),
                 React.createElement("div", { className: "p-5 rounded-3xl bg-[#16121E] border border-white/10" },
