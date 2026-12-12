@@ -1,0 +1,2147 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#14101a"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>Meu Fitness Personal IA</title><script src="https://cdn.tailwindcss.com"></script><script type="importmap">{"imports":{"react":"https://esm.sh/react@18.3.1","react-dom/client":"https://esm.sh/react-dom@18.3.1/client?external=react","lucide-react":"https://esm.sh/lucide-react@0.468.0?external=react"}}</script></head><body style="margin:0;background:#14101a;color:white"><div id="root">Carregando aplicativo…</div><script type="module">
+import React, { useState, useEffect, useMemo } from 'react';
+import { Home, Dumbbell, Utensils, Camera, TrendingUp, Heart, CheckCircle2, FileText, MessageCircle, Settings, Sparkles, Droplets, Moon, Flame, Calendar as CalendarIcon, Play, Pause, RotateCcw, ChevronRight, Trash2, AlertCircle, Download, Upload, Lock, Unlock, Award, Clock, X, RefreshCw, ShoppingCart, Eye, Menu, Send, Scale } from 'lucide-react';
+// ============================================================================
+// CONSTANTES, TEMA E DADOS INICIAIS (SEM INVENTAR DADOS NÃO FORNECIDOS)
+// ============================================================================
+const STORAGE_KEY = 'meu_fitness_personal_ia_v1';
+const MOTIVATIONAL_QUOTES = [
+    "Constância gentil transforma seu corpo muito mais do que cobranças extremas.",
+    "Cada treino concluído é um voto de confiança na mulher que você está construindo.",
+    "Pernas fortes, postura firme e mente tranquila: respeite o ritmo da sua evolução.",
+    "Não existe dia perdido quando você escolhe recomeçar na próxima refeição com leveza.",
+    "Seu corpo responde ao cuidado diário, ao descanso de qualidade e à paciência."
+];
+const INITIAL_PROFILE = {
+    nome: "Atleta",
+    idade: "",
+    alturaCm: "",
+    pesoInicial: "",
+    pesoAtual: "",
+    objetivoPrincipal: "Emagrecer e definir",
+    prioridadeMuscular: "Pernas e Glúteos",
+    objetivoComplementar: "Corpo proporcional e fortalecimento geral",
+    localTreino: "Academia",
+    frequenciaSemanal: 4,
+    nivel: "Intermediário",
+    avaliacaoConcluida: false,
+    dataProximaAvaliacao: (() => {
+        const d = new Date();
+        d.setDate(d.getDate() + 30);
+        return d.toISOString().split('T')[0];
+    })(),
+    // Campos preenchidos na Avaliação Inicial Obrigatória
+    sexoBiologico: "",
+    medidas: {
+        cintura: "",
+        abdomen: "",
+        quadril: "",
+        coxaDir: "",
+        coxaEsq: "",
+        panturrilha: "",
+        braco: ""
+    },
+    historicoSaude: "",
+    lesoesLimitacoes: "",
+    alergias: "",
+    restricoesAlimentares: "",
+    preferenciasAlimentares: "",
+    alimentosNaoGosta: "",
+    refeicoesPorDia: 4,
+    rotinaHorarios: "",
+    disponibilidadeMinutos: 60,
+    sonoMedioHoras: "",
+    hidratacaoAtualLitros: "",
+    historicoTreino: "",
+    experienciaAparelhos: "",
+    historicoMenstrualResumo: "",
+    consentimentoPrivacidade: false,
+    // Metas calculadas APENAS após Avaliação Inicial
+    metasNutricionais: null
+};
+// Biblioteca Completa de Exercícios (4x/semana: Foco Pernas & Glúteos + Superior Equilibrado)
+const EXERCISE_LIBRARY = [
+    // DIA A - Quadríceps, Glúteo Máximo & Panturrilhas
+    {
+        id: "agachamento-livre",
+        dia: "Treino A — Pernas (Foco Quadríceps & Glúteos)",
+        nome: "Agachamento Livre com Barra",
+        grupoPrincipal: "Quadríceps e Glúteo Máximo",
+        musculosSecundarios: ["Posteriores", "Core", "Eretores da espinha"],
+        series: "4",
+        repeticoes: "8 a 12",
+        descansoSeg: 90,
+        orientacao: "Pés na largura dos ombros ou levemente mais afastados, pontas dos pés discretamente para fora. Desça empurrando o quadril para trás e mantendo o peito aberto e joelhos alinhados com a ponta dos pés.",
+        errosComuns: ["Deixar os joelhos caírem para dentro (valgo dinâmico)", "Tirar os calcanhares do chão", "Arredondar a lombar no final da descida"],
+        alternativas: [
+            { nome: "Agachamento no Smith", motivo: "Maior estabilidade guiada para focar na amplitude com segurança." },
+            { nome: "Leg Press 45°", motivo: "Reduz sobrecarga axial na coluna mantendo alto estímulo em quadríceps e glúteos." },
+            { nome: "Agachamento Goblet com Halter", motivo: "Facilita o equilíbrio do tronco e melhora a postura." }
+        ],
+        svgType: "squat"
+    },
+    {
+        id: "leg-press-45",
+        dia: "Treino A — Pernas (Foco Quadríceps & Glúteos)",
+        nome: "Leg Press 45°",
+        grupoPrincipal: "Quadríceps e Glúteo Máximo",
+        musculosSecundarios: ["Adutores", "Posteriores"],
+        series: "4",
+        repeticoes: "10 a 12",
+        descansoSeg: 90,
+        orientacao: "Apoie totalmente a lombar e o quadril no encosto. Posicione os pés no centro da plataforma e desça controlando até 90° de flexão sem tirar o cóccix do banco.",
+        errosComuns: ["Travar completamente os joelhos no topo", "Levantar o quadril do banco ao descer demais", "Apoiar as mãos nos joelhos para ajudar"],
+        alternativas: [
+            { nome: "Hack Machine", motivo: "Excelente recrutamento de quadríceps com suporte dorsal." },
+            { nome: "Agachamento Búlgaro", motivo: "Trabalho unilateral intenso para glúteos e quadríceps." },
+            { nome: "Passada com Halteres", motivo: "Ótima ativação dinâmica sem necessidade de máquina." }
+        ],
+        svgType: "legpress"
+    },
+    {
+        id: "cadeira-extensora",
+        dia: "Treino A — Pernas (Foco Quadríceps & Glúteos)",
+        nome: "Cadeira Extensora",
+        grupoPrincipal: "Quadríceps",
+        musculosSecundarios: ["Reto femoral", "Vasto lateral e medial"],
+        series: "3",
+        repeticoes: "12 a 15",
+        descansoSeg: 60,
+        orientacao: "Ajuste o encosto para que o eixo do aparelho fique alinhado ao eixo dos seus joelhos. Estenda totalmente as pernas, segure 1 segundo no topo e desça devagar.",
+        errosComuns: ["Usar impulso do tronco", "Soltar o peso rápido na descida", "Deixar o rolo muito acima do tornozelo"],
+        alternativas: [
+            { nome: "Agachamento Sissy no Apoio", motivo: "Isolamento intenso de quadríceps com peso corporal." },
+            { nome: "Afundo Estático", motivo: "Trabalha quadríceps com menor tensão patelofemoral direta." },
+            { nome: "Step-Up no Banco", motivo: "Fortalece vasto medial e estabilidade do joelho." }
+        ],
+        svgType: "extension"
+    },
+    {
+        id: "elevacao-pelvica",
+        dia: "Treino A — Pernas (Foco Quadríceps & Glúteos)",
+        nome: "Elevação Pélvica com Barra",
+        grupoPrincipal: "Glúteo Máximo",
+        musculosSecundarios: ["Posteriores de coxa", "Core"],
+        series: "4",
+        repeticoes: "10 a 12",
+        descansoSeg: 90,
+        orientacao: "Apoie a borda inferior das escápulas no banco. Mantenha o queixo levemente recolhido, olhando para frente, e suba o quadril até formar uma linha reta dos ombros aos joelhos, contraindo forte os glúteos.",
+        errosComuns: ["Hiperestender a lombar no topo", "Olhar para o teto forçando o pescoço", "Deixar os pés muito longe (recruta mais posterior) ou muito perto (recruta quadríceps)"],
+        alternativas: [
+            { nome: "Elevação Pélvica na Máquina", motivo: "Praticidade de ajuste e curva de resistência contínua." },
+            { nome: "Ponte de Glúteos no Solo com Halter", motivo: "Menor amplitude, ótimo controle e zero desconforto nas costas." },
+            { nome: "Glúteo no Cabo (Coice)", motivo: "Isolamento direto do glúteo máximo sem carga axial." }
+        ],
+        svgType: "hipthrust"
+    },
+    {
+        id: "panturrilha-pe",
+        dia: "Treino A — Pernas (Foco Quadríceps & Glúteos)",
+        nome: "Panturrilha em Pé na Máquina",
+        grupoPrincipal: "Panturrilhas (Gastrocnêmio)",
+        musculosSecundarios: ["Sóleo"],
+        series: "4",
+        repeticoes: "12 a 15",
+        descansoSeg: 45,
+        orientacao: "Alongue bem o calcanhar na descida por 2 segundos e suba o máximo possível na ponta dos pés, pausando 1 segundo no topo.",
+        errosComuns: ["Fazer repetições curtas e quicando", "Flexionar os joelhos durante o movimento"],
+        alternativas: [
+            { nome: "Panturrilha no Leg Press", motivo: "Alivia pressão nos ombros mantendo joelhos estendidos." },
+            { nome: "Panturrilha Sentada", motivo: "Foca mais no músculo sóleo, dando volume lateral." }
+        ],
+        svgType: "calf"
+    },
+    // DIA B - Superiores (Costas, Ombros & Core)
+    {
+        id: "puxada-frontal",
+        dia: "Treino B — Superiores (Postura, Costas & Ombros)",
+        nome: "Puxada Frontal Aberta na Polia",
+        grupoPrincipal: "Costas (Latíssimo do Dorso)",
+        musculosSecundarios: ["Bíceps", "Romboides", "Trapézio inferior"],
+        series: "4",
+        repeticoes: "10 a 12",
+        descansoSeg: 60,
+        orientacao: "Segure a barra um pouco além da largura dos ombros. Inicie baixando os ombros (depressão escapular) e puxe a barra em direção à parte superior do peito.",
+        errosComuns: ["Jogar o tronco muito para trás", "Encolher os ombros perto das orelhas", "Puxar atrás da nuca"],
+        alternativas: [
+            { nome: "Puxada Triângulo (Pegada Neutra)", motivo: "Confortável para os ombros e excelente amplitude dorsal." },
+            { nome: "Graviton (Barra Fixa Assistida)", motivo: "Trabalha força funcional de costas com suporte ajustável." }
+        ],
+        svgType: "pulldown"
+    },
+    {
+        id: "remada-baixa",
+        dia: "Treino B — Superiores (Postura, Costas & Ombros)",
+        nome: "Remada Baixa com Triângulo",
+        grupoPrincipal: "Costas (Meio das Costas e Dorsal)",
+        musculosSecundarios: ["Bíceps", "Deltoide posterior"],
+        series: "3",
+        repeticoes: "10 a 12",
+        descansoSeg: 60,
+        orientacao: "Coluna neutra, joelhos levemente flexionados. Puxe o triângulo em direção ao umbigo fechando as escápulas atrás.",
+        errosComuns: ["Arredondar os ombros para frente no retorno", "Balançar o tronco para roubar carga"],
+        alternativas: [
+            { nome: "Remada Curvada com Halteres", motivo: "Fortalece postura e estabilizadores do tronco." },
+            { nome: "Remada na Máquina Articulada", motivo: "Apoio no peito elimina tensão na lombar." }
+        ],
+        svgType: "row"
+    },
+    {
+        id: "desenvolvimento-halteres",
+        dia: "Treino B — Superiores (Postura, Costas & Ombros)",
+        nome: "Desenvolvimento de Ombros com Halteres",
+        grupoPrincipal: "Ombros (Deltoide Anterior e Lateral)",
+        musculosSecundarios: ["Tríceps", "Trapézio superior"],
+        series: "3",
+        repeticoes: "10 a 12",
+        descansoSeg: 60,
+        orientacao: "Sentada com encosto a 80°, cotovelos levemente à frente da linha do tronco. Empurre os halteres para cima sem bater um no outro.",
+        errosComuns: ["Arquear demais a lombar", "Abrir os cotovelos totalmente em 180° forçando a articulação"],
+        alternativas: [
+            { nome: "Desenvolvimento na Máquina", motivo: "Trajetória segura e estável." },
+            { nome: "Elevação Frontal + Lateral Combinada", motivo: "Trabalha ombros sem sobrecarga vertical." }
+        ],
+        svgType: "shoulder"
+    },
+    {
+        id: "elevacao-lateral",
+        dia: "Treino B — Superiores (Postura, Costas & Ombros)",
+        nome: "Elevação Lateral com Halteres",
+        grupoPrincipal: "Ombros (Deltoide Lateral — proporção cintura/ombros)",
+        musculosSecundarios: ["Supraespinhal"],
+        series: "4",
+        repeticoes: "12 a 15",
+        descansoSeg: 45,
+        orientacao: "Eleve os braços lateralmente até a altura dos ombros com cotovelos semiflexionados, pensando em levar os halteres para longe do corpo.",
+        errosComuns: ["Subir acima da linha dos ombros usando trapézio", "Impulsionar com o quadril"],
+        alternativas: [
+            { nome: "Elevação Lateral na Polia Baixa", motivo: "Mantém tensão constante desde o início do movimento." },
+            { nome: "Elevação Lateral Sentada", motivo: "Evita balanço do tronco e isola o deltoide." }
+        ],
+        svgType: "lateral"
+    },
+    {
+        id: "prancha-abdominal",
+        dia: "Treino B — Superiores (Postura, Costas & Ombros)",
+        nome: "Prancha Isométrica + Abdominal Infra",
+        grupoPrincipal: "Abdômen e Core Profundo",
+        musculosSecundarios: ["Transverso abdominal", "Oblíquos"],
+        series: "3",
+        repeticoes: "35 a 45 seg",
+        descansoSeg: 45,
+        orientacao: "Cotovelos abaixo dos ombros, glúteos contraídos e abdômen firme como se estivesse fechando um zíper apertado. Respire continuamente.",
+        errosComuns: ["Deixar o quadril cair sobrecarregando a lombar", "Prender a respiração"],
+        alternativas: [
+            { nome: "Dead Bug (Inseto Morto)", motivo: "Excelente para estabilidade do core com lombar 100% apoiada." },
+            { nome: "Abdominal Supra no Solo", motivo: "Foco direto no reto abdominal." }
+        ],
+        svgType: "core"
+    },
+    // DIA C - Posteriores de Coxa & Glúteos (Máximo e Médio)
+    {
+        id: "stiff-halteres",
+        dia: "Treino C — Posteriores & Glúteos (Sculpt)",
+        nome: "Stiff com Halteres ou Barra",
+        grupoPrincipal: "Posteriores de Coxa e Glúteo Máximo",
+        musculosSecundarios: ["Eretores da espinha", "Adutores"],
+        series: "4",
+        repeticoes: "10 a 12",
+        descansoSeg: 90,
+        orientacao: "Joelhos destravados (levemente flexionados e fixos), coluna reta e escápulas encaixadas. Empurre o quadril para trás deslizando o peso rente às coxas até sentir alongar bem os posteriores.",
+        errosComuns: ["Arredondar as costas para tentar descer mais", "Afastar a barra do corpo", "Transformar em agachamento dobrando muito os joelhos"],
+        alternativas: [
+            { nome: "RDL (Levantamento Terra Romeno)", motivo: "Permite ligeira flexão maior de joelhos e foco extra em glúteos." },
+            { nome: "Mesa Flexora", motivo: "Isola posteriores de coxa sem exigir mobilidade lombar." },
+            { nome: "Bom Dia na Máquina Hack", motivo: "Guiado e seguro para cadeia posterior." }
+        ],
+        svgType: "stiff"
+    },
+    {
+        id: "mesa-flexora",
+        dia: "Treino C — Posteriores & Glúteos (Sculpt)",
+        nome: "Mesa Flexora",
+        grupoPrincipal: "Posteriores de Coxa (Isquiotibiais)",
+        musculosSecundarios: ["Gastrocnêmio"],
+        series: "4",
+        repeticoes: "10 a 12",
+        descansoSeg: 60,
+        orientacao: "Mantenha o quadril pressionado contra o banco durante toda a flexão dos joelhos. Controle a volta sem deixar os pesos baterem.",
+        errosComuns: ["Levantar o quadril do banco ao puxar", "Fazer movimento curto"],
+        alternativas: [
+            { nome: "Cadeira Flexora", motivo: "Maior pré-estiramento dos isquiotibiais na posição sentada." },
+            { nome: "Flexão Nórdica Reversa Assistida", motivo: "Alta ativação excêntrica." }
+        ],
+        svgType: "legcurl"
+    },
+    {
+        id: "agachamento-bulgaro",
+        dia: "Treino C — Posteriores & Glúteos (Sculpt)",
+        nome: "Agachamento Búlgaro (Foco Glúteo)",
+        grupoPrincipal: "Glúteo Máximo e Quadríceps",
+        musculosSecundarios: ["Glúteo médio (estabilização)", "Posteriores"],
+        series: "3",
+        repeticoes: "10 cada perna",
+        descansoSeg: 75,
+        orientacao: "Apoie o peito do pé traseiro em um banco baixo. Incline o tronco levemente à frente (cerca de 15°) e desça empurrando o calcanhar da perna da frente.",
+        errosComuns: ["Apoiar muito peso na perna de trás", "Perder o alinhamento do joelho da frente"],
+        alternativas: [
+            { nome: "Afundo Reverso no Step", motivo: "Mais fácil de equilibrar mantendo o foco no glúteo." },
+            { nome: "Leg Press Unilateral", motivo: "Corrige assimetrias sem exigir equilíbrio." }
+        ],
+        svgType: "bulgarian"
+    },
+    {
+        id: "cadeira-abdutora",
+        dia: "Treino C — Posteriores & Glúteos (Sculpt)",
+        nome: "Cadeira Abdutora",
+        grupoPrincipal: "Glúteo Médio e Glúteo Mínimo",
+        musculosSecundarios: ["Tensor da fáscia lata"],
+        series: "4",
+        repeticoes: "12 a 15",
+        descansoSeg: 45,
+        orientacao: "Coluna apoiada ou levemente inclinada à frente, abra as pernas controlando o movimento e segure 1 segundo na abertura máxima.",
+        errosComuns: ["Bater as placas na volta", "Usar impulso de tronco"],
+        alternativas: [
+            { nome: "Abdução de Quadril na Polia Baixa", motivo: "Amplitude livre e foco unilateral preciso." },
+            { nome: "Caminhada Lateral com Mini Band", motivo: "Ativação metabólica excelente para glúteo médio." }
+        ],
+        svgType: "abductor"
+    },
+    {
+        id: "gluteo-cabo",
+        dia: "Treino C — Posteriores & Glúteos (Sculpt)",
+        nome: "Extensão de Quadril na Polia (Coice)",
+        grupoPrincipal: "Glúteo Máximo",
+        musculosSecundarios: ["Posteriores", "Core"],
+        series: "3",
+        repeticoes: "12 a 15 cada lado",
+        descansoSeg: 45,
+        orientacao: "Prenda a tornozeleira, incline o tronco suavemente apoiando as mãos na estrutura da polia e estenda a perna para trás e levemente em diagonal sem girar o quadril.",
+        errosComuns: ["Arquear a lombar no final do chute", "Dobrar e estender o joelho em vez de mover o quadril"],
+        alternativas: [
+            { nome: "Glúteo na Máquina (Kickback)", motivo: "Apoio pélvico estabiliza a coluna." },
+            { nome: "Elevação Pélvica Unilateral", motivo: "Alta ativação de glúteo máximo sem polia." }
+        ],
+        svgType: "kickback"
+    },
+    // DIA D - Superiores Completos (Peito, Bíceps, Tríceps) + Core & Cardio
+    {
+        id: "supino-inclinado-halteres",
+        dia: "Treino D — Superiores Completos & Core",
+        nome: "Supino Inclinado com Halteres",
+        grupoPrincipal: "Peitoral Superior",
+        musculosSecundarios: ["Deltoide anterior", "Tríceps"],
+        series: "3",
+        repeticoes: "10 a 12",
+        descansoSeg: 60,
+        orientacao: "Banco inclinado a 30°–45°. Desça os halteres na linha superior do peito com cotovelos a 45° do tronco e empurre de volta.",
+        errosComuns: ["Abrir os cotovelos alinhados aos ombros", "Desencostar os pés do chão"],
+        alternativas: [
+            { nome: "Supino na Máquina Articulada", motivo: "Muito confortável e fácil de controlar." },
+            { nome: "Flexão de Braços Inclinada no Banco", motivo: "Fortalece peitoral e core juntos." }
+        ],
+        svgType: "chest"
+    },
+    {
+        id: "triceps-corda",
+        dia: "Treino D — Superiores Completos & Core",
+        nome: "Tríceps na Polia com Corda",
+        grupoPrincipal: "Tríceps Braquial",
+        musculosSecundarios: ["Ancôneo"],
+        series: "3",
+        repeticoes: "12 a 15",
+        descansoSeg: 45,
+        orientacao: "Cotovelos fixos ao lado das costelas. Estenda os braços para baixo abrindo as pontas da corda no final do movimento.",
+        errosComuns: ["Mover os cotovelos para frente e para trás", "Inclinar demais o corpo sobre a corda"],
+        alternativas: [
+            { nome: "Tríceps Francês com Halter", motivo: "Excelente alongamento da cabeça longa do tríceps." },
+            { nome: "Tríceps Testa na Polia", motivo: "Tensão contínua sem desconforto nos cotovelos." }
+        ],
+        svgType: "triceps"
+    },
+    {
+        id: "rosca-alternada",
+        dia: "Treino D — Superiores Completos & Core",
+        nome: "Rosca Direta Alternada com Halteres",
+        grupoPrincipal: "Bíceps Braquial",
+        musculosSecundarios: ["Braquial", "Antebraços"],
+        series: "3",
+        repeticoes: "10 a 12 cada braço",
+        descansoSeg: 45,
+        orientacao: "Postura alinhada, suba o halter girando a palma da mão para cima sem jogar os cotovelos para frente.",
+        errosComuns: ["Balançar o tronco para subir o peso", "Dobrar o punho para dentro"],
+        alternativas: [
+            { nome: "Rosca na Polia Baixa", motivo: "Mantém tensão uniforme." },
+            { nome: "Rosca Martelo", motivo: "Confortável para punhos e antebraços." }
+        ],
+        svgType: "biceps"
+    },
+    {
+        id: "abdominal-infra-remador",
+        dia: "Treino D — Superiores Completos & Core",
+        nome: "Abdominal Remador + Vacuum",
+        grupoPrincipal: "Abdômen Completo",
+        musculosSecundarios: ["Flexores do quadril", "Transverso"],
+        series: "3",
+        repeticoes: "12 a 15",
+        descansoSeg: 45,
+        orientacao: "Suba abraçando os joelhos de forma controlada e desça devagar sem despencar no colchonete.",
+        errosComuns: ["Puxar o pescoço com as mãos", "Descer rápido demais"],
+        alternativas: [
+            { nome: "Abdominal Crunch na Polia", motivo: "Permite progressão de carga com segurança." },
+            { nome: "Elevação de Pernas Apoiada", motivo: "Foco na porção infra." }
+        ],
+        svgType: "core"
+    }
+];
+// Cardápio Prático Brasileiro (Base equilibrada — valores ajustados dinamicamente após Avaliação Inicial)
+const DEFAULT_MEALS = [
+    {
+        id: "cafe",
+        nome: "Café da Manhã",
+        ativo: true,
+        horarioSugerido: "07:30",
+        alimentos: [
+            { item: "Pão francês integral ou tradicional", gramas: 50, medidaCaseira: "1 unidade média" },
+            { item: "Ovos mexidos ou cozidos", gramas: 100, medidaCaseira: "2 unidades médias" },
+            { item: "Mamão papaya ou banana prata", gramas: 100, medidaCaseira: "1 fatia média ou 1 unidade" },
+            { item: "Café com leite desnatado ou semidesnatado", gramas: 150, medidaCaseira: "1 xícara pequena" }
+        ],
+        kcal: 365,
+        proteinas: 21,
+        carboidratos: 44,
+        gorduras: 11,
+        preparo: "Prepare os ovos em frigideira antiaderente levemente untada. Sirva com o pão quentinho e a fruta fresca.",
+        substituicoes: [
+            "Cuscuz nordestino hidratado (80g / 3 col. sopa) + 2 ovos mexidos + 1 fruta",
+            "Tapioca (50g goma) recheada com 2 ovos ou frango desfiado (60g) + café",
+            "Vitamina de banana (1 un) + aveia (20g) + leite (200ml) + 1 ovo cozido"
+        ]
+    },
+    {
+        id: "almoco",
+        nome: "Almoço Brasileiro Completo",
+        ativo: true,
+        horarioSugerido: "12:30",
+        alimentos: [
+            { item: "Arroz branco ou parboilizado cozido", gramas: 110, medidaCaseira: "4 colheres de sopa rasas" },
+            { item: "Feijão carioca ou preto cozido (grãos + caldo)", gramas: 80, medidaCaseira: "1 concha média rasa" },
+            { item: "Peito de frango grelhado ou desfiado", gramas: 130, medidaCaseira: "1 filé médio" },
+            { item: "Salada crua variada (alface, tomate, cenoura)", gramas: 100, medidaCaseira: "1 prato de sobremesa cheio" },
+            { item: "Legumes refogados (abobrinha ou brócolis)", gramas: 80, medidaCaseira: "3 colheres de sopa" },
+            { item: "Azeite de oliva extra virgem", gramas: 5, medidaCaseira: "1 colher de chá" }
+        ],
+        kcal: 510,
+        proteinas: 44,
+        carboidratos: 54,
+        gorduras: 12,
+        preparo: "Tempere o frango com alho, limão, páprica e sal moderado. Monte metade do prato com vegetais, 1/4 com proteína e 1/4 com arroz + feijão.",
+        substituicoes: [
+            "Patinho moído refogado (120g) no lugar do frango",
+            "Filé de tilápia ou merluza assada (150g) + purê de batata inglesa (120g)",
+            "Macarrão cozido (110g) ao molho de tomate caseiro + carne moída magra (120g)"
+        ]
+    },
+    {
+        id: "lanche_tarde",
+        nome: "Lanche da Tarde Prático",
+        ativo: true,
+        horarioSugerido: "16:30",
+        alimentos: [
+            { item: "Iogurte natural desnatado ou integral", gramas: 170, medidaCaseira: "1 pote individual" },
+            { item: "Aveia em flocos finos", gramas: 20, medidaCaseira: "2 colheres de sopa rasas" },
+            { item: "Morango ou maçã picada", gramas: 100, medidaCaseira: "6 unidades ou 1 maçã pequena" }
+        ],
+        kcal: 245,
+        proteinas: 11,
+        carboidratos: 35,
+        gorduras: 6,
+        preparo: "Misture o iogurte com a aveia e a fruta picada. Pode adicionar canela em pó a gosto.",
+        substituicoes: [
+            "1 pão francês + 50g de frango desfiado com requeijão light (1 col. chá)",
+            "2 torradas integrais + 2 ovos mexidos + 1 fruta",
+            "1 banana amassada com 15g de aveia + 1 fatia média de queijo minas frescal (30g)"
+        ]
+    },
+    {
+        id: "jantar",
+        nome: "Jantar Leve & Nutritivo",
+        ativo: true,
+        horarioSugerido: "20:00",
+        alimentos: [
+            { item: "Arroz cozido ou batata doce cozida", gramas: 90, medidaCaseira: "3 colheres de sopa" },
+            { item: "Omelete de 2 ovos + 40g de frango desfiado", gramas: 140, medidaCaseira: "1 omelete recheada" },
+            { item: "Vegetais cozidos ou salada verde", gramas: 120, medidaCaseira: "1 prato pequeno" }
+        ],
+        kcal: 420,
+        proteinas: 32,
+        carboidratos: 36,
+        gorduras: 15,
+        preparo: "Bata os ovos com pitada de sal e orégano, recheie com o frango já cozido e sirva com o acompanhamento.",
+        substituicoes: [
+            "Repetir a estrutura do almoço em porção levemente menor",
+            "Sanduíche natural: 2 fatias de pão de forma + 90g de frango desfiado + cenoura ralada e alface",
+            "Sopa nutritiva de legumes com músculo magro ou frango desfiado (120g)"
+        ]
+    },
+    {
+        id: "lanche_manha",
+        nome: "Lanche da Manhã (Opcional)",
+        ativo: false,
+        horarioSugerido: "10:00",
+        alimentos: [
+            { item: "Fruta da estação (pera, laranja ou maçã)", gramas: 120, medidaCaseira: "1 unidade média" },
+            { item: "Castanha-do-pará ou amendoim torrado sem sal", gramas: 10, medidaCaseira: "2 castanhas ou 1 col. chá" }
+        ],
+        kcal: 125,
+        proteinas: 2,
+        carboidratos: 16,
+        gorduras: 6,
+        preparo: "Opção prática para levar na bolsa caso sinta fome entre o café e o almoço.",
+        substituicoes: [
+            "1 ovo cozido + 1 fruta pequena",
+            "1 iogurte natural pequeno"
+        ]
+    },
+    {
+        id: "ceia",
+        nome: "Ceia (Quando Necessária)",
+        ativo: false,
+        horarioSugerido: "22:00",
+        alimentos: [
+            { item: "Chá de camomila ou erva-doce sem açúcar", gramas: 200, medidaCaseira: "1 xícara" },
+            { item: "Queijo minas frescal ou 1 ovo cozido", gramas: 40, medidaCaseira: "1 fatia média" }
+        ],
+        kcal: 110,
+        proteinas: 8,
+        carboidratos: 2,
+        gorduras: 7,
+        preparo: "Consuma apenas se sentir fome real antes de dormir, evitando deitar desconfortável.",
+        substituicoes: [
+            "1 pote de iogurte natural",
+            "100ml de leite morno com canela"
+        ]
+    }
+];
+const QUICK_RECIPES = [
+    {
+        titulo: "Panqueca Brasileira de Banana e Aveia",
+        tempo: "8 min",
+        custo: "Econômica",
+        kcal: "290 kcal • 15g prot",
+        ingredientes: "1 banana madura amassada, 2 ovos inteiros, 2 colheres de sopa de aveia em flocos, canela a gosto.",
+        preparo: "Misture tudo com um garfo até ficar homogêneo. Doure em frigideira antiaderente em fogo baixo dos dois lados."
+    },
+    {
+        titulo: "Cuscuz Cremoso com Ovo e Queijo",
+        tempo: "10 min",
+        custo: "Muito Econômica",
+        kcal: "340 kcal • 19g prot",
+        ingredientes: "4 colheres de sopa de flocão de milho hidratado (10 min na água), 2 ovos mexidos, 1 fatia de queijo minas.",
+        preparo: "Cozinhe o cuscuz na cuscuzeira por 6 min. Sirva com os ovos mexidos cremosos e o queijo derretido por cima."
+    },
+    {
+        titulo: "Frango Desfiado Rápido na Panela (Meal Prep)",
+        tempo: "25 min",
+        custo: "Econômica",
+        kcal: "165 kcal / 100g • 31g prot",
+        ingredientes: "500g de peito de frango, alho, cebola, colorau/páprica, tomate picado e cheiro-verde.",
+        preparo: "Cozinhe na pressão por 15 min, escorra o excesso de água, chacoalhe a panela fechada para desfiar e refogue nos temperos. Rende 4 porções."
+    },
+    {
+        titulo: "Mousse Proteico de Cacau com Iogurte",
+        tempo: "3 min",
+        custo: "Econômica",
+        kcal: "180 kcal • 12g prot",
+        ingredientes: "1 pote de iogurte natural (170g), 1 colher de chá de cacau 100%, 1 colher de chá de mel ou adoçante culinário.",
+        preparo: "Misture vigorosamente até virar um creme aveludado. Excelente para vontade de doce na TPM sem culpa."
+    }
+];
+const SHOPPING_LIST_ITEMS = [
+    { categoria: "Proteínas Acessíveis", itens: ["Ovos (2 dúzias)", "Peito de frango (1,5 kg)", "Patinho moído ou acém limpo (600g)", "Iogurte natural (6 potes)", "Queijo minas frescal ou muçarela"] },
+    { categoria: "Carboidratos do Dia a Dia", itens: ["Arroz (1 kg)", "Feijão carioca ou preto (1 kg)", "Pão francês ou integral", "Flocão de milho (cuscuz)", "Aveia em flocos", "Batata inglesa ou doce"] },
+    { categoria: "Frutas, Verduras & Legumes", itens: ["Banana prata", "Mamão", "Maçã ou laranja", "Alface / rúcula", "Tomate", "Cenoura", "Abobrinha ou brócolis"] },
+    { categoria: "Temperos & Básicos", itens: ["Alho e cebola", "Limão", "Azeite de oliva", "Páprica doce, orégano e canela", "Café e chás calmantes"] }
+];
+// ============================================================================
+// COMPONENTES AUXILIARES E SVGS ANATÔMICOS MINIMALISTAS
+// ============================================================================
+const ExerciseDiagramSVG = ({ type }) => {
+    return (React.createElement("div", { className: "relative w-full h-36 rounded-2xl bg-gradient-to-br from-[#1C1526] via-[#261B36] to-[#17121F] border border-[#C084FC]/20 flex items-center justify-center overflow-hidden" },
+        React.createElement("div", { className: "absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,#E5A9B4_0%,transparent_70%)]" }),
+        React.createElement("svg", { viewBox: "0 0 200 120", className: "w-44 h-28" },
+            React.createElement("line", { x1: "20", y1: "102", x2: "180", y2: "102", stroke: "#E5A9B4", strokeOpacity: "0.25", strokeWidth: "2", strokeLinecap: "round" }),
+            type === 'squat' || type === 'bulgarian' ? (React.createElement("g", { stroke: "#E9D5FF", strokeWidth: "3.5", fill: "none", strokeLinecap: "round", strokeLinejoin: "round" },
+                React.createElement("circle", { cx: "95", cy: "28", r: "8", fill: "#E5A9B4", stroke: "none" }),
+                React.createElement("path", { d: "M95 38 L82 62 L106 76 L98 100" }),
+                React.createElement("path", { d: "M84 44 L108 42", stroke: "#C084FC" }),
+                React.createElement("line", { x1: "72", y1: "36", x2: "122", y2: "36", stroke: "#E5A9B4", strokeWidth: "4" }),
+                React.createElement("circle", { cx: "100", cy: "68", r: "10", fill: "#BE6A7A", fillOpacity: "0.35", stroke: "none" }))) : type === 'hipthrust' ? (React.createElement("g", { stroke: "#E9D5FF", strokeWidth: "3.5", fill: "none", strokeLinecap: "round", strokeLinejoin: "round" },
+                React.createElement("rect", { x: "35", y: "64", width: "32", height: "38", rx: "4", fill: "#4C1D95", fillOpacity: "0.4", stroke: "#C084FC", strokeWidth: "1.5" }),
+                React.createElement("circle", { cx: "62", cy: "46", r: "7", fill: "#E5A9B4", stroke: "none" }),
+                React.createElement("path", { d: "M68 54 L105 54 L132 76 L132 100" }),
+                React.createElement("circle", { cx: "105", cy: "54", r: "11", fill: "#BE6A7A", fillOpacity: "0.45", stroke: "none" }),
+                React.createElement("line", { x1: "105", y1: "38", x2: "105", y2: "68", stroke: "#E5A9B4", strokeWidth: "3.5" }))) : type === 'stiff' || type === 'kickback' ? (React.createElement("g", { stroke: "#E9D5FF", strokeWidth: "3.5", fill: "none", strokeLinecap: "round", strokeLinejoin: "round" },
+                React.createElement("circle", { cx: "128", cy: "46", r: "7", fill: "#E5A9B4", stroke: "none" }),
+                React.createElement("path", { d: "M122 50 L86 58 L88 100" }),
+                React.createElement("path", { d: "M114 52 L114 82", stroke: "#C084FC" }),
+                React.createElement("rect", { x: "106", y: "80", width: "16", height: "6", rx: "2", fill: "#E5A9B4", stroke: "none" }),
+                React.createElement("circle", { cx: "88", cy: "58", r: "10", fill: "#BE6A7A", fillOpacity: "0.4", stroke: "none" }))) : (React.createElement("g", { stroke: "#E9D5FF", strokeWidth: "3.5", fill: "none", strokeLinecap: "round", strokeLinejoin: "round" },
+                React.createElement("circle", { cx: "100", cy: "28", r: "8", fill: "#E5A9B4", stroke: "none" }),
+                React.createElement("path", { d: "M100 38 L100 72 L88 100 M100 72 L112 100" }),
+                React.createElement("path", { d: "M100 44 L74 34 M100 44 L126 34", stroke: "#C084FC" }),
+                React.createElement("circle", { cx: "100", cy: "44", r: "12", fill: "#BE6A7A", fillOpacity: "0.25", stroke: "none" })))),
+        React.createElement("span", { className: "absolute bottom-2 right-3 text-[11px] px-2.5 py-0.5 rounded-full bg-black/40 text-[#F3D1D8] border border-white/10" }, "Guia Biomec\u00E2nico")));
+};
+// Gráfico Minimalista SVG para Evolução
+const MinimalLineChart = ({ data, valueKey, color = "#E5A9B4", unit = "kg" }) => {
+    if (!data || data.length === 0) {
+        return (React.createElement("div", { className: "h-40 flex items-center justify-center text-sm text-zinc-400 border border-dashed border-white/10 rounded-2xl" }, "Nenhum registro ainda. Adicione seu primeiro ponto de evolu\u00E7\u00E3o!"));
+    }
+    const values = data.map(d => Number(d[valueKey])).filter(v => !isNaN(v));
+    if (values.length === 0)
+        return null;
+    const min = Math.min(...values) - 1;
+    const max = Math.max(...values) + 1;
+    const range = max - min || 1;
+    const width = 460;
+    const height = 140;
+    const padX = 28;
+    const padY = 22;
+    const points = data.map((d, idx) => {
+        const val = Number(d[valueKey]);
+        const x = data.length === 1 ? width / 2 : padX + (idx / (data.length - 1)) * (width - padX * 2);
+        const y = height - padY - ((val - min) / range) * (height - padY * 2);
+        return { x, y, val, label: d.data };
+    });
+    const polylinePoints = points.map(p => `${p.x},${p.y}`).join(' ');
+    return (React.createElement("div", { className: "w-full overflow-hidden" },
+        React.createElement("svg", { viewBox: `0 0 ${width} ${height}`, className: "w-full h-40" },
+            React.createElement("defs", null,
+                React.createElement("linearGradient", { id: `grad-${valueKey}`, x1: "0", y1: "0", x2: "0", y2: "1" },
+                    React.createElement("stop", { offset: "0%", stopColor: color, stopOpacity: "0.35" }),
+                    React.createElement("stop", { offset: "100%", stopColor: color, stopOpacity: "0.0" }))),
+            [0.25, 0.5, 0.75].map((t, i) => (React.createElement("line", { key: i, x1: padX, y1: padY + t * (height - padY * 2), x2: width - padX, y2: padY + t * (height - padY * 2), stroke: "#ffffff", strokeOpacity: "0.06", strokeDasharray: "4 4" }))),
+            points.length > 1 && (React.createElement(React.Fragment, null,
+                React.createElement("polygon", { points: `${points[0].x},${height - padY} ${polylinePoints} ${points[points.length - 1].x},${height - padY}`, fill: `url(#grad-${valueKey})` }),
+                React.createElement("polyline", { fill: "none", stroke: color, strokeWidth: "2.8", strokeLinecap: "round", strokeLinejoin: "round", points: polylinePoints }))),
+            points.map((p, i) => (React.createElement("g", { key: i },
+                React.createElement("circle", { cx: p.x, cy: p.y, r: "4.5", fill: "#14101A", stroke: color, strokeWidth: "2.5" }),
+                React.createElement("text", { x: p.x, y: p.y - 10, textAnchor: "middle", fill: "#F3D1D8", fontSize: "10", fontWeight: "600" },
+                    p.val,
+                    unit),
+                React.createElement("text", { x: p.x, y: height - 5, textAnchor: "middle", fill: "#9CA3AF", fontSize: "9" }, p.label.slice(5))))))));
+};
+// ============================================================================
+// APLICAÇÃO PRINCIPAL
+// ============================================================================
+export default function App() {
+    // Carregamento inicial persistente do localStorage
+    const loadSavedState = () => {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw)
+                return JSON.parse(raw);
+        }
+        catch (e) {
+            console.error("Erro ao carregar dados locais:", e);
+        }
+        return null;
+    };
+    const saved = useMemo(() => loadSavedState(), []);
+    const [activeTab, setActiveTab] = useState('inicio');
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [toastMessage, setToastMessage] = useState(null);
+    // Estado Principal Persistente
+    const [profile, setProfile] = useState(saved?.profile || INITIAL_PROFILE);
+    const [exercisePrefs, setExercisePrefs] = useState(saved?.exercisePrefs || {});
+    const [workoutLogs, setWorkoutLogs] = useState(saved?.workoutLogs || {});
+    const [completedWorkouts, setCompletedWorkouts] = useState(saved?.completedWorkouts || []);
+    const [meals, setMeals] = useState(saved?.meals || DEFAULT_MEALS);
+    const [foodLogs, setFoodLogs] = useState(saved?.foodLogs || []);
+    const [shoppingChecked, setShoppingChecked] = useState(saved?.shoppingChecked || {});
+    const [evolutionHistory, setEvolutionHistory] = useState(saved?.evolutionHistory || []);
+    const [bodyPhotos, setBodyPhotos] = useState(saved?.bodyPhotos || []);
+    const [photosPrivateLocked, setPhotosPrivateLocked] = useState(false);
+    const [visualAssessment, setVisualAssessment] = useState(saved?.visualAssessment || {
+        proporcoes: '',
+        distribuicaoVolume: '',
+        regioesFoco: 'Pernas (quadríceps e posteriores) e Glúteos, mantendo simetria de ombros e cintura.',
+        observacoesPositivas: '',
+        dataAtualizacao: ''
+    });
+    const [cycleData, setCycleData] = useState(saved?.cycleData || {
+        privadoBloqueado: false,
+        duracaoMediaCiclo: 28,
+        duracaoMediaFluxo: 5,
+        registros: []
+    });
+    const [dailyHabits, setDailyHabits] = useState(saved?.dailyHabits || {
+        [new Date().toISOString().split('T')[0]]: {
+            aguaMl: 0,
+            metaAguaMl: 2500,
+            sonoHoras: 0,
+            treinoFeito: false,
+            diaDescansoPlanejado: false,
+            alimentacaoAlinhada: false,
+            recuperacao: 4,
+            disposicao: 4,
+            estresse: 2,
+            fome: 3,
+            saciedade: 4,
+            doresMusculares: 2,
+            motivacao: 4
+        }
+    });
+    const [chatMessages, setChatMessages] = useState(saved?.chatMessages || [
+        {
+            role: 'assistant',
+            text: 'Bem-vinda! O assistente online ainda não está conectado. Você pode utilizar os registros locais.'
+        }
+    ]);
+    // Modais e estados de UI temporários
+    const [showInitialAssessment, setShowInitialAssessment] = useState(false);
+    const [assessmentStep, setAssessmentStep] = useState(1);
+    const [selectedWorkoutDay, setSelectedWorkoutDay] = useState("Treino A — Pernas (Foco Quadríceps & Glúteos)");
+    const [selectedExerciseModal, setSelectedExerciseModal] = useState(null);
+    const [workoutSubTab, setWorkoutSubTab] = useState('ficha'); // 'ficha' | 'preferencias'
+    const [nutritionSubTab, setNutritionSubTab] = useState('cardapio'); // 'cardapio' | 'diario' | 'compras' | 'receitas'
+    const [calendarMode, setCalendarMode] = useState('mes'); // 'semana' | 'mes'
+    // Cronômetro de Descanso
+    const [timerSeconds, setTimerSeconds] = useState(60);
+    const [timerRunning, setTimerRunning] = useState(false);
+    const [timerPreset, setTimerPreset] = useState(60);
+    // Salvar automaticamente no localStorage
+    useEffect(() => {
+        try {
+            const payload = {
+                profile,
+                exercisePrefs,
+                workoutLogs,
+                completedWorkouts,
+                meals,
+                foodLogs,
+                shoppingChecked,
+                evolutionHistory,
+                bodyPhotos,
+                visualAssessment,
+                cycleData,
+                dailyHabits,
+                chatMessages
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        }
+        catch (e) {
+            console.error("Erro ao salvar no localStorage:", e);
+        }
+    }, [
+        profile, exercisePrefs, workoutLogs, completedWorkouts, meals,
+        foodLogs, shoppingChecked, evolutionHistory, bodyPhotos,
+        visualAssessment, cycleData, dailyHabits, chatMessages
+    ]);
+    // Efeito do Cronômetro
+    useEffect(() => {
+        if (!timerRunning)
+            return;
+        const interval = setInterval(() => {
+            setTimerSeconds(prev => {
+                if (prev <= 1) {
+                    setTimerRunning(false);
+                    showToast("Descanso concluído! Hora da próxima série com foco na técnica.");
+                    return timerPreset;
+                }
+                return prev - 1;
+            });
+        }, 1000);
+        return () => clearInterval(interval);
+    }, [timerRunning, timerPreset]);
+    const showToast = (msg) => {
+        setToastMessage(msg);
+        setTimeout(() => setToastMessage(null), 4000);
+    };
+    const todayStr = new Date().toISOString().split('T')[0];
+    const todayHabit = dailyHabits[todayStr] || {
+        aguaMl: 0,
+        metaAguaMl: 2500,
+        sonoHoras: 7,
+        treinoFeito: false,
+        diaDescansoPlanejado: false,
+        alimentacaoAlinhada: false,
+        recuperacao: 3,
+        disposicao: 3,
+        estresse: 3,
+        fome: 3,
+        saciedade: 3,
+        doresMusculares: 2,
+        motivacao: 4
+    };
+    const updateTodayHabit = (patch) => {
+        setDailyHabits(prev => ({
+            ...prev,
+            [todayStr]: { ...todayHabit, ...patch }
+        }));
+    };
+    // Cálculo nutricional seguro SOMENTE após Avaliação Inicial
+    const finalizarAvaliacaoInicial = () => {
+        const peso = Number(profile.pesoAtual);
+        const altura = Number(profile.alturaCm);
+        const idade = Number(profile.idade);
+        if (!peso || !altura || idade < 18 || !profile.sexoBiologico || !profile.consentimentoPrivacidade) {
+            showToast("Informe peso, altura, idade adulta, sexo para cálculo e consentimento.");
+            return;
+        }
+        // Fórmula Mifflin-St Jeor (Feminino padrão se não especificado outro)
+        const fatorSexo = profile.sexoBiologico === 'Masculino' ? 5 : -161;
+        const tmb = Math.round(10 * peso + 6.25 * altura - 5 * idade + fatorSexo);
+        const gastoEstimado = Math.round(tmb * 1.48); // 4x treino/semana
+        // Déficit moderado e sustentável (nunca extremo) para emagrecer preservando glúteos/pernas
+        const kcalAlvo = Math.max(1550, gastoEstimado - 380);
+        const proteinasG = Math.round(peso * 1.8); // ~138g
+        const gordurasG = Math.round(peso * 0.85); // ~65g
+        const carboidratosG = Math.max(120, Math.round((kcalAlvo - (proteinasG * 4 + gordurasG * 9)) / 4));
+        const updatedProfile = {
+            ...profile,
+            pesoInicial: profile.pesoInicial || peso,
+            avaliacaoConcluida: true,
+            metasNutricionais: {
+                tmb,
+                gastoEstimado,
+                kcalAlvo,
+                proteinasG,
+                carboidratosG,
+                gordurasG,
+                aguaLitros: Number((peso * 0.035).toFixed(1))
+            }
+        };
+        setProfile(updatedProfile);
+        updateTodayHabit({ metaAguaMl: Math.round(peso * 35) });
+        setShowInitialAssessment(false);
+        setAssessmentStep(1);
+        showToast("Avaliação Inicial concluída! Suas metas foram calculadas com equilíbrio.");
+    };
+    // Exportar Backup JSON
+    const handleExportBackup = () => {
+        const data = localStorage.getItem(STORAGE_KEY) || '{}';
+        const blob = new Blob([data], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `meu-fitness-personal-ia-backup-${todayStr}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Backup completo exportado com sucesso!");
+    };
+    // Importar Backup JSON
+    const handleImportBackup = (e) => {
+        const file = e.target.files?.[0];
+        if (!file)
+            return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            try {
+                const parsed = JSON.parse(ev.target.result);
+                if (parsed.profile)
+                    setProfile(parsed.profile);
+                if (parsed.exercisePrefs)
+                    setExercisePrefs(parsed.exercisePrefs);
+                if (parsed.workoutLogs)
+                    setWorkoutLogs(parsed.workoutLogs);
+                if (parsed.completedWorkouts)
+                    setCompletedWorkouts(parsed.completedWorkouts);
+                if (parsed.meals)
+                    setMeals(parsed.meals);
+                if (parsed.foodLogs)
+                    setFoodLogs(parsed.foodLogs);
+                if (parsed.evolutionHistory)
+                    setEvolutionHistory(parsed.evolutionHistory);
+                if (parsed.bodyPhotos)
+                    setBodyPhotos(parsed.bodyPhotos);
+                if (parsed.visualAssessment)
+                    setVisualAssessment(parsed.visualAssessment);
+                if (parsed.cycleData)
+                    setCycleData(parsed.cycleData);
+                if (parsed.dailyHabits)
+                    setDailyHabits(parsed.dailyHabits);
+                showToast("Dados restaurados a partir do backup!");
+            }
+            catch (err) {
+                showToast("Arquivo inválido. Selecione um backup JSON válido.");
+            }
+        };
+        reader.readAsText(file);
+    };
+    const navItems = [
+        { id: 'inicio', label: 'Início', icon: Home },
+        { id: 'treinos', label: 'Meus treinos', icon: Dumbbell },
+        { id: 'alimentacao', label: 'Alimentação', icon: Utensils },
+        { id: 'avaliacao', label: 'Minha avaliação corporal', icon: Camera },
+        { id: 'evolucao', label: 'Evolução', icon: TrendingUp },
+        { id: 'ciclo', label: 'Meu Ciclo', icon: Heart },
+        { id: 'habitos', label: 'Hábitos', icon: CheckCircle2 },
+        { id: 'relatorios', label: 'Relatórios', icon: FileText },
+        { id: 'assistente', label: 'Assistente IA', icon: MessageCircle },
+        { id: 'configuracoes', label: 'Configurações', icon: Settings }
+    ];
+    // ==========================================================================
+    // SUB-VIEWS DO APLICATIVO
+    // ==========================================================================
+    // 1. DASHBOARD PRINCIPAL (INÍCIO)
+    const renderDashboard = () => {
+        const quote = MOTIVATIONAL_QUOTES[new Date().getDate() % MOTIVATIONAL_QUOTES.length];
+        const activeMeals = meals.filter(m => m.ativo);
+        const totalKcalPlanned = activeMeals.reduce((acc, m) => acc + m.kcal, 0);
+        const totalProtPlanned = activeMeals.reduce((acc, m) => acc + m.proteinas, 0);
+        const waterPct = Math.min(100, Math.round((todayHabit.aguaMl / (todayHabit.metaAguaMl || 2500)) * 100));
+        return (React.createElement("div", { className: "space-y-6 animate-fadeIn" },
+            React.createElement("div", { className: "flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-gradient-to-r from-[#1E162B] via-[#261838] to-[#1A1324] p-6 rounded-3xl border border-[#C084FC]/20 shadow-xl" },
+                React.createElement("div", null,
+                    React.createElement("div", { className: "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E5A9B4]/15 text-[#F3D1D8] text-xs font-medium mb-2" },
+                        React.createElement(Sparkles, { className: "w-3.5 h-3.5 text-[#E5A9B4]" }),
+                        "Acompanhamento Particular \u2022 Emagrecimento & Defini\u00E7\u00E3o"),
+                    React.createElement("h1", { className: "text-2xl sm:text-3xl font-semibold text-white tracking-tight" }, "Ol\u00E1! Pronto para cuidar de voc\u00EA hoje?"),
+                    React.createElement("p", { className: "text-sm text-zinc-300 mt-1 italic" },
+                        "\u201C",
+                        quote,
+                        "\u201D")),
+                React.createElement("div", { className: "flex flex-wrap gap-3" }, !profile.avaliacaoConcluida ? (React.createElement("button", { onClick: () => setShowInitialAssessment(true), className: "px-5 py-3 rounded-2xl bg-gradient-to-r from-[#7E22CE] to-[#BE6A7A] text-white font-medium text-sm shadow-lg shadow-[#7E22CE]/30 hover:opacity-95 transition flex items-center gap-2" },
+                    React.createElement(Sparkles, { className: "w-4 h-4" }),
+                    "Iniciar Avalia\u00E7\u00E3o Inicial Obrigat\u00F3ria")) : (React.createElement("button", { onClick: () => setActiveTab('treinos'), className: "px-5 py-3 rounded-2xl bg-gradient-to-r from-[#6D28D9] to-[#BE6A7A] text-white font-medium text-sm shadow-lg hover:opacity-95 transition flex items-center gap-2" },
+                    React.createElement(Dumbbell, { className: "w-4 h-4" }),
+                    "Ir para Treino de Hoje")))),
+            !profile.avaliacaoConcluida && (React.createElement("div", { className: "p-5 rounded-2xl bg-[#2B1B36]/80 border border-[#E5A9B4]/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" },
+                React.createElement("div", { className: "flex items-start gap-3" },
+                    React.createElement(AlertCircle, { className: "w-5 h-5 text-[#E5A9B4] shrink-0 mt-0.5" }),
+                    React.createElement("div", null,
+                        React.createElement("h3", { className: "text-sm font-semibold text-[#F3D1D8]" }, "Personaliza\u00E7\u00E3o em andamento: Avalia\u00E7\u00E3o Inicial Pendente"),
+                        React.createElement("p", { className: "text-xs text-zinc-300 mt-1" }, "Para respeitar sua individualidade, ainda n\u00E3o fixei metas cal\u00F3ricas definitivas nem restri\u00E7\u00F5es. Responda \u00E0s 6 etapas r\u00E1pidas para calibrar seu plano!"))),
+                React.createElement("button", { onClick: () => setShowInitialAssessment(true), className: "px-4 py-2 rounded-xl bg-[#E5A9B4] text-[#14101A] text-xs font-semibold shrink-0 hover:bg-[#F3D1D8] transition" }, "Responder Agora"))),
+            React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" },
+                React.createElement("div", { className: "p-5 rounded-3xl bg-[#16121E] border border-white/10" },
+                    React.createElement("div", { className: "flex items-center justify-between text-zinc-400 text-xs mb-2" },
+                        React.createElement("span", null, "Resumo do Perfil"),
+                        React.createElement(Award, { className: "w-4 h-4 text-[#C084FC]" })),
+                    React.createElement("p", { className: "text-lg font-semibold text-white" },
+                        profile.idade,
+                        " anos \u2022 ",
+                        (profile.alturaCm / 100).toFixed(2),
+                        " m"),
+                    React.createElement("p", { className: "text-xs text-[#E5A9B4] mt-1" },
+                        "N\u00EDvel ",
+                        profile.nivel,
+                        " \u2022 ",
+                        profile.frequenciaSemanal,
+                        "x/semana (",
+                        profile.localTreino,
+                        ")")),
+                React.createElement("div", { className: "p-5 rounded-3xl bg-[#16121E] border border-white/10" },
+                    React.createElement("div", { className: "flex items-center justify-between text-zinc-400 text-xs mb-2" },
+                        React.createElement("span", null, "Peso Atual vs. Inicial"),
+                        React.createElement(Scale, { className: "w-4 h-4 text-[#E5A9B4]" })),
+                    React.createElement("div", { className: "flex items-baseline gap-2" },
+                        React.createElement("p", { className: "text-2xl font-bold text-white" },
+                            profile.pesoAtual ? Number(profile.pesoAtual).toFixed(1) : "—",
+                            " kg"),
+                        React.createElement("span", { className: "text-xs text-zinc-400" },
+                            "(inicial: ",
+                            profile.pesoInicial.toFixed(1),
+                            " kg)")),
+                    React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Foco em composi\u00E7\u00E3o corporal, n\u00E3o s\u00F3 balan\u00E7a")),
+                React.createElement("div", { className: "p-5 rounded-3xl bg-[#16121E] border border-white/10" },
+                    React.createElement("div", { className: "flex items-center justify-between text-zinc-400 text-xs mb-2" },
+                        React.createElement("span", null, "Meta & Prioridade"),
+                        React.createElement(Flame, { className: "w-4 h-4 text-[#BE6A7A]" })),
+                    React.createElement("p", { className: "text-base font-semibold text-white" }, profile.objetivoPrincipal),
+                    React.createElement("p", { className: "text-xs text-[#C084FC] mt-1" },
+                        "Prioridade: ",
+                        profile.prioridadeMuscular)),
+                React.createElement("div", { className: "p-5 rounded-3xl bg-[#16121E] border border-white/10" },
+                    React.createElement("div", { className: "flex items-center justify-between text-zinc-400 text-xs mb-2" },
+                        React.createElement("span", null, "Pr\u00F3xima Revis\u00E3o 30 Dias"),
+                        React.createElement(CalendarIcon, { className: "w-4 h-4 text-[#E5A9B4]" })),
+                    React.createElement("p", { className: "text-base font-semibold text-white" }, profile.dataProximaAvaliacao),
+                    React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Avalia\u00E7\u00E3o f\u00EDsica + ajuste de cargas"))),
+            React.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-3 gap-6" },
+                React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-[#C084FC]/20 flex flex-col justify-between" },
+                    React.createElement("div", null,
+                        React.createElement("div", { className: "flex items-center justify-between mb-3" },
+                            React.createElement("span", { className: "text-xs font-medium px-3 py-1 rounded-full bg-[#6D28D9]/25 text-[#E9D5FF]" }, "Destaque Pernas & Gl\u00FAteos"),
+                            React.createElement("span", { className: "text-xs text-zinc-400" },
+                                completedWorkouts.length,
+                                " treinos feitos")),
+                        React.createElement("h3", { className: "text-lg font-semibold text-white" }, selectedWorkoutDay),
+                        React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Aquecimento articular (5 min) + Bloco principal + Cardio estrat\u00E9gico (15 min)"),
+                        React.createElement("div", { className: "mt-4 space-y-2" }, EXERCISE_LIBRARY.filter(e => e.dia === selectedWorkoutDay).slice(0, 3).map(ex => (React.createElement("div", { key: ex.id, className: "flex items-center justify-between text-xs p-2.5 rounded-xl bg-white/5" },
+                            React.createElement("span", { className: "text-zinc-200 font-medium" }, ex.nome),
+                            React.createElement("span", { className: "text-[#E5A9B4]" },
+                                ex.series,
+                                "x ",
+                                ex.repeticoes)))))),
+                    React.createElement("button", { onClick: () => setActiveTab('treinos'), className: "mt-5 w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-medium transition flex items-center justify-center gap-2" },
+                        "Abrir Ficha Completa & Cron\u00F4metro ",
+                        React.createElement(ChevronRight, { className: "w-4 h-4" }))),
+                React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 flex flex-col justify-between" },
+                    React.createElement("div", null,
+                        React.createElement("div", { className: "flex items-center justify-between mb-3" },
+                            React.createElement("span", { className: "text-xs font-medium px-3 py-1 rounded-full bg-[#BE6A7A]/20 text-[#F3D1D8]" }, "Alimenta\u00E7\u00E3o Pr\u00E1tica"),
+                            React.createElement("span", { className: "text-xs text-zinc-400" },
+                                activeMeals.length,
+                                " refei\u00E7\u00F5es ativas")),
+                        React.createElement("h3", { className: "text-lg font-semibold text-white" }, profile.avaliacaoConcluida && profile.metasNutricionais
+                            ? `Meta: ${profile.metasNutricionais.kcalAlvo} kcal/dia`
+                            : `Base sugerida: ~${totalKcalPlanned} kcal`),
+                        React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, profile.avaliacaoConcluida && profile.metasNutricionais
+                            ? `P: ${profile.metasNutricionais.proteinasG}g • C: ${profile.metasNutricionais.carboidratosG}g • G: ${profile.metasNutricionais.gordurasG}g`
+                            : `Proteína estimada do cardápio: ${totalProtPlanned}g (finalize a avaliação para meta exata)`),
+                        React.createElement("div", { className: "mt-4 space-y-2" }, activeMeals.slice(0, 3).map(m => (React.createElement("div", { key: m.id, className: "flex items-center justify-between text-xs p-2.5 rounded-xl bg-white/5" },
+                            React.createElement("span", { className: "text-zinc-200" }, m.nome),
+                            React.createElement("span", { className: "text-zinc-400" },
+                                m.kcal,
+                                " kcal")))))),
+                    React.createElement("button", { onClick: () => setActiveTab('alimentacao'), className: "mt-5 w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-medium transition flex items-center justify-center gap-2" },
+                        "Ver Card\u00E1pio & Substitui\u00E7\u00F5es ",
+                        React.createElement(ChevronRight, { className: "w-4 h-4" }))),
+                React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 space-y-5" },
+                    React.createElement("div", null,
+                        React.createElement("div", { className: "flex items-center justify-between mb-2" },
+                            React.createElement("span", { className: "text-xs font-medium text-zinc-300 flex items-center gap-1.5" },
+                                React.createElement(Droplets, { className: "w-4 h-4 text-sky-400" }),
+                                " Controle de \u00C1gua"),
+                            React.createElement("span", { className: "text-xs font-semibold text-white" },
+                                todayHabit.aguaMl,
+                                " / ",
+                                todayHabit.metaAguaMl,
+                                " ml (",
+                                waterPct,
+                                "%)")),
+                        React.createElement("div", { className: "w-full h-2.5 rounded-full bg-white/10 overflow-hidden" },
+                            React.createElement("div", { className: "h-full bg-gradient-to-r from-[#C084FC] to-[#E5A9B4] transition-all duration-300", style: { width: `${waterPct}%` } })),
+                        React.createElement("div", { className: "flex gap-2 mt-2.5" },
+                            [250, 500].map(amt => (React.createElement("button", { key: amt, onClick: () => updateTodayHabit({ aguaMl: todayHabit.aguaMl + amt }), className: "flex-1 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-[#E9D5FF] border border-white/10 transition" },
+                                "+",
+                                amt,
+                                " ml"))),
+                            React.createElement("button", { onClick: () => updateTodayHabit({ aguaMl: Math.max(0, todayHabit.aguaMl - 250) }), className: "px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-zinc-400", title: "Corrigir -250ml" }, "-250"))),
+                    React.createElement("div", { className: "pt-3 border-t border-white/10" },
+                        React.createElement("div", { className: "flex items-center justify-between mb-2" },
+                            React.createElement("span", { className: "text-xs font-medium text-zinc-300 flex items-center gap-1.5" },
+                                React.createElement(Moon, { className: "w-4 h-4 text-[#C084FC]" }),
+                                " Horas de Sono Hoje"),
+                            React.createElement("span", { className: "text-xs font-semibold text-[#F3D1D8]" },
+                                todayHabit.sonoHoras,
+                                "h")),
+                        React.createElement("input", { type: "range", min: "4", max: "11", step: "0.5", value: todayHabit.sonoHoras, onChange: (e) => updateTodayHabit({ sonoHoras: Number(e.target.value) }), className: "w-full accent-[#E5A9B4]" })),
+                    React.createElement("div", { className: "pt-3 border-t border-white/10 space-y-2" },
+                        React.createElement("p", { className: "text-xs font-medium text-zinc-300" }, "Check-in R\u00E1pido de Hoje"),
+                        React.createElement("label", { className: "flex items-center gap-2.5 text-xs text-zinc-200 cursor-pointer" },
+                            React.createElement("input", { type: "checkbox", checked: todayHabit.treinoFeito, onChange: (e) => updateTodayHabit({ treinoFeito: e.target.checked }), className: "rounded accent-[#C084FC]" }),
+                            "Treino conclu\u00EDdo ou descanso ativo respeitado"),
+                        React.createElement("label", { className: "flex items-center gap-2.5 text-xs text-zinc-200 cursor-pointer" },
+                            React.createElement("input", { type: "checkbox", checked: todayHabit.alimentacaoAlinhada, onChange: (e) => updateTodayHabit({ alimentacaoAlinhada: e.target.checked }), className: "rounded accent-[#E5A9B4]" }),
+                            "Refei\u00E7\u00F5es equilibradas com prote\u00EDna e vegetais")))),
+            React.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-2 gap-6" },
+                React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10" },
+                    React.createElement("div", { className: "flex items-center justify-between mb-4" },
+                        React.createElement("div", null,
+                            React.createElement("h3", { className: "text-base font-semibold text-white" }, "Curva de Evolu\u00E7\u00E3o (Peso)"),
+                            React.createElement("p", { className: "text-xs text-zinc-400" }, "Acompanhamento gradual sem obsess\u00E3o di\u00E1ria")),
+                        React.createElement("button", { onClick: () => setActiveTab('evolucao'), className: "text-xs text-[#E5A9B4] hover:underline" }, "Ver medidas completas")),
+                    React.createElement(MinimalLineChart, { data: evolutionHistory, valueKey: "peso", color: "#E5A9B4", unit: "kg" })),
+                React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10" },
+                    React.createElement("div", { className: "flex items-center justify-between mb-4" },
+                        React.createElement("div", null,
+                            React.createElement("h3", { className: "text-base font-semibold text-white" }, "Calend\u00E1rio de Consist\u00EAncia (\u00DAltimos 14 dias)"),
+                            React.createElement("p", { className: "text-xs text-zinc-400" }, "Dias de descanso tamb\u00E9m fazem parte da constru\u00E7\u00E3o muscular")),
+                        React.createElement("button", { onClick: () => setActiveTab('habitos'), className: "text-xs text-[#C084FC] hover:underline" }, "Abrir h\u00E1bitos")),
+                    React.createElement("div", { className: "grid grid-cols-7 gap-2" }, Array.from({ length: 14 }).map((_, i) => {
+                        const d = new Date();
+                        d.setDate(d.getDate() - (13 - i));
+                        const ds = d.toISOString().split('T')[0];
+                        const h = dailyHabits[ds];
+                        const isToday = ds === todayStr;
+                        return (React.createElement("div", { key: ds, className: `p-2 rounded-2xl border text-center flex flex-col items-center justify-center ${isToday
+                                ? 'border-[#E5A9B4] bg-[#E5A9B4]/15'
+                                : h?.treinoFeito || h?.diaDescansoPlanejado
+                                    ? 'border-[#C084FC]/40 bg-[#6D28D9]/20'
+                                    : 'border-white/5 bg-white/[0.03]'}` },
+                            React.createElement("span", { className: "text-[10px] text-zinc-400" },
+                                d.getDate(),
+                                "/",
+                                d.getMonth() + 1),
+                            React.createElement("div", { className: "mt-1" }, h?.treinoFeito ? (React.createElement(CheckCircle2, { className: "w-4 h-4 text-[#E5A9B4]" })) : h?.diaDescansoPlanejado ? (React.createElement(Moon, { className: "w-4 h-4 text-[#C084FC]" })) : (React.createElement("span", { className: "w-2 h-2 rounded-full bg-zinc-700 inline-block" })))));
+                    }))))));
+    };
+    // 2. PERSONAL TRAINER — MEUS TREINOS & BIBLIOTECA DE PREFERÊNCIAS
+    const renderWorkouts = () => {
+        const days = [...new Set(EXERCISE_LIBRARY.map(e => e.dia))];
+        const exercisesOfDay = EXERCISE_LIBRARY.filter(e => e.dia === selectedWorkoutDay);
+        const handleLogSet = (exId, field, value) => {
+            setWorkoutLogs(prev => ({
+                ...prev,
+                [exId]: {
+                    ...(prev[exId] || { carga: '', reps: '', concluido: false, historico: [] }),
+                    [field]: value
+                }
+            }));
+        };
+        const handleSaveProgression = (ex) => {
+            const current = workoutLogs[ex.id] || {};
+            if (!current.carga && !current.reps) {
+                showToast("Preencha a carga (kg) ou repetições feitas para registrar.");
+                return;
+            }
+            const entry = {
+                data: todayStr,
+                carga: Number(current.carga) || 0,
+                reps: Number(current.reps) || 0
+            };
+            const prevHist = current.historico || [];
+            setWorkoutLogs(prev => ({
+                ...prev,
+                [ex.id]: {
+                    ...current,
+                    concluido: true,
+                    historico: [...prevHist, entry]
+                }
+            }));
+            showToast(`Desempenho registrado em ${ex.nome}!`);
+        };
+        const handleCompleteDayWorkout = () => {
+            const record = { id: Date.now(), data: todayStr, dia: selectedWorkoutDay };
+            setCompletedWorkouts(prev => [...prev, record]);
+            updateTodayHabit({ treinoFeito: true });
+            showToast("Parabéns! Treino concluído e registrado no seu histórico.");
+        };
+        return (React.createElement("div", { className: "space-y-6" },
+            React.createElement("div", { className: "flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#16121E] p-6 rounded-3xl border border-white/10" },
+                React.createElement("div", null,
+                    React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "Personal Trainer \u2014 Treinamento 4x/Semana"),
+                    React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Estrutura equilibrada com prioridade em Quadr\u00EDceps, Posteriores, Gl\u00FAteo M\u00E1ximo/M\u00E9dio e Panturrilhas.")),
+                React.createElement("div", { className: "flex gap-2 bg-black/40 p-1.5 rounded-2xl border border-white/10" },
+                    React.createElement("button", { onClick: () => setWorkoutSubTab('ficha'), className: `px-4 py-2 rounded-xl text-xs font-medium transition ${workoutSubTab === 'ficha' ? 'bg-[#6D28D9] text-white' : 'text-zinc-400 hover:text-white'}` }, "Ficha & Cron\u00F4metro"),
+                    React.createElement("button", { onClick: () => setWorkoutSubTab('preferencias'), className: `px-4 py-2 rounded-xl text-xs font-medium transition ${workoutSubTab === 'preferencias' ? 'bg-[#BE6A7A] text-white' : 'text-zinc-400 hover:text-white'}` }, "Meus Exerc\u00EDcios (Prefer\u00EAncias)"))),
+            React.createElement("div", { className: "p-4 rounded-2xl bg-gradient-to-r from-[#1E162B] to-[#261838] border border-[#C084FC]/25 flex flex-wrap items-center justify-between gap-4" },
+                React.createElement("div", { className: "flex items-center gap-3" },
+                    React.createElement("div", { className: "w-10 h-10 rounded-2xl bg-[#E5A9B4]/20 flex items-center justify-center text-[#F3D1D8]" },
+                        React.createElement(Clock, { className: "w-5 h-5" })),
+                    React.createElement("div", null,
+                        React.createElement("p", { className: "text-xs text-zinc-300 font-medium" }, "Cron\u00F4metro de Descanso Inteligente"),
+                        React.createElement("p", { className: "text-xl font-bold text-white font-mono" },
+                            String(Math.floor(timerSeconds / 60)).padStart(2, '0'),
+                            ":",
+                            String(timerSeconds % 60).padStart(2, '0')))),
+                React.createElement("div", { className: "flex flex-wrap items-center gap-2" },
+                    [45, 60, 90, 120].map(sec => (React.createElement("button", { key: sec, onClick: () => {
+                            setTimerPreset(sec);
+                            setTimerSeconds(sec);
+                            setTimerRunning(false);
+                        }, className: `px-3 py-1.5 rounded-xl text-xs font-medium border transition ${timerPreset === sec
+                            ? 'bg-[#E5A9B4] text-[#14101A] border-[#E5A9B4]'
+                            : 'bg-white/5 text-zinc-300 border-white/10 hover:bg-white/10'}` },
+                        sec,
+                        "s"))),
+                    React.createElement("button", { onClick: () => setTimerRunning(!timerRunning), className: "px-4 py-1.5 rounded-xl bg-[#6D28D9] text-white text-xs font-medium flex items-center gap-1.5 hover:opacity-90" },
+                        timerRunning ? React.createElement(Pause, { className: "w-3.5 h-3.5" }) : React.createElement(Play, { className: "w-3.5 h-3.5" }),
+                        timerRunning ? 'Pausar' : 'Iniciar'),
+                    React.createElement("button", { onClick: () => {
+                            setTimerRunning(false);
+                            setTimerSeconds(timerPreset);
+                        }, className: "p-1.5 rounded-xl bg-white/5 text-zinc-400 hover:text-white", title: "Reiniciar" },
+                        React.createElement(RotateCcw, { className: "w-4 h-4" })))),
+            workoutSubTab === 'ficha' ? (React.createElement(React.Fragment, null,
+                React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" }, days.map((d, idx) => (React.createElement("button", { key: d, onClick: () => setSelectedWorkoutDay(d), className: `p-4 rounded-2xl border text-left transition ${selectedWorkoutDay === d
+                        ? 'bg-gradient-to-br from-[#4C1D95]/50 to-[#9F4A5C]/40 border-[#E5A9B4] text-white'
+                        : 'bg-[#16121E] border-white/10 text-zinc-400 hover:text-white'}` },
+                    React.createElement("span", { className: "text-[11px] uppercase tracking-wider text-[#E5A9B4] font-semibold" },
+                        "Dia 0",
+                        idx + 1),
+                    React.createElement("p", { className: "text-xs font-medium mt-1 line-clamp-2" }, d))))),
+                React.createElement("div", { className: "p-4 rounded-2xl bg-[#16121E] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3" },
+                    React.createElement("div", null,
+                        React.createElement("h4", { className: "text-xs font-semibold text-[#E9D5FF] uppercase tracking-wider" }, "1. Aquecimento & Prepara\u00E7\u00E3o Articular (5 a 8 min)"),
+                        React.createElement("p", { className: "text-xs text-zinc-300 mt-1" }, "Mobilidade de quadril (90/90), ativa\u00E7\u00E3o de gl\u00FAteo m\u00E9dio com mini-band ou abdu\u00E7\u00E3o leve e 1 s\u00E9rie de aquecimento com 50% da carga no primeiro exerc\u00EDcio.")),
+                    React.createElement("span", { className: "text-[11px] px-3 py-1 rounded-full bg-white/5 text-zinc-300 shrink-0" }, "Previne les\u00F5es e melhora recrutamento")),
+                React.createElement("div", { className: "space-y-4" }, exercisesOfDay.map((ex) => {
+                    const pref = exercisePrefs[ex.id] || {};
+                    const log = workoutLogs[ex.id] || { carga: '', reps: '', concluido: false, historico: [] };
+                    const isDisliked = pref.status === 'Não gosto';
+                    const isPainful = pref.status === 'Causam dor ou desconforto';
+                    // Lógica de Progressão Inteligente
+                    const hist = log.historico || [];
+                    const canProgress = hist.length >= 2 &&
+                        !isPainful &&
+                        todayHabit.recuperacao >= 3 &&
+                        hist[hist.length - 1].reps >= 12;
+                    return (React.createElement("div", { key: ex.id, className: `p-5 rounded-3xl border transition ${isPainful
+                            ? 'bg-rose-950/20 border-rose-500/40'
+                            : log.concluido
+                                ? 'bg-[#1A1625] border-[#C084FC]/40'
+                                : 'bg-[#16121E] border-white/10'}` },
+                        React.createElement("div", { className: "flex flex-col lg:flex-row lg:items-center justify-between gap-4" },
+                            React.createElement("div", { className: "flex items-start gap-3" },
+                                React.createElement("input", { type: "checkbox", checked: !!log.concluido, onChange: (e) => handleLogSet(ex.id, 'concluido', e.target.checked), className: "mt-1 w-5 h-5 rounded accent-[#E5A9B4] cursor-pointer" }),
+                                React.createElement("div", null,
+                                    React.createElement("div", { className: "flex flex-wrap items-center gap-2" },
+                                        React.createElement("h3", { className: "text-base font-semibold text-white" }, ex.nome),
+                                        pref.status && (React.createElement("span", { className: `text-[11px] px-2.5 py-0.5 rounded-full font-medium ${isPainful
+                                                ? 'bg-rose-500/20 text-rose-200'
+                                                : isDisliked
+                                                    ? 'bg-amber-500/20 text-amber-200'
+                                                    : 'bg-[#C084FC]/20 text-[#E9D5FF]'}` }, pref.status)),
+                                        canProgress && (React.createElement("span", { className: "text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center gap-1" },
+                                            React.createElement(TrendingUp, { className: "w-3 h-3" }),
+                                            " Sugest\u00E3o: aumentar +1 a 2 kg mantendo t\u00E9cnica!"))),
+                                    React.createElement("p", { className: "text-xs text-[#E5A9B4] mt-0.5" },
+                                        "Foco: ",
+                                        ex.grupoPrincipal,
+                                        " \u2022 ",
+                                        ex.series,
+                                        " s\u00E9ries \u00D7 ",
+                                        ex.repeticoes,
+                                        " reps \u2022 Descanso: ",
+                                        ex.descansoSeg,
+                                        "s"))),
+                            React.createElement("div", { className: "flex flex-wrap items-center gap-2" },
+                                React.createElement("button", { onClick: () => {
+                                        setTimerPreset(ex.descansoSeg);
+                                        setTimerSeconds(ex.descansoSeg);
+                                        setTimerRunning(true);
+                                    }, className: "px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-zinc-200 flex items-center gap-1.5 border border-white/10" },
+                                    React.createElement(Clock, { className: "w-3.5 h-3.5 text-[#E5A9B4]" }),
+                                    " Descanso (",
+                                    ex.descansoSeg,
+                                    "s)"),
+                                React.createElement("button", { onClick: () => setSelectedExerciseModal(ex), className: "px-3.5 py-2 rounded-xl bg-[#6D28D9]/30 hover:bg-[#6D28D9]/50 text-xs text-[#E9D5FF] font-medium flex items-center gap-1.5 border border-[#C084FC]/30" },
+                                    React.createElement(Eye, { className: "w-3.5 h-3.5" }),
+                                    " Execu\u00E7\u00E3o & Alternativas"))),
+                        (isPainful || isDisliked) && (React.createElement("div", { className: "mt-4 p-3.5 rounded-2xl bg-black/40 border border-[#E5A9B4]/30 text-xs" },
+                            React.createElement("p", { className: "font-semibold text-[#F3D1D8]" }, isPainful
+                                ? "⚠️ Atenção Fisiológica: Você sinalizou dor ou desconforto neste exercício. Não force o movimento sem avaliação. Substitua por uma destas alternativas seguras:"
+                                : "💜 Respeitando sua preferência: Como você não gosta deste exercício, escolha uma alternativa equivalente:"),
+                            React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-2 mt-2.5" }, ex.alternativas.map((alt, i) => (React.createElement("div", { key: i, className: "p-2.5 rounded-xl bg-white/5 border border-white/10" },
+                                React.createElement("p", { className: "font-medium text-white" }, alt.nome),
+                                React.createElement("p", { className: "text-[11px] text-zinc-400 mt-0.5" }, alt.motivo))))))),
+                        React.createElement("div", { className: "mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3" },
+                            React.createElement("div", { className: "flex flex-wrap items-center gap-2" },
+                                React.createElement("input", { type: "number", placeholder: "Carga (kg)", value: log.carga, onChange: (e) => handleLogSet(ex.id, 'carga', e.target.value), className: "w-28 px-3 py-1.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white focus:border-[#E5A9B4] outline-none" }),
+                                React.createElement("input", { type: "number", placeholder: "Reps feitas", value: log.reps, onChange: (e) => handleLogSet(ex.id, 'reps', e.target.value), className: "w-28 px-3 py-1.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white focus:border-[#E5A9B4] outline-none" }),
+                                React.createElement("button", { onClick: () => handleSaveProgression(ex), className: "px-3.5 py-1.5 rounded-xl bg-[#E5A9B4] text-[#14101A] text-xs font-semibold hover:bg-[#F3D1D8] transition" }, "Salvar S\u00E9rie")),
+                            hist.length > 0 && (React.createElement("span", { className: "text-[11px] text-zinc-400" },
+                                "\u00DAltimo registro: ",
+                                React.createElement("strong", { className: "text-zinc-200" },
+                                    hist[hist.length - 1].carga,
+                                    " kg \u00D7 ",
+                                    hist[hist.length - 1].reps,
+                                    " reps"),
+                                " (",
+                                hist[hist.length - 1].data,
+                                ")")))));
+                })),
+                React.createElement("div", { className: "p-5 rounded-3xl bg-[#16121E] border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4" },
+                    React.createElement("div", { className: "space-y-1" },
+                        React.createElement("h4", { className: "text-sm font-semibold text-white" }, "3. Cardio Estrat\u00E9gico & Alongamentos (15 a 20 min)"),
+                        React.createElement("p", { className: "text-xs text-zinc-400" }, "Caminhada inclinada na esteira (15 min em ritmo moderado) + alongamento leve de gl\u00FAteos, flexores do quadril e posteriores para recupera\u00E7\u00E3o.")),
+                    React.createElement("button", { onClick: handleCompleteDayWorkout, className: "px-5 py-3 rounded-2xl bg-gradient-to-r from-[#6D28D9] to-[#BE6A7A] text-white text-xs font-semibold shrink-0 hover:opacity-95 transition flex items-center gap-2" },
+                        React.createElement(CheckCircle2, { className: "w-4 h-4" }),
+                        " Concluir Treino de Hoje")))) : (
+            /* ABA: MEUS EXERCÍCIOS (BIBLIOTECA DE PREFERÊNCIAS) */
+            React.createElement("div", { className: "space-y-4" },
+                React.createElement("div", { className: "p-5 rounded-3xl bg-[#16121E] border border-[#E5A9B4]/25" },
+                    React.createElement("h3", { className: "text-base font-semibold text-white" }, "Biblioteca Personalizada: Meus Exerc\u00EDcios"),
+                    React.createElement("p", { className: "text-xs text-zinc-300 mt-1" },
+                        "Classifique cada exerc\u00EDcio conforme sua experi\u00EAncia real. Se voc\u00EA marcar ",
+                        React.createElement("strong", null, "\u201CN\u00E3o gosto\u201D"),
+                        " ou ",
+                        React.createElement("strong", null, "\u201CCausam dor ou desconforto\u201D"),
+                        ", apresentarei imediatamente 2 a 3 alternativas biomec\u00E2nicas sem insistir no movimento.")),
+                React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, EXERCISE_LIBRARY.map(ex => {
+                    const pref = exercisePrefs[ex.id] || { status: '', comentario: '' };
+                    const needsAlternatives = pref.status === 'Não gosto' ||
+                        pref.status === 'Causam dor ou desconforto' ||
+                        pref.status === 'Tenho dificuldade';
+                    return (React.createElement("div", { key: ex.id, className: "p-5 rounded-3xl bg-[#16121E] border border-white/10 space-y-3" },
+                        React.createElement("div", null,
+                            React.createElement("span", { className: "text-[11px] text-[#C084FC] font-medium" }, ex.grupoPrincipal),
+                            React.createElement("h4", { className: "text-base font-semibold text-white" }, ex.nome)),
+                        React.createElement("div", { className: "flex flex-wrap gap-1.5" }, [
+                            "Amo fazer",
+                            "Gosto de fazer",
+                            "Indiferente",
+                            "Não gosto",
+                            "Tenho dificuldade",
+                            "Causam dor ou desconforto"
+                        ].map(status => (React.createElement("button", { key: status, onClick: () => setExercisePrefs(prev => ({
+                                ...prev,
+                                [ex.id]: { ...pref, status }
+                            })), className: `px-2.5 py-1 rounded-xl text-[11px] font-medium border transition ${pref.status === status
+                                ? status === 'Causam dor ou desconforto'
+                                    ? 'bg-rose-600 text-white border-rose-500'
+                                    : status === 'Não gosto'
+                                        ? 'bg-amber-600 text-white border-amber-500'
+                                        : 'bg-[#6D28D9] text-white border-[#C084FC]'
+                                : 'bg-white/5 text-zinc-400 border-white/10 hover:text-white'}` }, status)))),
+                        React.createElement("input", { type: "text", placeholder: "Coment\u00E1rio pessoal (ex: sinto pegar muito o gl\u00FAteo, ou incomoda joelho)...", value: pref.comentario || '', onChange: (e) => setExercisePrefs(prev => ({
+                                ...prev,
+                                [ex.id]: { ...pref, comentario: e.target.value }
+                            })), className: "w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder:text-zinc-500 outline-none focus:border-[#E5A9B4]" }),
+                        needsAlternatives && (React.createElement("div", { className: "p-3 rounded-2xl bg-black/40 border border-[#E5A9B4]/30 space-y-2" },
+                            React.createElement("p", { className: "text-[11px] font-semibold text-[#F3D1D8]" }, pref.status === 'Causam dor ou desconforto'
+                                ? '🩺 Segurança em primeiro lugar: não insista em movimentos dolorosos. Sugestões alternativas:'
+                                : '✨ Alternativas recomendadas para o mesmo grupo muscular:'),
+                            ex.alternativas.map((alt, i) => (React.createElement("div", { key: i, className: "text-[11px] text-zinc-300 pl-2 border-l-2 border-[#C084FC]" },
+                                React.createElement("strong", { className: "text-white" },
+                                    alt.nome,
+                                    ":"),
+                                " ",
+                                alt.motivo)))))));
+                }))))));
+    };
+    // 3. NUTRICIONISTA — ALIMENTAÇÃO PRÁTICA & DIÁRIO SEM CULPA
+    const [customMealText, setCustomMealText] = useState('');
+    const [customMealOffPlan, setCustomMealOffPlan] = useState(false);
+    const renderNutrition = () => {
+        const activeMeals = meals.filter(m => m.ativo);
+        const totalKcal = activeMeals.reduce((s, m) => s + m.kcal, 0);
+        const totalP = activeMeals.reduce((s, m) => s + m.proteinas, 0);
+        const totalC = activeMeals.reduce((s, m) => s + m.carboidratos, 0);
+        const totalG = activeMeals.reduce((s, m) => s + m.gorduras, 0);
+        const toggleMealActive = (id) => {
+            setMeals(prev => prev.map(m => (m.id === id ? { ...m, ativo: !m.ativo } : m)));
+        };
+        const handleAddFoodLog = () => {
+            if (!customMealText.trim())
+                return;
+            const guidance = customMealOffPlan
+                ? "Tudo bem sair do planejado! Não faça jejum compensatório nem corte o jantar. Apenas retome sua próxima refeição normalmente com boa proteína, água e vegetais. Uma refeição isolada não anula sua consistência."
+                : "Ótimo registro! Manter refeições simples, proteicas e nutritivas sustenta sua energia para os treinos de pernas e glúteos.";
+            const entry = {
+                id: Date.now(),
+                data: todayStr,
+                hora: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                descricao: customMealText,
+                foraDoCardapio: customMealOffPlan,
+                orientacaoNutri: guidance
+            };
+            setFoodLogs(prev => [entry, ...prev]);
+            setCustomMealText('');
+            setCustomMealOffPlan(false);
+            showToast("Refeição registrada no seu diário alimentar!");
+        };
+        return (React.createElement("div", { className: "space-y-6" },
+            React.createElement("div", { className: "flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#16121E] p-6 rounded-3xl border border-white/10" },
+                React.createElement("div", null,
+                    React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "Nutricionista \u2014 Alimenta\u00E7\u00E3o Brasileira Pr\u00E1tica"),
+                    React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Comida de verdade, acess\u00EDvel, r\u00E1pida e sem terrorismo nutricional. Personalize o n\u00FAmero de refei\u00E7\u00F5es conforme sua rotina.")),
+                React.createElement("div", { className: "flex flex-wrap gap-2 bg-black/40 p-1.5 rounded-2xl border border-white/10" }, [
+                    { id: 'cardapio', label: 'Cardápio & Trocas' },
+                    { id: 'diario', label: 'O que Comi (Sem Culpa)' },
+                    { id: 'compras', label: 'Lista de Compras' },
+                    { id: 'receitas', label: 'Receitas Rápidas' }
+                ].map(t => (React.createElement("button", { key: t.id, onClick: () => setNutritionSubTab(t.id), className: `px-3.5 py-2 rounded-xl text-xs font-medium transition ${nutritionSubTab === t.id ? 'bg-[#BE6A7A] text-white' : 'text-zinc-400 hover:text-white'}` }, t.label))))),
+            React.createElement("div", { className: "p-5 rounded-3xl bg-gradient-to-r from-[#1E162B] to-[#261838] border border-[#E5A9B4]/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-4" },
+                React.createElement("div", null,
+                    React.createElement("p", { className: "text-xs text-[#F3D1D8] font-medium" }, profile.avaliacaoConcluida && profile.metasNutricionais
+                        ? `Meta Individual Calculada: ${profile.metasNutricionais.kcalAlvo} kcal/dia`
+                        : "Modo Sugestão Equilibrada (Conclua a Avaliação Inicial para cálculo calórico individual)"),
+                    React.createElement("p", { className: "text-sm text-white font-semibold mt-1" },
+                        "Soma das ",
+                        activeMeals.length,
+                        " refei\u00E7\u00F5es selecionadas: ",
+                        totalKcal,
+                        " kcal \u2022 ",
+                        totalP,
+                        "g Prote\u00EDnas \u2022 ",
+                        totalC,
+                        "g Carboidratos \u2022 ",
+                        totalG,
+                        "g Gorduras")),
+                !profile.avaliacaoConcluida && (React.createElement("button", { onClick: () => setShowInitialAssessment(true), className: "px-4 py-2 rounded-xl bg-[#E5A9B4] text-[#14101A] text-xs font-semibold shrink-0" }, "Calcular Minhas Metas"))),
+            nutritionSubTab === 'cardapio' && (React.createElement("div", { className: "space-y-4" },
+                React.createElement("div", { className: "p-4 rounded-2xl bg-[#16121E] border border-white/10" },
+                    React.createElement("p", { className: "text-xs font-medium text-zinc-300 mb-2.5" }, "Escolha quais refei\u00E7\u00F5es fazem sentido na sua rotina hoje:"),
+                    React.createElement("div", { className: "flex flex-wrap gap-2" }, meals.map(m => (React.createElement("button", { key: m.id, onClick: () => toggleMealActive(m.id), className: `px-3 py-1.5 rounded-xl text-xs font-medium border transition ${m.ativo
+                            ? 'bg-[#6D28D9]/30 border-[#C084FC] text-white'
+                            : 'bg-white/5 border-white/10 text-zinc-500'}` },
+                        m.ativo ? '✓ ' : '+ ',
+                        m.nome))))),
+                React.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-2 gap-5" }, activeMeals.map(meal => (React.createElement("div", { key: meal.id, className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 space-y-4" },
+                    React.createElement("div", { className: "flex items-start justify-between" },
+                        React.createElement("div", null,
+                            React.createElement("span", { className: "text-[11px] text-[#E5A9B4] font-medium" },
+                                "Hor\u00E1rio sugerido: ",
+                                meal.horarioSugerido),
+                            React.createElement("h3", { className: "text-lg font-semibold text-white" }, meal.nome)),
+                        React.createElement("div", { className: "text-right" },
+                            React.createElement("span", { className: "text-sm font-bold text-white" },
+                                meal.kcal,
+                                " kcal"),
+                            React.createElement("p", { className: "text-[11px] text-zinc-400" },
+                                "P: ",
+                                meal.proteinas,
+                                "g \u2022 C: ",
+                                meal.carboidratos,
+                                "g \u2022 G: ",
+                                meal.gorduras,
+                                "g"))),
+                    React.createElement("div", { className: "space-y-2" }, meal.alimentos.map((al, i) => (React.createElement("div", { key: i, className: "flex items-center justify-between text-xs p-2.5 rounded-xl bg-white/[0.04]" },
+                        React.createElement("span", { className: "text-zinc-200" }, al.item),
+                        React.createElement("span", { className: "text-zinc-400 text-right" },
+                            React.createElement("strong", { className: "text-[#E9D5FF]" },
+                                al.gramas,
+                                "g"),
+                            " (",
+                            al.medidaCaseira,
+                            ")"))))),
+                    React.createElement("div", { className: "text-xs text-zinc-300 bg-black/30 p-3 rounded-2xl" },
+                        React.createElement("strong", { className: "text-white" }, "Modo de preparo r\u00E1pido:"),
+                        " ",
+                        meal.preparo),
+                    React.createElement("div", { className: "space-y-1.5" },
+                        React.createElement("p", { className: "text-xs font-semibold text-[#E5A9B4]" }, "Op\u00E7\u00F5es Pr\u00E1ticas de Substitui\u00E7\u00E3o:"),
+                        meal.substituicoes.map((sub, idx) => (React.createElement("p", { key: idx, className: "text-xs text-zinc-300 flex items-start gap-2" },
+                            React.createElement(RefreshCw, { className: "w-3.5 h-3.5 text-[#C084FC] shrink-0 mt-0.5" }),
+                            React.createElement("span", null, sub))))))))))),
+            nutritionSubTab === 'diario' && (React.createElement("div", { className: "space-y-5" },
+                React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 space-y-4" },
+                    React.createElement("h3", { className: "text-base font-semibold text-white" }, "Registrar o que Realmente Comi"),
+                    React.createElement("p", { className: "text-xs text-zinc-400" }, "Seja honesta sem medo. Se saiu do card\u00E1pio (um doce, lanche ou almo\u00E7o fora), marque abaixo para receber orienta\u00E7\u00E3o equilibrada sem culpa ou compensa\u00E7\u00F5es extremas."),
+                    React.createElement("textarea", { rows: 2, value: customMealText, onChange: (e) => setCustomMealText(e.target.value), placeholder: "Ex: Comi p\u00E3o franc\u00EAs com 2 ovos no caf\u00E9 e um peda\u00E7o de bolo \u00E0 tarde...", className: "w-full p-3.5 rounded-2xl bg-black/40 border border-white/10 text-xs text-white outline-none focus:border-[#E5A9B4]" }),
+                    React.createElement("div", { className: "flex flex-wrap items-center justify-between gap-3" },
+                        React.createElement("label", { className: "flex items-center gap-2 text-xs text-zinc-300 cursor-pointer" },
+                            React.createElement("input", { type: "checkbox", checked: customMealOffPlan, onChange: (e) => setCustomMealOffPlan(e.target.checked), className: "rounded accent-[#BE6A7A]" }),
+                            "Sa\u00ED do card\u00E1pio nesta refei\u00E7\u00E3o (quero orienta\u00E7\u00E3o leve para seguir o dia)"),
+                        React.createElement("button", { onClick: handleAddFoodLog, className: "px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#BE6A7A] text-white text-xs font-semibold" }, "Registrar Refei\u00E7\u00E3o"))),
+                React.createElement("div", { className: "space-y-3" }, foodLogs.length === 0 ? (React.createElement("p", { className: "text-xs text-zinc-400 text-center py-8" }, "Nenhum registro alimentar hoje.")) : (foodLogs.map(log => (React.createElement("div", { key: log.id, className: "p-4 rounded-2xl bg-[#16121E] border border-white/10 space-y-2" },
+                    React.createElement("div", { className: "flex items-center justify-between text-xs" },
+                        React.createElement("span", { className: "text-zinc-400" },
+                            log.data,
+                            " \u00E0s ",
+                            log.hora),
+                        React.createElement("span", { className: `px-2.5 py-0.5 rounded-full text-[11px] ${log.foraDoCardapio ? 'bg-amber-500/20 text-amber-200' : 'bg-emerald-500/20 text-emerald-300'}` }, log.foraDoCardapio ? 'Fora do cardápio (acolhido)' : 'Alinhado ao plano')),
+                    React.createElement("p", { className: "text-sm text-white" }, log.descricao),
+                    React.createElement("p", { className: "text-xs text-[#F3D1D8] bg-white/5 p-3 rounded-xl" },
+                        "\uD83D\uDC9C ",
+                        React.createElement("strong", null, "Nutri IA:"),
+                        " ",
+                        log.orientacaoNutri)))))))),
+            nutritionSubTab === 'compras' && (React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, SHOPPING_LIST_ITEMS.map(cat => (React.createElement("div", { key: cat.categoria, className: "p-5 rounded-3xl bg-[#16121E] border border-white/10 space-y-3" },
+                React.createElement("h4", { className: "text-sm font-semibold text-[#E5A9B4] flex items-center gap-2" },
+                    React.createElement(ShoppingCart, { className: "w-4 h-4" }),
+                    " ",
+                    cat.categoria),
+                React.createElement("div", { className: "space-y-2" }, cat.itens.map(item => {
+                    const checked = !!shoppingChecked[item];
+                    return (React.createElement("label", { key: item, className: "flex items-center gap-2.5 text-xs text-zinc-200 cursor-pointer" },
+                        React.createElement("input", { type: "checkbox", checked: checked, onChange: () => setShoppingChecked(prev => ({ ...prev, [item]: !checked })), className: "rounded accent-[#C084FC]" }),
+                        React.createElement("span", { className: checked ? 'line-through text-zinc-500' : '' }, item)));
+                }))))))),
+            nutritionSubTab === 'receitas' && (React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, QUICK_RECIPES.map(rec => (React.createElement("div", { key: rec.titulo, className: "p-5 rounded-3xl bg-[#16121E] border border-white/10 space-y-2.5" },
+                React.createElement("div", { className: "flex items-center justify-between" },
+                    React.createElement("span", { className: "text-[11px] px-2.5 py-0.5 rounded-full bg-[#C084FC]/20 text-[#E9D5FF]" },
+                        rec.tempo,
+                        " \u2022 ",
+                        rec.custo),
+                    React.createElement("span", { className: "text-xs font-semibold text-[#E5A9B4]" }, rec.kcal)),
+                React.createElement("h4", { className: "text-base font-semibold text-white" }, rec.titulo),
+                React.createElement("p", { className: "text-xs text-zinc-300" },
+                    React.createElement("strong", null, "Ingredientes:"),
+                    " ",
+                    rec.ingredientes),
+                React.createElement("p", { className: "text-xs text-zinc-400" },
+                    React.createElement("strong", null, "Preparo:"),
+                    " ",
+                    rec.preparo))))))));
+    };
+    // 4. MINHA AVALIAÇÃO CORPORAL POR FOTOGRAFIAS (ÉTICA, PRIVADA E SEM DIAGNÓSTICOS)
+    const handlePhotoUpload = (angulo, file) => {
+        if (!file)
+            return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const newPhoto = {
+                id: Date.now(),
+                data: todayStr,
+                angulo,
+                dataUrl: e.target.result
+            };
+            setBodyPhotos(prev => [newPhoto, ...prev]);
+            showToast(`Fotografia (${angulo}) salva localmente com privacidade.`);
+        };
+        reader.readAsDataURL(file);
+    };
+    const renderBodyAssessment = () => {
+        return (React.createElement("div", { className: "space-y-6" },
+            React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4" },
+                React.createElement("div", null,
+                    React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "Minha Avalia\u00E7\u00E3o Corporal"),
+                    React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Acompanhamento visual respeitoso, privado e livre de julgamentos ou padr\u00F5es irreais.")),
+                React.createElement("button", { onClick: () => setPhotosPrivateLocked(!photosPrivateLocked), className: "px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 text-xs text-white flex items-center gap-2 self-start" },
+                    photosPrivateLocked ? React.createElement(Lock, { className: "w-4 h-4 text-[#E5A9B4]" }) : React.createElement(Unlock, { className: "w-4 h-4 text-[#C084FC]" }),
+                    photosPrivateLocked ? 'Modo Privado Ativo (Ocultar Fotos)' : 'Ocultar Fotos na Tela')),
+            React.createElement("div", { className: "p-5 rounded-3xl bg-gradient-to-r from-[#1E162B] to-[#261838] border border-[#C084FC]/25" },
+                React.createElement("h3", { className: "text-sm font-semibold text-[#F3D1D8] mb-3" }, "Guia para Registros Fotogr\u00E1ficos Consistentes (Opcionais)"),
+                React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs" }, [
+                    { titulo: "Iluminação", desc: "Luz natural frontal ou difusa, evitando sombras fortes." },
+                    { titulo: "Postura Natural", desc: "Coluna relaxada e alinhada, sem forçar contração extrema." },
+                    { titulo: "Distância", desc: "Câmera na altura do umbigo, a cerca de 2 metros." },
+                    { titulo: "Ângulos", desc: "Frente, perfil lateral e costas com mesma posição dos pés." },
+                    { titulo: "Roupas", desc: "Top e short de treino confortáveis para observar proporções." }
+                ].map(g => (React.createElement("div", { key: g.titulo, className: "p-3 rounded-2xl bg-black/30 border border-white/10" },
+                    React.createElement("p", { className: "font-semibold text-white" }, g.titulo),
+                    React.createElement("p", { className: "text-zinc-400 mt-1 text-[11px]" }, g.desc)))))),
+            React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, ['Frente', 'Perfil', 'Costas'].map(angulo => {
+                const latest = bodyPhotos.find(p => p.angulo === angulo);
+                return (React.createElement("div", { key: angulo, className: "p-5 rounded-3xl bg-[#16121E] border border-white/10 space-y-3" },
+                    React.createElement("div", { className: "flex items-center justify-between" },
+                        React.createElement("h4", { className: "text-sm font-semibold text-white" },
+                            "Fotografia \u2014 ",
+                            angulo),
+                        latest && React.createElement("span", { className: "text-[11px] text-zinc-400" }, latest.data)),
+                    React.createElement("div", { className: "h-52 rounded-2xl bg-black/40 border border-dashed border-white/15 flex items-center justify-center overflow-hidden relative" }, latest ? (photosPrivateLocked ? (React.createElement("div", { className: "text-center p-4" },
+                        React.createElement(Lock, { className: "w-6 h-6 text-[#E5A9B4] mx-auto mb-1" }),
+                        React.createElement("p", { className: "text-xs text-zinc-300" }, "Imagem ocultada (sem senha ou criptografia)"))) : (React.createElement("img", { src: latest.dataUrl, alt: angulo, className: "w-full h-full object-cover" }))) : (React.createElement("div", { className: "text-center p-4 text-zinc-500 text-xs" },
+                        React.createElement(Camera, { className: "w-6 h-6 mx-auto mb-1 opacity-60" }),
+                        "Opcional \u2022 Armazenada apenas no seu dispositivo"))),
+                    React.createElement("label", { className: "block w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-center text-xs font-medium text-white cursor-pointer transition" },
+                        "Enviar / Atualizar Foto (",
+                        angulo,
+                        ")",
+                        React.createElement("input", { type: "file", accept: "image/*", className: "hidden", onChange: (e) => handlePhotoUpload(angulo, e.target.files?.[0]) }))));
+            })),
+            React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 space-y-4" },
+                React.createElement("div", { className: "flex items-start justify-between gap-4" },
+                    React.createElement("div", null,
+                        React.createElement("h3", { className: "text-base font-semibold text-white" }, "Avalia\u00E7\u00E3o Visual & Propor\u00E7\u00F5es Corporais"),
+                        React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Nota \u00E9tica: Fotografias n\u00E3o determinam biotipo gen\u00E9tico como senten\u00E7a, n\u00E3o estimam percentual de gordura com precis\u00E3o e n\u00E3o substituem avalia\u00E7\u00E3o cl\u00EDnica. Usamos apenas para orientar propor\u00E7\u00F5es e foco de treino."))),
+                React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" },
+                    React.createElement("div", null,
+                        React.createElement("label", { className: "block text-xs text-zinc-300 mb-1.5" }, "Rela\u00E7\u00E3o visual cintura, quadril e ombros"),
+                        React.createElement("textarea", { rows: 2, value: visualAssessment.proporcoes, onChange: (e) => setVisualAssessment({ ...visualAssessment, proporcoes: e.target.value }), placeholder: "Ex: Desejo destacar a linha de cintura trabalhando deltoides laterais e gl\u00FAteo m\u00E9dio...", className: "w-full p-3 rounded-2xl bg-black/40 border border-white/10 text-xs text-white outline-none focus:border-[#E5A9B4]" })),
+                    React.createElement("div", null,
+                        React.createElement("label", { className: "block text-xs text-zinc-300 mb-1.5" }, "Distribui\u00E7\u00E3o aparente de volume e regi\u00F5es de foco"),
+                        React.createElement("textarea", { rows: 2, value: visualAssessment.regioesFoco, onChange: (e) => setVisualAssessment({ ...visualAssessment, regioesFoco: e.target.value }), className: "w-full p-3 rounded-2xl bg-black/40 border border-white/10 text-xs text-white outline-none focus:border-[#E5A9B4]" }))),
+                React.createElement("div", { className: "p-4 rounded-2xl bg-[#6D28D9]/15 border border-[#C084FC]/30 text-xs text-zinc-200 space-y-1" },
+                    React.createElement("p", { className: "font-semibold text-[#E9D5FF]" }, "Diretriz T\u00E9cnica da Sua Equipe:"),
+                    React.createElement("p", null,
+                        "Com base nos seus dados (",
+                        profile.alturaCm,
+                        " cm, ",
+                        profile.pesoAtual,
+                        " kg) e prioridade em ",
+                        React.createElement("strong", null, "pernas e gl\u00FAteos"),
+                        ", combinamos est\u00EDmulos compostos (agachamento, eleva\u00E7\u00E3o p\u00E9lvica, stiff) com trabalho de deltoides laterais e dorsais para criar harmonia visual e defini\u00E7\u00E3o sustent\u00E1vel.")))));
+    };
+    // 5. EVOLUÇÃO CORPORAL & COMPARAÇÃO DE FOTOS
+    const [newEvo, setNewEvo] = useState({
+        data: todayStr,
+        peso: profile.pesoAtual,
+        cintura: '',
+        abdomen: '',
+        quadril: '',
+        coxa: '',
+        panturrilha: '',
+        braco: '',
+        nota: ''
+    });
+    const [comparePhotoA, setComparePhotoA] = useState('');
+    const [comparePhotoB, setComparePhotoB] = useState('');
+    const renderEvolution = () => {
+        const handleAddEvolution = (e) => {
+            e.preventDefault();
+            const entry = { ...newEvo, id: Date.now() };
+            setEvolutionHistory(prev => [...prev, entry]);
+            if (newEvo.peso) {
+                setProfile(prev => ({ ...prev, pesoAtual: Number(newEvo.peso) }));
+            }
+            showToast("Novo marco de evolução registrado!");
+        };
+        const photoAObj = bodyPhotos.find(p => String(p.id) === comparePhotoA);
+        const photoBObj = bodyPhotos.find(p => String(p.id) === comparePhotoB);
+        return (React.createElement("div", { className: "space-y-6" },
+            React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10" },
+                React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "Evolu\u00E7\u00E3o Corporal Completa"),
+                React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "A balan\u00E7a conta apenas parte da hist\u00F3ria. Quando voc\u00EA ganha massa magra nos gl\u00FAteos e pernas enquanto perde gordura, as medidas mudam mesmo antes do peso cair r\u00E1pido.")),
+            React.createElement("form", { onSubmit: handleAddEvolution, className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 space-y-4" },
+                React.createElement("h3", { className: "text-sm font-semibold text-[#F3D1D8]" }, "Adicionar Registro de Medidas & Peso"),
+                React.createElement("div", { className: "grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3" }, [
+                    { key: 'data', label: 'Data', type: 'date' },
+                    { key: 'peso', label: 'Peso (kg)', type: 'number' },
+                    { key: 'cintura', label: 'Cintura (cm)', type: 'number' },
+                    { key: 'abdomen', label: 'Abdômen (cm)', type: 'number' },
+                    { key: 'quadril', label: 'Quadril (cm)', type: 'number' },
+                    { key: 'coxa', label: 'Coxa (cm)', type: 'number' },
+                    { key: 'panturrilha', label: 'Panturrilha', type: 'number' },
+                    { key: 'braco', label: 'Braço (cm)', type: 'number' }
+                ].map(f => (React.createElement("div", { key: f.key },
+                    React.createElement("label", { className: "block text-[11px] text-zinc-400 mb-1" }, f.label),
+                    React.createElement("input", { type: f.type, step: "0.1", value: newEvo[f.key], onChange: (e) => setNewEvo({ ...newEvo, [f.key]: e.target.value }), className: "w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white outline-none focus:border-[#E5A9B4]" }))))),
+                React.createElement("div", { className: "flex flex-col sm:flex-row gap-3" },
+                    React.createElement("input", { type: "text", placeholder: "Conquistas al\u00E9m do peso (ex: cal\u00E7a mais folgada na cintura, subi carga no leg press)...", value: newEvo.nota, onChange: (e) => setNewEvo({ ...newEvo, nota: e.target.value }), className: "flex-1 px-3.5 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white outline-none" }),
+                    React.createElement("button", { type: "submit", className: "px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#BE6A7A] text-white text-xs font-semibold" }, "Salvar Evolu\u00E7\u00E3o"))),
+            React.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-2 gap-6" },
+                React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10" },
+                    React.createElement("h4", { className: "text-sm font-semibold text-white mb-3" }, "Hist\u00F3rico de Peso (kg)"),
+                    React.createElement(MinimalLineChart, { data: evolutionHistory, valueKey: "peso", color: "#E5A9B4", unit: "kg" })),
+                React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10" },
+                    React.createElement("h4", { className: "text-sm font-semibold text-white mb-3" }, "Hist\u00F3rico de Cintura (cm)"),
+                    React.createElement(MinimalLineChart, { data: evolutionHistory.filter(e => e.cintura), valueKey: "cintura", color: "#C084FC", unit: "cm" }))),
+            React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 space-y-4" },
+                React.createElement("h3", { className: "text-base font-semibold text-white" }, "Compara\u00E7\u00E3o Privada de Fotografias por Data"),
+                bodyPhotos.length < 2 ? (React.createElement("p", { className: "text-xs text-zinc-400" }, "Envie pelo menos 2 fotografias na aba \u201CMinha avalia\u00E7\u00E3o corporal\u201D para comparar lado a lado.")) : (React.createElement(React.Fragment, null,
+                    React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" },
+                        React.createElement("select", { value: comparePhotoA, onChange: (e) => setComparePhotoA(e.target.value), className: "p-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white" },
+                            React.createElement("option", { value: "" }, "Selecione a Foto Inicial..."),
+                            bodyPhotos.map(p => (React.createElement("option", { key: p.id, value: p.id },
+                                p.data,
+                                " \u2014 ",
+                                p.angulo)))),
+                        React.createElement("select", { value: comparePhotoB, onChange: (e) => setComparePhotoB(e.target.value), className: "p-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white" },
+                            React.createElement("option", { value: "" }, "Selecione a Foto Atual..."),
+                            bodyPhotos.map(p => (React.createElement("option", { key: p.id, value: p.id },
+                                p.data,
+                                " \u2014 ",
+                                p.angulo))))),
+                    React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, [photoAObj, photoBObj].map((ph, idx) => (React.createElement("div", { key: idx, className: "h-64 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-center overflow-hidden" }, ph ? (photosPrivateLocked ? (React.createElement("span", { className: "text-xs text-zinc-400" }, "Visualiza\u00E7\u00E3o ocultada")) : (React.createElement("img", { src: ph.dataUrl, alt: "Compara\u00E7\u00E3o", className: "w-full h-full object-cover" }))) : (React.createElement("span", { className: "text-xs text-zinc-500" }, "Selecione uma foto acima")))))))))));
+    };
+    // 6. MEU CICLO — ACOMPANHAMENTO DO CICLO MENSTRUAL
+    const [cycleForm, setCycleForm] = useState({
+        dataInicio: todayStr,
+        duracaoFluxo: 5,
+        colicas: 'Leve',
+        inchaco: 'Moderado',
+        apetite: 'Normal',
+        humor: 'Estável',
+        disposicao: 'Boa',
+        sintomas: ''
+    });
+    const renderCycle = () => {
+        const handleAddCycle = (e) => {
+            e.preventDefault();
+            setCycleData(prev => ({
+                ...prev,
+                registros: [{ id: Date.now(), ...cycleForm }, ...prev.registros]
+            }));
+            showToast("Registro do ciclo salvo com privacidade.");
+        };
+        const lastReg = cycleData.registros[0];
+        let faseEstimada = "Registre a data da última menstruação para estimativas aproximadas";
+        let recomendacaoTreino = "Mantenha seu treino regular observando sua energia diária.";
+        if (lastReg) {
+            const diffDays = Math.floor((new Date(todayStr) - new Date(lastReg.dataInicio)) / (1000 * 60 * 60 * 24)) + 1;
+            const dayInCycle = ((diffDays - 1) % (cycleData.duracaoMediaCiclo || 28)) + 1;
+            if (dayInCycle <= (lastReg.duracaoFluxo || 5)) {
+                faseEstimada = `Dia ${dayInCycle} do ciclo • Período Menstrual (estimativa)`;
+                recomendacaoTreino = "Se houver cólica ou fadiga, reduza 10–15% das cargas ou priorize caminhada leve e mobilidade sem culpa.";
+            }
+            else if (dayInCycle <= 13) {
+                faseEstimada = `Dia ${dayInCycle} do ciclo • Fase Folicular Estimada`;
+                recomendacaoTreino = "Muitas mulheres relatam maior disposição e tolerância ao treino nesta janela — aproveite se estiver se sentindo bem!";
+            }
+            else if (dayInCycle <= 16) {
+                faseEstimada = `Dia ${dayInCycle} do ciclo • Janela Ovulatória Aproximada`;
+                recomendacaoTreino = "Boa força, apenas redobre atenção à estabilidade articular e aquecimento de joelhos/quadril.";
+            }
+            else {
+                faseEstimada = `Dia ${dayInCycle} do ciclo • Fase Lútea Estimada`;
+                recomendacaoTreino = "Retenção hídrica (+0,5 a 1,5 kg na balança) e maior apetite podem ocorrer. Não se assuste com o peso e foque em fibras e proteínas.";
+            }
+        }
+        return (React.createElement("div", { className: "space-y-6" },
+            React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4" },
+                React.createElement("div", null,
+                    React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "Meu Ciclo"),
+                    React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Dados protegidos localmente. Previs\u00F5es s\u00E3o apenas aproxima\u00E7\u00F5es educativas \u2014 nunca use como m\u00E9todo contraceptivo ou diagn\u00F3stico.")),
+                React.createElement("div", { className: "flex gap-2" },
+                    React.createElement("button", { onClick: () => setCycleData(prev => ({ ...prev, privadoBloqueado: !prev.privadoBloqueado })), className: "px-4 py-2 rounded-xl bg-white/10 text-xs text-white flex items-center gap-1.5" },
+                        React.createElement(Lock, { className: "w-3.5 h-3.5 text-[#E5A9B4]" }),
+                        cycleData.privadoBloqueado ? 'Desbloquear Visualização' : 'Ocultar Dados'),
+                    React.createElement("button", { onClick: () => {
+                            setCycleData({ privadoBloqueado: false, duracaoMediaCiclo: 28, duracaoMediaFluxo: 5, registros: [] });
+                            showToast("Histórico do ciclo excluído.");
+                        }, className: "px-4 py-2 rounded-xl bg-rose-500/20 text-rose-200 text-xs flex items-center gap-1.5" },
+                        React.createElement(Trash2, { className: "w-3.5 h-3.5" }),
+                        " Excluir Dados"))),
+            cycleData.privadoBloqueado ? (React.createElement("div", { className: "p-12 rounded-3xl bg-[#16121E] border border-white/10 text-center space-y-3" },
+                React.createElement(Lock, { className: "w-8 h-8 text-[#E5A9B4] mx-auto" }),
+                React.createElement("p", { className: "text-sm text-white font-medium" }, "Se\u00E7\u00E3o Meu Ciclo protegida"),
+                React.createElement("p", { className: "text-xs text-zinc-400" }, "Clique em \u201CDesbloquear Visualiza\u00E7\u00E3o\u201D acima para acessar seus registros."))) : (React.createElement(React.Fragment, null,
+                React.createElement("div", { className: "p-5 rounded-3xl bg-gradient-to-r from-[#261838] to-[#1E162B] border border-[#E5A9B4]/30 space-y-2" },
+                    React.createElement("p", { className: "text-xs font-semibold text-[#F3D1D8]" }, faseEstimada),
+                    React.createElement("p", { className: "text-xs text-zinc-200" }, recomendacaoTreino)),
+                React.createElement("form", { onSubmit: handleAddCycle, className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 space-y-4" },
+                    React.createElement("h3", { className: "text-sm font-semibold text-white" }, "Registrar In\u00EDcio de Ciclo & Sintomas"),
+                    React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-3" },
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-[11px] text-zinc-400 mb-1" }, "In\u00EDcio da Menstrua\u00E7\u00E3o"),
+                            React.createElement("input", { type: "date", value: cycleForm.dataInicio, onChange: (e) => setCycleForm({ ...cycleForm, dataInicio: e.target.value }), className: "w-full p-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white" })),
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-[11px] text-zinc-400 mb-1" }, "Dura\u00E7\u00E3o Fluxo (dias)"),
+                            React.createElement("input", { type: "number", min: "1", max: "12", value: cycleForm.duracaoFluxo, onChange: (e) => setCycleForm({ ...cycleForm, duracaoFluxo: Number(e.target.value) }), className: "w-full p-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white" })),
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-[11px] text-zinc-400 mb-1" }, "C\u00F3licas"),
+                            React.createElement("select", { value: cycleForm.colicas, onChange: (e) => setCycleForm({ ...cycleForm, colicas: e.target.value }), className: "w-full p-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white" },
+                                React.createElement("option", null, "Nenhuma"),
+                                React.createElement("option", null, "Leve"),
+                                React.createElement("option", null, "Moderada"),
+                                React.createElement("option", null, "Intensa"))),
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-[11px] text-zinc-400 mb-1" }, "Incha\u00E7o / Reten\u00E7\u00E3o"),
+                            React.createElement("select", { value: cycleForm.inchaco, onChange: (e) => setCycleForm({ ...cycleForm, inchaco: e.target.value }), className: "w-full p-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white" },
+                                React.createElement("option", null, "Nenhum"),
+                                React.createElement("option", null, "Leve"),
+                                React.createElement("option", null, "Moderado"),
+                                React.createElement("option", null, "Intenso"))),
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-[11px] text-zinc-400 mb-1" }, "Apetite"),
+                            React.createElement("select", { value: cycleForm.apetite, onChange: (e) => setCycleForm({ ...cycleForm, apetite: e.target.value }), className: "w-full p-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white" },
+                                React.createElement("option", null, "Normal"),
+                                React.createElement("option", null, "Reduzido"),
+                                React.createElement("option", null, "Aumentado / Vontade de doce"))),
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-[11px] text-zinc-400 mb-1" }, "Disposi\u00E7\u00E3o p/ Treinar"),
+                            React.createElement("select", { value: cycleForm.disposicao, onChange: (e) => setCycleForm({ ...cycleForm, disposicao: e.target.value }), className: "w-full p-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white" },
+                                React.createElement("option", null, "Alta"),
+                                React.createElement("option", null, "Boa"),
+                                React.createElement("option", null, "Moderada"),
+                                React.createElement("option", null, "Baixa (preciso pegar leve)")))),
+                    React.createElement("div", { className: "flex flex-col sm:flex-row gap-3" },
+                        React.createElement("input", { type: "text", placeholder: "Humor, sono ou sintomas f\u00EDsicos adicionais...", value: cycleForm.sintomas, onChange: (e) => setCycleForm({ ...cycleForm, sintomas: e.target.value }), className: "flex-1 px-3.5 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white" }),
+                        React.createElement("button", { type: "submit", className: "px-5 py-2.5 rounded-xl bg-[#BE6A7A] text-white text-xs font-semibold" }, "Salvar Registro"))),
+                React.createElement("div", { className: "space-y-3" }, cycleData.registros.map(r => (React.createElement("div", { key: r.id, className: "p-4 rounded-2xl bg-[#16121E] border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs" },
+                    React.createElement("div", null,
+                        React.createElement("strong", { className: "text-white" },
+                            "In\u00EDcio: ",
+                            r.dataInicio),
+                        " (",
+                        r.duracaoFluxo,
+                        " dias)",
+                        React.createElement("p", { className: "text-zinc-400 mt-0.5" },
+                            "C\u00F3licas: ",
+                            r.colicas,
+                            " \u2022 Incha\u00E7o: ",
+                            r.inchaco,
+                            " \u2022 Apetite: ",
+                            r.apetite,
+                            " \u2022 Disposi\u00E7\u00E3o: ",
+                            r.disposicao)),
+                    r.sintomas && React.createElement("span", { className: "text-[#E5A9B4]" }, r.sintomas)))))))));
+    };
+    // 7. HÁBITOS E BEM-ESTAR
+    const renderHabits = () => {
+        const sliders = [
+            { key: 'recuperacao', label: 'Recuperação Muscular' },
+            { key: 'disposicao', label: 'Disposição & Energia' },
+            { key: 'motivacao', label: 'Motivação' },
+            { key: 'saciedade', label: 'Saciedade nas Refeições' },
+            { key: 'fome', label: 'Nível de Fome' },
+            { key: 'estresse', label: 'Nível de Estresse' },
+            { key: 'doresMusculares', label: 'Dores Musculares (DOMS)' }
+        ];
+        return (React.createElement("div", { className: "space-y-6" },
+            React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10" },
+                React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "H\u00E1bitos, Recupera\u00E7\u00E3o & Bem-Estar"),
+                React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "M\u00FAsculos crescem e se definem no descanso. Dias de descanso planejado contam como consist\u00EAncia positiva!")),
+            React.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-2 gap-6" },
+                React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 space-y-4" },
+                    React.createElement("h3", { className: "text-base font-semibold text-white" },
+                        "Check-in Di\u00E1rio (",
+                        todayStr,
+                        ")"),
+                    React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-3" },
+                        React.createElement("button", { onClick: () => updateTodayHabit({ treinoFeito: !todayHabit.treinoFeito }), className: `p-3 rounded-2xl border text-xs font-medium text-left transition ${todayHabit.treinoFeito
+                                ? 'bg-[#6D28D9]/30 border-[#C084FC] text-white'
+                                : 'bg-white/5 border-white/10 text-zinc-400'}` }, "\uD83D\uDCAA Treino Conclu\u00EDdo"),
+                        React.createElement("button", { onClick: () => updateTodayHabit({ diaDescansoPlanejado: !todayHabit.diaDescansoPlanejado }), className: `p-3 rounded-2xl border text-xs font-medium text-left transition ${todayHabit.diaDescansoPlanejado
+                                ? 'bg-[#BE6A7A]/30 border-[#E5A9B4] text-white'
+                                : 'bg-white/5 border-white/10 text-zinc-400'}` }, "\uD83C\uDF19 Descanso Planejado (V\u00E1lido!)"),
+                        React.createElement("button", { onClick: () => updateTodayHabit({ alimentacaoAlinhada: !todayHabit.alimentacaoAlinhada }), className: `p-3 rounded-2xl border text-xs font-medium text-left transition ${todayHabit.alimentacaoAlinhada
+                                ? 'bg-emerald-500/20 border-emerald-400 text-white'
+                                : 'bg-white/5 border-white/10 text-zinc-400'}` }, "\uD83E\uDD57 Alimenta\u00E7\u00E3o Equilibrada")),
+                    React.createElement("div", { className: "space-y-3 pt-2" }, sliders.map(s => (React.createElement("div", { key: s.key },
+                        React.createElement("div", { className: "flex justify-between text-xs mb-1" },
+                            React.createElement("span", { className: "text-zinc-300" }, s.label),
+                            React.createElement("span", { className: "text-[#E5A9B4] font-semibold" },
+                                todayHabit[s.key] || 3,
+                                " / 5")),
+                        React.createElement("input", { type: "range", min: "1", max: "5", value: todayHabit[s.key] || 3, onChange: (e) => updateTodayHabit({ [s.key]: Number(e.target.value) }), className: "w-full accent-[#C084FC]" })))))),
+                React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 space-y-4" },
+                    React.createElement("div", { className: "flex items-center justify-between" },
+                        React.createElement("h3", { className: "text-base font-semibold text-white" }, "Calend\u00E1rio Integrado"),
+                        React.createElement("div", { className: "flex gap-1 bg-black/40 p-1 rounded-xl" },
+                            React.createElement("button", { onClick: () => setCalendarMode('semana'), className: `px-3 py-1 rounded-lg text-xs ${calendarMode === 'semana' ? 'bg-[#6D28D9] text-white' : 'text-zinc-400'}` }, "Semana"),
+                            React.createElement("button", { onClick: () => setCalendarMode('mes'), className: `px-3 py-1 rounded-lg text-xs ${calendarMode === 'mes' ? 'bg-[#6D28D9] text-white' : 'text-zinc-400'}` }, "M\u00EAs"))),
+                    React.createElement("div", { className: "grid grid-cols-7 gap-2" },
+                        ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map((d, i) => (React.createElement("div", { key: i, className: "text-center text-[11px] text-zinc-500 font-medium" }, d))),
+                        Array.from({ length: calendarMode === 'semana' ? 7 : 28 }).map((_, idx) => {
+                            const d = new Date();
+                            d.setDate(d.getDate() - ((calendarMode === 'semana' ? 6 : 27) - idx));
+                            const ds = d.toISOString().split('T')[0];
+                            const h = dailyHabits[ds];
+                            const hasCycle = cycleData.registros.some(r => r.dataInicio === ds);
+                            return (React.createElement("div", { key: ds, className: `p-2 rounded-xl border text-center min-h-[54px] flex flex-col justify-between ${ds === todayStr
+                                    ? 'border-[#E5A9B4] bg-[#E5A9B4]/15'
+                                    : 'border-white/5 bg-white/[0.02]'}` },
+                                React.createElement("span", { className: "text-[10px] text-zinc-400" }, d.getDate()),
+                                React.createElement("div", { className: "flex items-center justify-center gap-1" },
+                                    h?.treinoFeito && React.createElement("span", { className: "w-2 h-2 rounded-full bg-[#C084FC]", title: "Treino" }),
+                                    h?.diaDescansoPlanejado && React.createElement("span", { className: "w-2 h-2 rounded-full bg-sky-400", title: "Descanso" }),
+                                    hasCycle && React.createElement("span", { className: "w-2 h-2 rounded-full bg-rose-400", title: "Ciclo" }))));
+                        })),
+                    React.createElement("div", { className: "flex flex-wrap gap-4 text-[11px] text-zinc-400 pt-2" },
+                        React.createElement("span", { className: "flex items-center gap-1.5" },
+                            React.createElement("span", { className: "w-2 h-2 rounded-full bg-[#C084FC]" }),
+                            " Treino"),
+                        React.createElement("span", { className: "flex items-center gap-1.5" },
+                            React.createElement("span", { className: "w-2 h-2 rounded-full bg-sky-400" }),
+                            " Descanso Planejado"),
+                        React.createElement("span", { className: "flex items-center gap-1.5" },
+                            React.createElement("span", { className: "w-2 h-2 rounded-full bg-rose-400" }),
+                            " In\u00EDcio Ciclo"))))));
+    };
+    // 8. RELATÓRIOS AUTOMÁTICOS (SEMANAL E REVISÃO 30 DIAS)
+    const renderReports = () => {
+        const dislikedCount = Object.values(exercisePrefs).filter(p => p.status === 'Não gosto').length;
+        const painfulCount = Object.values(exercisePrefs).filter(p => p.status === 'Causam dor ou desconforto').length;
+        return (React.createElement("div", { className: "space-y-6" },
+            React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10" },
+                React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "Relat\u00F3rio Semanal & Revis\u00E3o Mensal"),
+                React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "An\u00E1lise acolhedora do seu progresso real \u2014 pequenas oscila\u00E7\u00F5es de peso nunca s\u00E3o tratadas como fracasso.")),
+            React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" },
+                React.createElement("div", { className: "p-5 rounded-3xl bg-[#16121E] border border-white/10" },
+                    React.createElement("p", { className: "text-xs text-zinc-400" }, "Treinos Conclu\u00EDdos Registrados"),
+                    React.createElement("p", { className: "text-2xl font-bold text-white mt-1" }, completedWorkouts.length),
+                    React.createElement("p", { className: "text-xs text-[#C084FC] mt-1" },
+                        "Meta semanal: ",
+                        profile.frequenciaSemanal,
+                        "x/semana")),
+                React.createElement("div", { className: "p-5 rounded-3xl bg-[#16121E] border border-white/10" },
+                    React.createElement("p", { className: "text-xs text-zinc-400" }, "Hidrata\u00E7\u00E3o & Sono Hoje"),
+                    React.createElement("p", { className: "text-2xl font-bold text-white mt-1" },
+                        todayHabit.aguaMl,
+                        " ml \u2022 ",
+                        todayHabit.sonoHoras,
+                        "h"),
+                    React.createElement("p", { className: "text-xs text-[#E5A9B4] mt-1" }, "Essenciais para recupera\u00E7\u00E3o gl\u00FAtea")),
+                React.createElement("div", { className: "p-5 rounded-3xl bg-[#16121E] border border-white/10" },
+                    React.createElement("p", { className: "text-xs text-zinc-400" }, "Personaliza\u00E7\u00E3o de Exerc\u00EDcios"),
+                    React.createElement("p", { className: "text-2xl font-bold text-white mt-1" },
+                        Object.keys(exercisePrefs).length,
+                        " avaliados"),
+                    React.createElement("p", { className: "text-xs text-zinc-400 mt-1" },
+                        painfulCount,
+                        " com desconforto \u2022 ",
+                        dislikedCount,
+                        " substitu\u00EDdos"))),
+            React.createElement("div", { className: "p-6 rounded-3xl bg-gradient-to-br from-[#1E162B] to-[#16121E] border border-[#C084FC]/25 space-y-4" },
+                React.createElement("h3", { className: "text-base font-semibold text-white" }, "S\u00EDntese da Equipe Multidisciplinar"),
+                React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4 text-xs" },
+                    React.createElement("div", { className: "p-4 rounded-2xl bg-black/30 space-y-1.5" },
+                        React.createElement("p", { className: "font-semibold text-emerald-300" }, "\u2728 Pontos Positivos Identificados"),
+                        React.createElement("ul", { className: "list-disc pl-4 text-zinc-300 space-y-1" },
+                            React.createElement("li", null, "Estrutura de treino dividida em 4 dias com \u00EAnfase inteligente em posteriores, quadr\u00EDceps e gl\u00FAteos."),
+                            React.createElement("li", null, "Card\u00E1pio baseado em comida brasileira acess\u00EDvel, facilitando ades\u00E3o real sem restri\u00E7\u00F5es extremas."),
+                            React.createElement("li", null, "Monitoramento integrado de sono, \u00E1gua e ciclo menstrual para evitar interpreta\u00E7\u00F5es erradas do peso."))),
+                    React.createElement("div", { className: "p-4 rounded-2xl bg-black/30 space-y-1.5" },
+                        React.createElement("p", { className: "font-semibold text-[#F3D1D8]" }, "\uD83C\uDFAF Pr\u00F3ximos Passos Recomendados"),
+                        React.createElement("ul", { className: "list-disc pl-4 text-zinc-300 space-y-1" },
+                            !profile.avaliacaoConcluida && (React.createElement("li", null, "Concluir as 6 etapas da Avalia\u00E7\u00E3o Inicial para liberar seu c\u00E1lculo individual de calorias e macros.")),
+                            React.createElement("li", null, "Registrar suas cargas na aba \u201CMeus treinos\u201D para ativar as sugest\u00F5es autom\u00E1ticas de progress\u00E3o."),
+                            React.createElement("li", null,
+                                "Realizar a revis\u00E3o completa de 30 dias na data ",
+                                profile.dataProximaAvaliacao,
+                                ".")))))));
+    };
+    // 9. ASSISTENTE IA — MEU PERSONAL E NUTRICIONISTA
+    const [chatInput, setChatInput] = useState('');
+    const [chatLoading, setChatLoading] = useState(false);
+    const sendMessageToAI = async (customText) => {
+        const userMsg = (customText || chatInput).trim();
+        if (!userMsg || chatLoading)
+            return;
+        const updatedHistory = [...chatMessages, { role: 'user', text: userMsg }];
+        setChatMessages(updatedHistory);
+        setChatInput('');
+        setChatLoading(true);
+        setChatMessages(prev => [...prev, { role: 'assistant', text: 'O assistente IA ainda não está conectado nesta versão. Nenhum dado foi enviado para serviços de IA.' }]);
+        setChatLoading(false);
+    };
+    const renderAssistant = () => {
+        const quickPrompts = [
+            "Quero iniciar minha avaliação por aqui",
+            "Como evoluir glúteos sem sentir a lombar?",
+            "Saí do cardápio hoje, como sigo sem culpa?",
+            "Estou com cólica e cansaço, como adaptar o treino?"
+        ];
+        return (React.createElement("div", { className: "space-y-4" },
+            React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10" },
+                React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "Assistente IA \u2014 Seu Personal & Nutricionista"),
+                React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Assistente indispon\u00EDvel nesta vers\u00E3o. Os demais registros funcionam localmente.")),
+            React.createElement("div", { className: "flex flex-wrap gap-2" }, quickPrompts.map(q => (React.createElement("button", { key: q, onClick: () => sendMessageToAI(q), className: "px-3.5 py-2 rounded-2xl bg-white/5 hover:bg-white/10 border border-[#C084FC]/30 text-xs text-[#E9D5FF] transition" }, q)))),
+            React.createElement("div", { className: "p-5 rounded-3xl bg-[#16121E] border border-white/10 h-[420px] flex flex-col justify-between" },
+                React.createElement("div", { className: "overflow-y-auto space-y-3 pr-2" },
+                    chatMessages.map((msg, idx) => (React.createElement("div", { key: idx, className: `flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}` },
+                        React.createElement("div", { className: `max-w-[85%] p-4 rounded-2xl text-xs leading-relaxed whitespace-pre-line ${msg.role === 'user'
+                                ? 'bg-gradient-to-r from-[#6D28D9] to-[#BE6A7A] text-white'
+                                : 'bg-white/[0.06] text-zinc-200 border border-white/10'}` }, msg.text)))),
+                    chatLoading && (React.createElement("div", { className: "text-xs text-[#E5A9B4] animate-pulse" }, "Sua equipe est\u00E1 analisando suas informa\u00E7\u00F5es..."))),
+                React.createElement("div", { className: "pt-3 border-t border-white/10 flex gap-2" },
+                    React.createElement("input", { type: "text", value: chatInput, onChange: (e) => setChatInput(e.target.value), onKeyDown: (e) => e.key === 'Enter' && sendMessageToAI(), placeholder: "Escreva sua d\u00FAvida ou conte como foi seu dia...", className: "flex-1 px-4 py-3 rounded-2xl bg-black/40 border border-white/10 text-xs text-white outline-none focus:border-[#E5A9B4]" }),
+                    React.createElement("button", { onClick: () => sendMessageToAI(), disabled: chatLoading, className: "px-5 py-3 rounded-2xl bg-[#E5A9B4] text-[#14101A] text-xs font-semibold hover:bg-[#F3D1D8] transition flex items-center gap-1.5" },
+                        React.createElement(Send, { className: "w-4 h-4" }),
+                        " Enviar")))));
+    };
+    // 10. CONFIGURAÇÕES, PRIVACIDADE & BACKUP
+    const renderSettings = () => {
+        return (React.createElement("div", { className: "space-y-6" },
+            React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10" },
+                React.createElement("h2", { className: "text-2xl font-semibold text-white" }, "Configura\u00E7\u00F5es, Privacidade & Dados"),
+                React.createElement("p", { className: "text-xs text-zinc-400 mt-1" }, "Seus registros e fotografias ficam salvos localmente no seu navegador com total privacidade.")),
+            React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-6" },
+                React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 space-y-4" },
+                    React.createElement("h3", { className: "text-base font-semibold text-white" }, "Avalia\u00E7\u00E3o Inicial & Perfil"),
+                    React.createElement("p", { className: "text-xs text-zinc-300" },
+                        "Status: ",
+                        React.createElement("strong", { className: "text-[#E5A9B4]" }, profile.avaliacaoConcluida ? 'Concluída' : 'Pendente')),
+                    React.createElement("button", { onClick: () => setShowInitialAssessment(true), className: "w-full py-3 rounded-2xl bg-gradient-to-r from-[#6D28D9] to-[#BE6A7A] text-white text-xs font-semibold" }, profile.avaliacaoConcluida ? 'Revisar / Atualizar Avaliação Inicial' : 'Iniciar Avaliação Inicial (6 Etapas)')),
+                React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 space-y-4" },
+                    React.createElement("h3", { className: "text-base font-semibold text-white" }, "Backup, Exporta\u00E7\u00E3o & Privacidade"),
+                    React.createElement("div", { className: "flex flex-wrap gap-3" },
+                        React.createElement("button", { onClick: handleExportBackup, className: "flex-1 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-xs text-white flex items-center justify-center gap-2" },
+                            React.createElement(Download, { className: "w-4 h-4 text-[#E5A9B4]" }),
+                            " Exportar Backup JSON"),
+                        React.createElement("label", { className: "flex-1 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-xs text-white flex items-center justify-center gap-2 cursor-pointer" },
+                            React.createElement(Upload, { className: "w-4 h-4 text-[#C084FC]" }),
+                            " Restaurar Backup",
+                            React.createElement("input", { type: "file", accept: ".json", className: "hidden", onChange: handleImportBackup }))),
+                    React.createElement("button", { onClick: () => {
+                            setBodyPhotos([]);
+                            showToast("Fotografias corporais removidas com segurança.");
+                        }, className: "w-full py-2.5 rounded-xl bg-rose-500/15 text-rose-200 text-xs hover:bg-rose-500/25 transition" }, "Excluir Todas as Fotografias Salvas")))));
+    };
+    // ==========================================================================
+    // MODAL DA AVALIAÇÃO INICIAL OBRIGATÓRIA (6 ETAPAS)
+    // ==========================================================================
+    const renderInitialAssessmentModal = () => {
+        if (!showInitialAssessment)
+            return null;
+        return (React.createElement("div", { className: "fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" },
+            React.createElement("div", { className: "w-full max-w-2xl rounded-3xl bg-[#16121E] border border-[#C084FC]/30 p-6 sm:p-8 space-y-6 my-8 shadow-2xl" },
+                React.createElement("div", { className: "flex items-center justify-between" },
+                    React.createElement("div", null,
+                        React.createElement("span", { className: "text-xs font-semibold text-[#E5A9B4]" },
+                            "Etapa ",
+                            assessmentStep,
+                            " de 6 \u2022 Avalia\u00E7\u00E3o Inicial Personalizada"),
+                        React.createElement("h3", { className: "text-xl font-semibold text-white mt-0.5" },
+                            assessmentStep === 1 && "1. Dados Fisiológicos & Medidas Corporais",
+                            assessmentStep === 2 && "2. Histórico de Saúde, Lesões & Limitações",
+                            assessmentStep === 3 && "3. Alimentação, Preferências & Restrições",
+                            assessmentStep === 4 && "4. Rotina, Horários, Sono & Hidratação",
+                            assessmentStep === 5 && "5. Histórico de Treino & Preferências",
+                            assessmentStep === 6 && "6. Ciclo Menstrual (Opcional) & Privacidade")),
+                    React.createElement("button", { onClick: () => setShowInitialAssessment(false), className: "p-2 rounded-xl bg-white/5 text-zinc-400 hover:text-white" },
+                        React.createElement(X, { className: "w-5 h-5" }))),
+                React.createElement("div", { className: "w-full h-2 rounded-full bg-white/10 overflow-hidden" },
+                    React.createElement("div", { className: "h-full bg-gradient-to-r from-[#6D28D9] to-[#E5A9B4] transition-all", style: { width: `${(assessmentStep / 6) * 100}%` } })),
+                assessmentStep === 1 && (React.createElement("div", { className: "space-y-4 text-xs" },
+                    React.createElement("p", { className: "text-zinc-300" }, "Informe seus dados pessoais para iniciar a avalia\u00E7\u00E3o."),
+                    React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-3" },
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-zinc-400 mb-1" }, "Idade (anos)"),
+                            React.createElement("input", { type: "number", min: "18", value: profile.idade, onChange: e => setProfile({ ...profile, idade: e.target.value }), className: "w-full p-2 rounded-xl bg-black/40 text-white" }),
+                            React.createElement("label", { className: "block text-zinc-400 mb-1" }, "Altura (cm)"),
+                            React.createElement("input", { type: "number", min: "1", value: profile.alturaCm, onChange: e => setProfile({ ...profile, alturaCm: e.target.value }), className: "w-full p-2 rounded-xl bg-black/40 text-white" }),
+                            React.createElement("label", { className: "block text-zinc-400 mb-1" }, "Sexo Biol\u00F3gico (p/ TMB)"),
+                            React.createElement("select", { value: profile.sexoBiologico, onChange: (e) => setProfile({ ...profile, sexoBiologico: e.target.value }), className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" },
+                                React.createElement("option", { value: "" }, "Selecione para c\u00E1lculo"),
+                                React.createElement("option", { value: "Feminino" }, "Feminino"),
+                                React.createElement("option", { value: "Masculino" }, "Masculino"))),
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-zinc-400 mb-1" }, "Peso Atual (kg)"),
+                            React.createElement("input", { type: "number", step: "0.1", value: profile.pesoAtual, onChange: (e) => setProfile({ ...profile, pesoAtual: Number(e.target.value) }), className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" })),
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-zinc-400 mb-1" }, "Cintura (cm - opcional)"),
+                            React.createElement("input", { type: "number", value: profile.medidas.cintura, onChange: (e) => setProfile({ ...profile, medidas: { ...profile.medidas, cintura: e.target.value } }), className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" })),
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-zinc-400 mb-1" }, "Abd\u00F4men (cm - opcional)"),
+                            React.createElement("input", { type: "number", value: profile.medidas.abdomen, onChange: (e) => setProfile({ ...profile, medidas: { ...profile.medidas, abdomen: e.target.value } }), className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" })),
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-zinc-400 mb-1" }, "Quadril (cm - opcional)"),
+                            React.createElement("input", { type: "number", value: profile.medidas.quadril, onChange: (e) => setProfile({ ...profile, medidas: { ...profile.medidas, quadril: e.target.value } }), className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" })),
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-zinc-400 mb-1" }, "Coxa (cm - opcional)"),
+                            React.createElement("input", { type: "number", value: profile.medidas.coxaDir, onChange: (e) => setProfile({ ...profile, medidas: { ...profile.medidas, coxaDir: e.target.value } }), className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" }))))),
+                assessmentStep === 2 && (React.createElement("div", { className: "space-y-4 text-xs" },
+                    React.createElement("div", null,
+                        React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Hist\u00F3rico de sa\u00FAde ou condi\u00E7\u00F5es relevantes"),
+                        React.createElement("textarea", { rows: 2, value: profile.historicoSaude, onChange: (e) => setProfile({ ...profile, historicoSaude: e.target.value }), placeholder: "Ex: Nenhuma condi\u00E7\u00E3o m\u00E9dica, ou informe hipotireoidismo, SOP, etc.", className: "w-full p-3 rounded-xl bg-black/40 border border-white/10 text-white" })),
+                    React.createElement("div", null,
+                        React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Les\u00F5es, dores articulares ou limita\u00E7\u00F5es f\u00EDsicas"),
+                        React.createElement("textarea", { rows: 2, value: profile.lesoesLimitacoes, onChange: (e) => setProfile({ ...profile, lesoesLimitacoes: e.target.value }), placeholder: "Ex: Desconforto no joelho direito ao agachar fundo, ou nenhuma limita\u00E7\u00E3o.", className: "w-full p-3 rounded-xl bg-black/40 border border-white/10 text-white" })))),
+                assessmentStep === 3 && (React.createElement("div", { className: "space-y-4 text-xs" },
+                    React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3" },
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Alergias ou intoler\u00E2ncias"),
+                            React.createElement("input", { type: "text", value: profile.alergias, onChange: (e) => setProfile({ ...profile, alergias: e.target.value }), placeholder: "Ex: Lactose, gl\u00FAten, ou nenhuma", className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" })),
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Quantas refei\u00E7\u00F5es prefere por dia?"),
+                            React.createElement("select", { value: profile.refeicoesPorDia, onChange: (e) => setProfile({ ...profile, refeicoesPorDia: Number(e.target.value) }), className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" },
+                                React.createElement("option", { value: 3 }, "3 refei\u00E7\u00F5es principais"),
+                                React.createElement("option", { value: 4 }, "4 refei\u00E7\u00F5es (Caf\u00E9, Almo\u00E7o, Lanche, Jantar)"),
+                                React.createElement("option", { value: 5 }, "5 refei\u00E7\u00F5es")))),
+                    React.createElement("div", null,
+                        React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Alimentos que voc\u00EA ama comer no dia a dia"),
+                        React.createElement("input", { type: "text", value: profile.preferenciasAlimentares, onChange: (e) => setProfile({ ...profile, preferenciasAlimentares: e.target.value }), placeholder: "Ex: P\u00E3o com ovo, cuscuz, arroz, feij\u00E3o, frango, banana...", className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" })),
+                    React.createElement("div", null,
+                        React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Alimentos que N\u00C3O gosta (nunca for\u00E7aremos no card\u00E1pio)"),
+                        React.createElement("input", { type: "text", value: profile.alimentosNaoGosta, onChange: (e) => setProfile({ ...profile, alimentosNaoGosta: e.target.value }), placeholder: "Ex: Peixe, f\u00EDgado, batata doce...", className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" })))),
+                assessmentStep === 4 && (React.createElement("div", { className: "space-y-4 text-xs" },
+                    React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3" },
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Hor\u00E1rio habitual de treino e rotina"),
+                            React.createElement("input", { type: "text", value: profile.rotinaHorarios, onChange: (e) => setProfile({ ...profile, rotinaHorarios: e.target.value }), placeholder: "Ex: Estudo/trabalho de dia, treino \u00E0s 18h", className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" })),
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Tempo dispon\u00EDvel por treino (min)"),
+                            React.createElement("input", { type: "number", value: profile.disponibilidadeMinutos, onChange: (e) => setProfile({ ...profile, disponibilidadeMinutos: Number(e.target.value) }), className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" })),
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-zinc-300 mb-1" }, "M\u00E9dia atual de sono (horas/noite)"),
+                            React.createElement("input", { type: "text", value: profile.sonoMedioHoras, onChange: (e) => setProfile({ ...profile, sonoMedioHoras: e.target.value }), placeholder: "Ex: 7 horas", className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" })),
+                        React.createElement("div", null,
+                            React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Consumo atual de \u00E1gua"),
+                            React.createElement("input", { type: "text", value: profile.hidratacaoAtualLitros, onChange: (e) => setProfile({ ...profile, hidratacaoAtualLitros: e.target.value }), placeholder: "Ex: 1,5 a 2 litros", className: "w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-white" }))))),
+                assessmentStep === 5 && (React.createElement("div", { className: "space-y-4 text-xs" },
+                    React.createElement("div", null,
+                        React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Experi\u00EAncia com aparelhos e exerc\u00EDcios livres"),
+                        React.createElement("textarea", { rows: 2, value: profile.experienciaAparelhos, onChange: (e) => setProfile({ ...profile, experienciaAparelhos: e.target.value }), placeholder: "Ex: J\u00E1 treino h\u00E1 alguns meses, conhe\u00E7o leg press, cadeira extensora, polia...", className: "w-full p-3 rounded-xl bg-black/40 border border-white/10 text-white" })),
+                    React.createElement("p", { className: "text-zinc-400" },
+                        "Dica: Voc\u00EA tamb\u00E9m pode marcar cada exerc\u00EDcio individualmente como \u201CAmo fazer\u201D, \u201CN\u00E3o gosto\u201D ou \u201CCausam dor\u201D na aba ",
+                        React.createElement("strong", null, "Meus treinos \u2192 Meus Exerc\u00EDcios"),
+                        "."))),
+                assessmentStep === 6 && (React.createElement("div", { className: "space-y-4 text-xs" },
+                    React.createElement("div", null,
+                        React.createElement("label", { className: "block text-zinc-300 mb-1" }, "Hist\u00F3rico Menstrual (Opcional \u2014 apenas se desejar informar)"),
+                        React.createElement("textarea", { rows: 2, value: profile.historicoMenstrualResumo, onChange: (e) => setProfile({ ...profile, historicoMenstrualResumo: e.target.value }), placeholder: "Ex: Ciclo regular de 28 dias, sinto mais reten\u00E7\u00E3o e fome 4 dias antes...", className: "w-full p-3 rounded-xl bg-black/40 border border-white/10 text-white" })),
+                    React.createElement("label", { className: "flex items-start gap-2.5 p-3.5 rounded-2xl bg-white/5 border border-white/10 cursor-pointer" },
+                        React.createElement("input", { type: "checkbox", checked: profile.consentimentoPrivacidade, onChange: (e) => setProfile({ ...profile, consentimentoPrivacidade: e.target.checked }), className: "mt-0.5 rounded accent-[#E5A9B4]" }),
+                        React.createElement("span", { className: "text-zinc-200" }, "Autorizo o uso local destas informa\u00E7\u00F5es exclusivamente para personalizar meu acompanhamento de treino, nutri\u00E7\u00E3o e bem-estar neste aplicativo.")))),
+                React.createElement("div", { className: "flex items-center justify-between pt-3 border-t border-white/10" },
+                    assessmentStep > 1 ? (React.createElement("button", { onClick: () => setAssessmentStep(assessmentStep - 1), className: "px-4 py-2.5 rounded-xl bg-white/10 text-xs text-white" }, "Voltar")) : (React.createElement("div", null)),
+                    assessmentStep < 6 ? (React.createElement("button", { onClick: () => setAssessmentStep(assessmentStep + 1), className: "px-6 py-2.5 rounded-xl bg-[#6D28D9] text-white text-xs font-semibold" }, "Pr\u00F3xima Etapa")) : (React.createElement("button", { onClick: finalizarAvaliacaoInicial, className: "px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#BE6A7A] text-white text-xs font-semibold" }, "Concluir & Gerar Minhas Metas"))))));
+    };
+    // Modal de Detalhes Biomecânicos do Exercício
+    const renderExerciseDetailModal = () => {
+        if (!selectedExerciseModal)
+            return null;
+        const ex = selectedExerciseModal;
+        return (React.createElement("div", { className: "fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" },
+            React.createElement("div", { className: "w-full max-w-xl rounded-3xl bg-[#16121E] border border-[#C084FC]/30 p-6 space-y-4 my-8" },
+                React.createElement("div", { className: "flex items-start justify-between" },
+                    React.createElement("div", null,
+                        React.createElement("span", { className: "text-xs text-[#E5A9B4]" }, ex.grupoPrincipal),
+                        React.createElement("h3", { className: "text-xl font-semibold text-white" }, ex.nome)),
+                    React.createElement("button", { onClick: () => setSelectedExerciseModal(null), className: "p-2 rounded-xl bg-white/5 text-zinc-400 hover:text-white" },
+                        React.createElement(X, { className: "w-5 h-5" }))),
+                React.createElement(ExerciseDiagramSVG, { type: ex.svgType }),
+                React.createElement("div", { className: "grid grid-cols-3 gap-2 text-center text-xs" },
+                    React.createElement("div", { className: "p-2.5 rounded-xl bg-white/5" },
+                        React.createElement("span", { className: "text-zinc-400 block" }, "S\u00E9ries"),
+                        React.createElement("strong", { className: "text-white" }, ex.series)),
+                    React.createElement("div", { className: "p-2.5 rounded-xl bg-white/5" },
+                        React.createElement("span", { className: "text-zinc-400 block" }, "Repeti\u00E7\u00F5es"),
+                        React.createElement("strong", { className: "text-white" }, ex.repeticoes)),
+                    React.createElement("div", { className: "p-2.5 rounded-xl bg-white/5" },
+                        React.createElement("span", { className: "text-zinc-400 block" }, "Descanso"),
+                        React.createElement("strong", { className: "text-white" },
+                            ex.descansoSeg,
+                            "s"))),
+                React.createElement("div", { className: "space-y-2 text-xs" },
+                    React.createElement("p", { className: "text-zinc-200" },
+                        React.createElement("strong", { className: "text-[#E9D5FF]" }, "Orienta\u00E7\u00E3o de Execu\u00E7\u00E3o:"),
+                        " ",
+                        ex.orientacao),
+                    React.createElement("div", null,
+                        React.createElement("strong", { className: "text-rose-300" }, "Erros Comuns a Evitar:"),
+                        React.createElement("ul", { className: "list-disc pl-4 text-zinc-300 mt-1 space-y-0.5" }, ex.errosComuns.map((err, i) => React.createElement("li", { key: i }, err)))),
+                    React.createElement("div", null,
+                        React.createElement("strong", { className: "text-[#E5A9B4]" }, "Alternativas Biomec\u00E2nicas:"),
+                        React.createElement("div", { className: "space-y-1.5 mt-1.5" }, ex.alternativas.map((alt, i) => (React.createElement("div", { key: i, className: "p-2.5 rounded-xl bg-white/5 text-zinc-300" },
+                            React.createElement("strong", { className: "text-white" },
+                                alt.nome,
+                                ":"),
+                            " ",
+                            alt.motivo)))))))));
+    };
+    // ==========================================================================
+    // LAYOUT PRINCIPAL RESPONSIVO
+    // ==========================================================================
+    return (React.createElement("div", { className: "min-h-screen bg-[#0E0B12] text-zinc-100 flex flex-col lg:flex-row font-sans selection:bg-[#BE6A7A] selection:text-white" },
+        toastMessage && (React.createElement("div", { className: "fixed bottom-20 lg:bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-[#261838] border border-[#E5A9B4] text-xs text-white shadow-2xl flex items-center gap-2" },
+            React.createElement(Sparkles, { className: "w-4 h-4 text-[#E5A9B4]" }),
+            React.createElement("span", null, toastMessage))),
+        React.createElement("aside", { className: "hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 bg-[#130F1A] border-r border-white/10 p-5 justify-between" },
+            React.createElement("div", { className: "space-y-6" },
+                React.createElement("div", { className: "flex items-center gap-3 px-2" },
+                    React.createElement("div", { className: "w-10 h-10 rounded-2xl bg-gradient-to-br from-[#6D28D9] to-[#BE6A7A] flex items-center justify-center shadow-lg" },
+                        React.createElement(Sparkles, { className: "w-5 h-5 text-white" })),
+                    React.createElement("div", null,
+                        React.createElement("h1", { className: "text-sm font-bold tracking-wide text-white" }, "MEU FITNESS"),
+                        React.createElement("p", { className: "text-[11px] text-[#E5A9B4] font-medium" }, "PERSONAL IA"))),
+                React.createElement("nav", { className: "space-y-1" }, navItems.map(item => {
+                    const Icon = item.icon;
+                    const active = activeTab === item.id;
+                    return (React.createElement("button", { key: item.id, onClick: () => setActiveTab(item.id), className: `w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-medium transition ${active
+                            ? 'bg-gradient-to-r from-[#6D28D9]/40 to-[#BE6A7A]/30 text-white border border-[#E5A9B4]/30'
+                            : 'text-zinc-400 hover:text-white hover:bg-white/5'}` },
+                        React.createElement(Icon, { className: `w-4 h-4 ${active ? 'text-[#E5A9B4]' : 'text-zinc-400'}` }),
+                        React.createElement("span", null, item.label)));
+                }))),
+            React.createElement("div", { className: "p-4 rounded-2xl bg-white/[0.03] border border-white/10 text-[11px] text-zinc-400 space-y-1" },
+                React.createElement("p", { className: "text-zinc-200 font-medium" }, "Dados salvos localmente"),
+                React.createElement("p", null, "Privacidade protegida \u2022 100% personaliz\u00E1vel"))),
+        React.createElement("header", { className: "lg:hidden sticky top-0 z-40 bg-[#130F1A]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between" },
+            React.createElement("div", { className: "flex items-center gap-2.5" },
+                React.createElement("div", { className: "w-8 h-8 rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#BE6A7A] flex items-center justify-center" },
+                    React.createElement(Sparkles, { className: "w-4 h-4 text-white" })),
+                React.createElement("span", { className: "text-sm font-bold text-white" }, "MEU FITNESS PERSONAL IA")),
+            React.createElement("button", { onClick: () => setMobileMenuOpen(!mobileMenuOpen), className: "p-2 rounded-xl bg-white/5 text-white" }, mobileMenuOpen ? React.createElement(X, { className: "w-5 h-5" }) : React.createElement(Menu, { className: "w-5 h-5" }))),
+        mobileMenuOpen && (React.createElement("div", { className: "lg:hidden fixed inset-0 z-30 bg-black/80 pt-16 p-4" },
+            React.createElement("div", { className: "bg-[#16121E] rounded-3xl border border-white/10 p-4 grid grid-cols-2 gap-2" }, navItems.map(item => {
+                const Icon = item.icon;
+                const active = activeTab === item.id;
+                return (React.createElement("button", { key: item.id, onClick: () => {
+                        setActiveTab(item.id);
+                        setMobileMenuOpen(false);
+                    }, className: `flex items-center gap-2.5 p-3 rounded-2xl text-xs font-medium ${active ? 'bg-[#6D28D9] text-white' : 'bg-white/5 text-zinc-300'}` },
+                    React.createElement(Icon, { className: "w-4 h-4 text-[#E5A9B4]" }),
+                    React.createElement("span", { className: "truncate" }, item.label)));
+            })))),
+        React.createElement("main", { className: "flex-1 lg:pl-72 pb-20 lg:pb-10" },
+            React.createElement("div", { className: "max-w-6xl mx-auto p-4 sm:p-6 lg:p-8" },
+                activeTab === 'inicio' && renderDashboard(),
+                activeTab === 'treinos' && renderWorkouts(),
+                activeTab === 'alimentacao' && renderNutrition(),
+                activeTab === 'avaliacao' && renderBodyAssessment(),
+                activeTab === 'evolucao' && renderEvolution(),
+                activeTab === 'ciclo' && renderCycle(),
+                activeTab === 'habitos' && renderHabits(),
+                activeTab === 'relatorios' && renderReports(),
+                activeTab === 'assistente' && renderAssistant(),
+                activeTab === 'configuracoes' && renderSettings())),
+        React.createElement("nav", { className: "lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#130F1A]/95 backdrop-blur-md border-t border-white/10 flex justify-around py-2" }, [
+            { id: 'inicio', label: 'Início', icon: Home },
+            { id: 'treinos', label: 'Treinos', icon: Dumbbell },
+            { id: 'alimentacao', label: 'Dieta', icon: Utensils },
+            { id: 'ciclo', label: 'Ciclo', icon: Heart },
+            { id: 'assistente', label: 'IA', icon: MessageCircle }
+        ].map(item => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (React.createElement("button", { key: item.id, onClick: () => setActiveTab(item.id), className: `flex flex-col items-center gap-1 px-3 py-1 text-[10px] ${active ? 'text-[#E5A9B4] font-semibold' : 'text-zinc-400'}` },
+                React.createElement(Icon, { className: "w-4 h-4" }),
+                React.createElement("span", null, item.label)));
+        })),
+        renderInitialAssessmentModal(),
+        renderExerciseDetailModal()));
+}
+
+import {createRoot} from 'react-dom/client'; createRoot(document.getElementById('root')).render(React.createElement(App));
+</script></body></html>
