@@ -1,6 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#14101a"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>Meu Fitness Personal IA</title><script src="https://cdn.tailwindcss.com"></script><script type="importmap">{"imports":{"react":"https://esm.sh/react@18.3.1","react-dom/client":"https://esm.sh/react-dom@18.3.1/client?external=react","lucide-react":"https://esm.sh/lucide-react@0.468.0?external=react"}}</script></head><body style="margin:0;background:#14101a;color:white"><div id="root">Carregando aplicativo…</div><script type="module">
-import React, { useState, useEffect, useMemo } from 'react';
-import { Home, Dumbbell, Utensils, Camera, TrendingUp, Heart, CheckCircle2, FileText, MessageCircle, Settings, Sparkles, Droplets, Moon, Flame, Calendar as CalendarIcon, Play, Pause, RotateCcw, ChevronRight, Trash2, AlertCircle, Download, Upload, Lock, Unlock, Award, Clock, X, RefreshCw, ShoppingCart, Eye, Menu, Send, Scale } from 'lucide-react';
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#14101a"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>Meu Fitness Personal IA</title><script src="https://cdn.tailwindcss.com"></script><script type="importmap">{"imports":{"react":"https://esm.sh/react@18.3.1","react-dom/client":"https://esm.sh/react-dom@18.3.1/client?external=react","lucide-react":"https://esm.sh/lucide-react@0.468.0?external=react"}}</script></head><body style="margin:0;background:#14101a;color:white"><div id="diagnostico" style="padding:20px;font:16px system-ui;color:#fff">Carregando aplicativo (versão 3)…</div><div id="root"></div><script>window.fitnessError=function(e){var d=document.getElementById('diagnostico');d.style.display='block';d.textContent='Erro ao carregar: '+(e && e.message || String(e));};window.addEventListener('error',function(e){window.fitnessError(e.error||e.message||'Falha de recurso');});window.addEventListener('unhandledrejection',function(e){window.fitnessError(e.reason);});setTimeout(function(){if(!document.getElementById('root').hasChildNodes() && document.getElementById('diagnostico').textContent.indexOf('Erro')!==0)window.fitnessError('Bibliotecas não carregaram ou interface não iniciou.');},15000);</script><script type="module">
+try { const {default:React,useState,useEffect,useMemo}=await import('react');
+const { Home, Dumbbell, Utensils, Camera, TrendingUp, Heart, CheckCircle2, FileText, MessageCircle, Settings, Sparkles, Droplets, Moon, Flame, Calendar: CalendarIcon, Play, Pause, RotateCcw, ChevronRight, Trash2, AlertCircle, Download, Upload, Lock, Unlock, Award, Clock, X, RefreshCw, ShoppingCart, Eye, Menu, Send, Scale } = await import('lucide-react');
 // ============================================================================
 // CONSTANTES, TEMA E DADOS INICIAIS (SEM INVENTAR DADOS NÃO FORNECIDOS)
 // ============================================================================
@@ -635,7 +635,7 @@ const MinimalLineChart = ({ data, valueKey, color = "#E5A9B4", unit = "kg" }) =>
 // ============================================================================
 // APLICAÇÃO PRINCIPAL
 // ============================================================================
-export default function App() {
+function App() {
     // Carregamento inicial persistente do localStorage
     const loadSavedState = () => {
         try {
@@ -2143,5 +2143,5 @@ export default function App() {
         renderExerciseDetailModal()));
 }
 
-import {createRoot} from 'react-dom/client'; createRoot(document.getElementById('root')).render(React.createElement(App));
+const {createRoot}=await import('react-dom/client'); class Boundary extends React.Component { constructor(p){super(p);this.state={failed:false};} static getDerivedStateFromError(){return {failed:true};} componentDidCatch(e){window.fitnessError(e);} render(){return this.state.failed?null:this.props.children;} } function Start(){useEffect(()=>{document.getElementById('diagnostico').style.display='none';},[]);return React.createElement(App);} createRoot(document.getElementById('root')).render(React.createElement(Boundary,null,React.createElement(Start))); } catch(e){window.fitnessError(e);}
 </script></body></html>
