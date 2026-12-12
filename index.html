@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#14101a"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>Meu Fitness Personal IA</title><script src="https://cdn.tailwindcss.com"></script><script type="importmap">{"imports":{"react":"https://esm.sh/react@18.3.1","react-dom/client":"https://esm.sh/react-dom@18.3.1/client?external=react","lucide-react":"https://esm.sh/lucide-react@0.468.0?external=react"}}</script></head><body style="margin:0;background:#14101a;color:white"><div id="diagnostico" style="padding:20px;font:16px system-ui;color:#fff">Carregando aplicativo (versão 3)…</div><div id="root"></div><script>window.fitnessError=function(e){var d=document.getElementById('diagnostico');d.style.display='block';d.textContent='Erro ao carregar: '+(e && e.message || String(e));};window.addEventListener('error',function(e){window.fitnessError(e.error||e.message||'Falha de recurso');});window.addEventListener('unhandledrejection',function(e){window.fitnessError(e.reason);});setTimeout(function(){if(!document.getElementById('root').hasChildNodes() && document.getElementById('diagnostico').textContent.indexOf('Erro')!==0)window.fitnessError('Bibliotecas não carregaram ou interface não iniciou.');},15000);</script><script type="module">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#14101a"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>Meu Fitness Personal IA</title><script src="https://cdn.tailwindcss.com"></script><script type="importmap">{"imports":{"react":"https://esm.sh/react@18.3.1","react-dom/client":"https://esm.sh/react-dom@18.3.1/client?external=react","lucide-react":"https://esm.sh/lucide-react@0.468.0?external=react"}}</script></head><body style="margin:0;background:#14101a;color:white"><div id="diagnostico" style="padding:20px;font:16px system-ui;color:#fff">Carregando aplicativo (versão 4)…</div><div id="root"></div><script>window.fitnessError=function(e){var d=document.getElementById('diagnostico');d.style.display='block';d.textContent='Erro ao carregar: '+(e && e.message || String(e));};window.addEventListener('error',function(e){window.fitnessError(e.error||e.message||'Falha de recurso');});window.addEventListener('unhandledrejection',function(e){window.fitnessError(e.reason);});setTimeout(function(){if(!document.getElementById('root').hasChildNodes() && document.getElementById('diagnostico').textContent.indexOf('Erro')!==0)window.fitnessError('Bibliotecas não carregaram ou interface não iniciou.');},15000);</script><script type="module">
 try { const {default:React,useState,useEffect,useMemo}=await import('react');
 const { Home, Dumbbell, Utensils, Camera, TrendingUp, Heart, CheckCircle2, FileText, MessageCircle, Settings, Sparkles, Droplets, Moon, Flame, Calendar: CalendarIcon, Play, Pause, RotateCcw, ChevronRight, Trash2, AlertCircle, Download, Upload, Lock, Unlock, Award, Clock, X, RefreshCw, ShoppingCart, Eye, Menu, Send, Scale } = await import('lucide-react');
 // ============================================================================
@@ -18,9 +18,11 @@ const INITIAL_PROFILE = {
     alturaCm: "",
     pesoInicial: "",
     pesoAtual: "",
-    objetivoPrincipal: "Emagrecer e definir",
-    prioridadeMuscular: "Pernas e Glúteos",
-    objetivoComplementar: "Corpo proporcional e fortalecimento geral",
+    objetivoPrincipal: "",
+    prioridadeMuscular: "",
+    objetivoComplementar: "",
+    pesoDesejado: "",
+    objetivosConfirmados: false,
     localTreino: "Academia",
     frequenciaSemanal: 4,
     nivel: "Intermediário",
@@ -653,7 +655,7 @@ function App() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [toastMessage, setToastMessage] = useState(null);
     // Estado Principal Persistente
-    const [profile, setProfile] = useState(saved?.profile || INITIAL_PROFILE);
+    const [profile, setProfile] = useState({...INITIAL_PROFILE, ...saved?.profile, ...(!saved?.profile?.objetivosConfirmados ? {objetivoPrincipal:"", prioridadeMuscular:"", objetivoComplementar:"", avaliacaoConcluida:false, metasNutricionais:null} : {})});
     const [exercisePrefs, setExercisePrefs] = useState(saved?.exercisePrefs || {});
     const [workoutLogs, setWorkoutLogs] = useState(saved?.workoutLogs || {});
     const [completedWorkouts, setCompletedWorkouts] = useState(saved?.completedWorkouts || []);
@@ -666,7 +668,7 @@ function App() {
     const [visualAssessment, setVisualAssessment] = useState(saved?.visualAssessment || {
         proporcoes: '',
         distribuicaoVolume: '',
-        regioesFoco: 'Pernas (quadríceps e posteriores) e Glúteos, mantendo simetria de ombros e cintura.',
+        regioesFoco: '',
         observacoesPositivas: '',
         dataAtualizacao: ''
     });
@@ -786,16 +788,17 @@ function App() {
         const peso = Number(profile.pesoAtual);
         const altura = Number(profile.alturaCm);
         const idade = Number(profile.idade);
-        if (!peso || !altura || idade < 18 || !profile.sexoBiologico || !profile.consentimentoPrivacidade) {
-            showToast("Informe peso, altura, idade adulta, sexo para cálculo e consentimento.");
+        if (!profile.objetivoPrincipal || !profile.prioridadeMuscular || !peso || !altura || !Number.isFinite(idade) || idade < 18 || !profile.sexoBiologico || !profile.consentimentoPrivacidade) {
+            showToast("Informe objetivo, prioridade, peso, altura, idade adulta, sexo e consentimento.");
             return;
         }
         // Fórmula Mifflin-St Jeor (Feminino padrão se não especificado outro)
         const fatorSexo = profile.sexoBiologico === 'Masculino' ? 5 : -161;
         const tmb = Math.round(10 * peso + 6.25 * altura - 5 * idade + fatorSexo);
-        const gastoEstimado = Math.round(tmb * 1.48); // 4x treino/semana
+        const gastoEstimado = Math.round(tmb * (profile.frequenciaSemanal <= 2 ? 1.35 : profile.frequenciaSemanal <= 4 ? 1.48 : 1.6)); // 4x treino/semana
         // Déficit moderado e sustentável (nunca extremo) para emagrecer preservando glúteos/pernas
-        const kcalAlvo = Math.max(1550, gastoEstimado - 380);
+        const ajuste = profile.objetivoPrincipal === "Emagrecimento" ? -Math.min(300, gastoEstimado * 0.1) : profile.objetivoPrincipal === "Hipertrofia" ? 150 : 0;
+        const kcalAlvo = Math.round(Math.max(tmb, gastoEstimado + ajuste));
         const proteinasG = Math.round(peso * 1.8); // ~138g
         const gordurasG = Math.round(peso * 0.85); // ~65g
         const carboidratosG = Math.max(120, Math.round((kcalAlvo - (proteinasG * 4 + gordurasG * 9)) / 4));
@@ -803,6 +806,8 @@ function App() {
             ...profile,
             pesoInicial: profile.pesoInicial || peso,
             avaliacaoConcluida: true,
+            objetivosConfirmados: true,
+            dataProximaAvaliacao: new Date(Date.now()+7*86400000).toISOString().slice(0,10),
             metasNutricionais: {
                 tmb,
                 gastoEstimado,
@@ -897,7 +902,7 @@ function App() {
                 React.createElement("div", null,
                     React.createElement("div", { className: "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E5A9B4]/15 text-[#F3D1D8] text-xs font-medium mb-2" },
                         React.createElement(Sparkles, { className: "w-3.5 h-3.5 text-[#E5A9B4]" }),
-                        "Acompanhamento Particular \u2022 Emagrecimento & Defini\u00E7\u00E3o"),
+                        "Acompanhamento Particular • " + (profile.objetivoPrincipal || "Defina seu objetivo")),
                     React.createElement("h1", { className: "text-2xl sm:text-3xl font-semibold text-white tracking-tight" }, "Ol\u00E1! Pronto para cuidar de voc\u00EA hoje?"),
                     React.createElement("p", { className: "text-sm text-zinc-300 mt-1 italic" },
                         "\u201C",
@@ -1901,7 +1906,7 @@ function App() {
                     React.createElement("p", { className: "text-xs text-zinc-300" },
                         "Status: ",
                         React.createElement("strong", { className: "text-[#E5A9B4]" }, profile.avaliacaoConcluida ? 'Concluída' : 'Pendente')),
-                    React.createElement("button", { onClick: () => setShowInitialAssessment(true), className: "w-full py-3 rounded-2xl bg-gradient-to-r from-[#6D28D9] to-[#BE6A7A] text-white text-xs font-semibold" }, profile.avaliacaoConcluida ? 'Revisar / Atualizar Avaliação Inicial' : 'Iniciar Avaliação Inicial (6 Etapas)')),
+                    React.createElement("button", { onClick: () => setShowInitialAssessment(true), className: "w-full py-3 rounded-2xl bg-gradient-to-r from-[#6D28D9] to-[#BE6A7A] text-white text-xs font-semibold" }, profile.avaliacaoConcluida ? 'Revisar / Atualizar Avaliação Inicial' : 'Iniciar Avaliação Inicial (7 Etapas)')),
                 React.createElement("div", { className: "p-6 rounded-3xl bg-[#16121E] border border-white/10 space-y-4" },
                     React.createElement("h3", { className: "text-base font-semibold text-white" }, "Backup, Exporta\u00E7\u00E3o & Privacidade"),
                     React.createElement("div", { className: "flex flex-wrap gap-3" },
@@ -1930,18 +1935,19 @@ function App() {
                         React.createElement("span", { className: "text-xs font-semibold text-[#E5A9B4]" },
                             "Etapa ",
                             assessmentStep,
-                            " de 6 \u2022 Avalia\u00E7\u00E3o Inicial Personalizada"),
+                            " de 7 \u2022 Avalia\u00E7\u00E3o Inicial Personalizada"),
                         React.createElement("h3", { className: "text-xl font-semibold text-white mt-0.5" },
                             assessmentStep === 1 && "1. Dados Fisiológicos & Medidas Corporais",
                             assessmentStep === 2 && "2. Histórico de Saúde, Lesões & Limitações",
                             assessmentStep === 3 && "3. Alimentação, Preferências & Restrições",
                             assessmentStep === 4 && "4. Rotina, Horários, Sono & Hidratação",
                             assessmentStep === 5 && "5. Histórico de Treino & Preferências",
-                            assessmentStep === 6 && "6. Ciclo Menstrual (Opcional) & Privacidade")),
+                            assessmentStep === 6 && "6. Ciclo Menstrual (Opcional) & Privacidade",
+                            assessmentStep === 7 && "7. Objetivos e prioridades")),
                     React.createElement("button", { onClick: () => setShowInitialAssessment(false), className: "p-2 rounded-xl bg-white/5 text-zinc-400 hover:text-white" },
                         React.createElement(X, { className: "w-5 h-5" }))),
                 React.createElement("div", { className: "w-full h-2 rounded-full bg-white/10 overflow-hidden" },
-                    React.createElement("div", { className: "h-full bg-gradient-to-r from-[#6D28D9] to-[#E5A9B4] transition-all", style: { width: `${(assessmentStep / 6) * 100}%` } })),
+                    React.createElement("div", { className: "h-full bg-gradient-to-r from-[#6D28D9] to-[#E5A9B4] transition-all", style: { width: `${(assessmentStep / 7) * 100}%` } })),
                 assessmentStep === 1 && (React.createElement("div", { className: "space-y-4 text-xs" },
                     React.createElement("p", { className: "text-zinc-300" }, "Informe seus dados pessoais para iniciar a avalia\u00E7\u00E3o."),
                     React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-3" },
@@ -2023,9 +2029,13 @@ function App() {
                     React.createElement("label", { className: "flex items-start gap-2.5 p-3.5 rounded-2xl bg-white/5 border border-white/10 cursor-pointer" },
                         React.createElement("input", { type: "checkbox", checked: profile.consentimentoPrivacidade, onChange: (e) => setProfile({ ...profile, consentimentoPrivacidade: e.target.checked }), className: "mt-0.5 rounded accent-[#E5A9B4]" }),
                         React.createElement("span", { className: "text-zinc-200" }, "Autorizo o uso local destas informa\u00E7\u00F5es exclusivamente para personalizar meu acompanhamento de treino, nutri\u00E7\u00E3o e bem-estar neste aplicativo.")))),
+                assessmentStep === 7 && React.createElement("div", {className:"space-y-4 text-sm"},
+                    ...[["objetivoPrincipal","Objetivo principal",["Emagrecimento","Hipertrofia","Recomposição corporal","Manutenção","Condicionamento físico"]],["prioridadeMuscular","Prioridade muscular",["Corpo inteiro","Pernas e Glúteos","Quadríceps","Posteriores","Glúteos","Costas","Ombros","Braços","Peito"]]].map(([key,label,opts]) => React.createElement("label",{key,className:"block"},label,React.createElement("select",{className:"w-full p-3 rounded-xl bg-black/40 text-white",value:profile[key]||"",onChange:e=>setProfile(p=>({...p,[key]:e.target.value}))},React.createElement("option",{value:""},"Selecione"),...opts.map(o=>React.createElement("option",{key:o,value:o},o))))),
+                    ...[["objetivoComplementar","Outras metas ou prioridades (opcional)","text"],["pesoDesejado","Peso desejado em kg (opcional)","number"]].map(([key,label,type])=>React.createElement("label",{key,className:"block"},label,React.createElement("input",{type,min:type==="number"?1:undefined,value:profile[key]||"",className:"w-full p-3 rounded-xl bg-black/40 text-white",onChange:e=>setProfile(p=>({...p,[key]:e.target.value}))}))),
+                    React.createElement("p",{className:"text-zinc-400"},"Metas calóricas são estimativas para adultos, não prescrições. A ficha e o cardápio existentes ainda são modelos; revise com um profissional.")),
                 React.createElement("div", { className: "flex items-center justify-between pt-3 border-t border-white/10" },
                     assessmentStep > 1 ? (React.createElement("button", { onClick: () => setAssessmentStep(assessmentStep - 1), className: "px-4 py-2.5 rounded-xl bg-white/10 text-xs text-white" }, "Voltar")) : (React.createElement("div", null)),
-                    assessmentStep < 6 ? (React.createElement("button", { onClick: () => setAssessmentStep(assessmentStep + 1), className: "px-6 py-2.5 rounded-xl bg-[#6D28D9] text-white text-xs font-semibold" }, "Pr\u00F3xima Etapa")) : (React.createElement("button", { onClick: finalizarAvaliacaoInicial, className: "px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#BE6A7A] text-white text-xs font-semibold" }, "Concluir & Gerar Minhas Metas"))))));
+                    assessmentStep < 7 ? (React.createElement("button", { onClick: () => setAssessmentStep(assessmentStep + 1), className: "px-6 py-2.5 rounded-xl bg-[#6D28D9] text-white text-xs font-semibold" }, "Pr\u00F3xima Etapa")) : (React.createElement("button", { onClick: finalizarAvaliacaoInicial, className: "px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#BE6A7A] text-white text-xs font-semibold" }, "Concluir & Gerar Minhas Metas"))))));
     };
     // Modal de Detalhes Biomecânicos do Exercício
     const renderExerciseDetailModal = () => {
